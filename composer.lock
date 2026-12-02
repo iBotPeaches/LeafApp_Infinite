@@ -8681,16 +8681,16 @@
         },
         {
             "name": "jasonmccreary/double",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jasonmccreary/double.git",
-                "reference": "318f3c9ef8d756c820e26ae9899863e39a0e12f8"
+                "reference": "c29f6d346d88bf50ffcd1eda5edde285a632da60"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jasonmccreary/double/zipball/318f3c9ef8d756c820e26ae9899863e39a0e12f8",
-                "reference": "318f3c9ef8d756c820e26ae9899863e39a0e12f8",
+                "url": "https://api.github.com/repos/jasonmccreary/double/zipball/c29f6d346d88bf50ffcd1eda5edde285a632da60",
+                "reference": "c29f6d346d88bf50ffcd1eda5edde285a632da60",
                 "shasum": ""
             },
             "require": {
@@ -8730,7 +8730,7 @@
                 "issues": "https://github.com/jasonmccreary/double/issues",
                 "source": "https://github.com/jasonmccreary/double"
             },
-            "time": "2026-11-27T21:43:04+00:00"
+            "time": "2026-11-29T16:52:55+00:00"
         },
         {
             "name": "larastan/larastan",
