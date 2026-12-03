@@ -2,8 +2,6 @@
 /** @var App\Models\Player $player */
 ?>
 @extends('layouts.app')
-@section('title', 'Leaf - Ranks')
-@section('description', 'Leaf - Ranks')
 
 @section('content')
     <div class="columns">

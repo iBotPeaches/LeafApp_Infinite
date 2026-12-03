@@ -15,7 +15,7 @@ class GameController extends Controller
 {
     public function index(Game $game): View
     {
-        $this->seo($game->name, $game->description, $game->map->thumbnail_url);
+        $this->seo($game->name, $game->description, $game->map->image, largeImage: true);
 
         return view('pages.game', [
             'game' => $game,

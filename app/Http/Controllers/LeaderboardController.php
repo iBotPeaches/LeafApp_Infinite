@@ -15,11 +15,15 @@ class LeaderboardController extends Controller
 {
     public function medalList(): View
     {
+        $this->seo('Medal Leaderboards', 'Halo Infinite medal leaderboards. See who has earned the most of every medal.');
+
         return view('pages.medal-leaderboards');
     }
 
     public function topTenList(): View
     {
+        $this->seo('Top Ten Leaderboards', 'Halo Infinite top ten leaderboards for kills, K/D, accuracy, wins and more.');
+
         return view('pages.topten-leaderboards');
     }
 
@@ -27,9 +31,13 @@ class LeaderboardController extends Controller
     {
         $this->seo(
             $medal->name.' Leaderboards',
-            'Halo Infinite Medal: '.$medal->name.' Leaderboards',
+            'Halo Infinite '.$medal->name.' medal leaderboard. Players with the most '.$medal->name.' medals.',
             $medal->image,
         );
+        $this->breadcrumbs([
+            'Medal Leaderboards' => route('medalLeaderboards'),
+            $medal->name => route('medalLeaderboard', $medal),
+        ]);
 
         /** @var ScheduleTimer $timer */
         $timer = resolve(ScheduleTimerInterface::class);
@@ -46,8 +54,12 @@ class LeaderboardController extends Controller
 
         $this->seo(
             $analyticClass->title().' Top Ten Leaderboards',
-            'Top Ten Halo Infinite Leaderboards: '.$analyticClass->title(),
+            'Halo Infinite top ten leaderboard for '.$analyticClass->title().'.',
         );
+        $this->breadcrumbs([
+            'Top Ten Leaderboards' => route('topTenLeaderboards'),
+            $analyticClass->title() => route('topTenLeaderboard', $key),
+        ]);
 
         return view('pages.topten-leaderboard', [
             'analyticClass' => $analyticClass,

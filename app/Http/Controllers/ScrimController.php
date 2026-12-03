@@ -17,11 +17,23 @@ class ScrimController extends Controller
 {
     public function index(): View
     {
+        $this->seo('Scrims', 'Halo Infinite scrims tracked on Leaf. Combined stats across a series of custom games.');
+
         return view('pages.scrims');
     }
 
     public function show(Request $request, Scrim $scrim, string $scrimType = ScrimTab::OVERVIEW): View
     {
+        $this->seo(
+            'Scrim #'.$scrim->id,
+            'Halo Infinite scrim #'.$scrim->id.' on Leaf: combined player stats and match results across the series.',
+            canonical: $scrimType === ScrimTab::OVERVIEW ? route('scrim', $scrim) : null,
+        );
+        $this->breadcrumbs([
+            'Scrims' => route('scrims'),
+            'Scrim #'.$scrim->id => route('scrim', $scrim),
+        ]);
+
         return view('pages.scrim', [
             'scrim' => $scrim,
             'user' => $request->user(),

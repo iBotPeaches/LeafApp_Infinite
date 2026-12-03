@@ -1,5 +1,4 @@
 @extends('layouts.app')
-@section('title', $player->gamertag . ' - Halo Infinite Stats')
 
 @section('content')
     <div class="columns">

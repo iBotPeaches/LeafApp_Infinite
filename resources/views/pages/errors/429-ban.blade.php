@@ -1,5 +1,4 @@
 @extends('layouts.app')
-@section('title', 'Leaf - Rate Limit')
 
 @section('content')
     <article class="message is-danger">

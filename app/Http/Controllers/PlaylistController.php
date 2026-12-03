@@ -24,7 +24,12 @@ class PlaylistController extends Controller
             abort(Response::HTTP_NOT_FOUND);
         }
 
-        $this->seo($playlist->name, $playlist->title);
+        $this->seo(
+            $playlist->title,
+            $playlist->title.' Halo Infinite playlist. Current rotation, map and mode stats, and rotation history.',
+            $playlist->image,
+            canonical: $type === PlaylistTab::OVERVIEW ? route('playlist', $playlist) : null,
+        );
 
         $playlists = Playlist::query()
             ->where('is_active', true)

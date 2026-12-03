@@ -14,6 +14,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
+use Laravel\Head\Enums\OgType;
+use Laravel\Head\Facades\Head;
+use Laravel\Head\Facades\Schema;
 use League\Csv\Writer;
 use Symfony\Component\HttpFoundation\Response as ResponseAlias;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -22,11 +25,28 @@ class PlayerController extends Controller
 {
     public function index(Request $request, Player $player, string $type = PlayerTab::OVERVIEW): Response
     {
+        $summary = match ($type) {
+            PlayerTab::MEDALS => 'medal counts',
+            PlayerTab::COMPETITIVE => 'competitive ranks and CSR',
+            PlayerTab::MODES => 'stats by game mode',
+            PlayerTab::MATCHES => 'matchmaking history',
+            PlayerTab::CUSTOM => 'custom game history',
+            PlayerTab::LAN => 'LAN game history',
+            default => 'stats: K/D, accuracy, win rate, competitive ranks and medals',
+        };
+
         $this->seo(
-            $player->gamertag.' '.Str::title($type),
-            $player->gamertag.' Halo Infinite '.Str::title($type),
+            $player->gamertag.' '.($type === PlayerTab::OVERVIEW ? 'Stats' : Str::title($type)),
+            $player->gamertag.' Halo Infinite '.$summary.'.',
             $player->emblem_url,
+            canonical: $type === PlayerTab::OVERVIEW ? route('player', $player) : null,
+            type: OgType::Profile,
         );
+        Head::schema(Schema::person()->name($player->gamertag)->url(route('player', $player)));
+
+        if ($player->is_hidden) {
+            Head::hiddenFromRobots();
+        }
 
         return response()->view('pages.player', [
             'player' => $player,

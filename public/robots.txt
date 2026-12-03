@@ -30,3 +30,5 @@ Disallow: /
 
 User-agent: Applebot
 Disallow: /
+
+Sitemap: https://leafapp.co/sitemaps/sitemap.xml

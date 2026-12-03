@@ -1,6 +1,4 @@
 @extends('layouts.app')
-@section('title', $medal->name)
-@section('description', $medal->name . ' Halo Infinite Leaderboard')
 
 @section('content')
     <div class="columns">

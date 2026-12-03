@@ -1,6 +1,4 @@
 @extends('layouts.app')
-@section('title', $matchup->title)
-@section('description', $matchup->description)
 
 @section('content')
     <livewire:championship-matchup

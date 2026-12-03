@@ -1,6 +1,4 @@
 @extends('layouts.app')
-@section('title', 'Leaf Scrim: ' . $scrim->id)
-@section('description', 'Leaf Scrim:' . $scrim->id)
 
 @section('content')
     <div class="columns">

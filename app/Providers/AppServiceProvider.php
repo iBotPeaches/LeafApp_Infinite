@@ -18,6 +18,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Head\Enums\OgType;
+use Laravel\Head\Enums\TwitterCard;
+use Laravel\Head\ErrorPages;
 use Laravel\Head\Facades\Head;
 use Laravel\Head\HeadBuilder;
 use Symfony\Component\HttpFoundation\Response;
@@ -51,8 +54,17 @@ class AppServiceProvider extends ServiceProvider
 
         Head::defaults(fn (HeadBuilder $head) => $head
             ->title('Leaf - Halo Infinite Stats', suffix: ' - Leaf - Halo Infinite Stats')
+            ->description('Free Halo Infinite stats tracker. Service records, match history, competitive ranks, medal leaderboards, HCS championships and map overviews.')
+            ->canonical()
             ->searchableByRobots()
-            ->twitter());
+            ->og(siteName: 'Leaf', type: OgType::Website)
+            ->ogImage(asset('android-chrome-512x512.png'), width: 512, height: 512)
+            ->twitter(card: TwitterCard::Summary));
+
+        Head::errors(function (ErrorPages $errors) {
+            $errors->defaults(fn (HeadBuilder $head) => $head->hiddenFromRobots());
+            $errors->status(Response::HTTP_TOO_MANY_REQUESTS, title: 'Rate Limited');
+        });
 
         // @codeCoverageIgnoreStart
         $this->app->bind(FileUtilInterface::class, FileUtils::class);
@@ -63,12 +75,16 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('uploads', function (Request $request) {
             return Limit::perHour(10)->by($request->ip())->response(function () {
+                Head::status(Response::HTTP_TOO_MANY_REQUESTS);
+
                 return response()->view('pages.errors.429', [], Response::HTTP_TOO_MANY_REQUESTS);
             });
         });
 
         RateLimiter::for('ban', function (Request $request) {
             return Limit::perDay(5)->by($request->ip())->response(function () {
+                Head::status(Response::HTTP_TOO_MANY_REQUESTS);
+
                 return response()->view('pages.errors.429-ban', [], Response::HTTP_TOO_MANY_REQUESTS);
             });
         });
