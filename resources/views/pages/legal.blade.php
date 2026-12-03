@@ -1,5 +1,4 @@
 @extends('layouts.app')
-@section('title', 'Leaf - Legal')
 
 @section('content')
     <article class="message is-link">

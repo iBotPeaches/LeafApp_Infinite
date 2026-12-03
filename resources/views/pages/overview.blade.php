@@ -1,6 +1,4 @@
 @extends('layouts.app')
-@section('title', $overview->name)
-@section('description', $overview->name . ' Map Overview')
 
 @section('content')
     <div class="columns">

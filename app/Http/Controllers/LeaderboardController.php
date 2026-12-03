@@ -9,28 +9,35 @@ use App\Models\Analytic;
 use App\Models\Medal;
 use App\Support\Schedule\ScheduleTimer;
 use App\Support\Schedule\ScheduleTimerInterface;
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\View\View;
 
 class LeaderboardController extends Controller
 {
     public function medalList(): View
     {
+        $this->seo('Medal Leaderboards', 'Halo Infinite medal leaderboards. See who has earned the most of every medal.');
+
         return view('pages.medal-leaderboards');
     }
 
     public function topTenList(): View
     {
+        $this->seo('Top Ten Leaderboards', 'Halo Infinite top ten leaderboards for kills, K/D, accuracy, wins and more.');
+
         return view('pages.topten-leaderboards');
     }
 
     public function medal(Medal $medal): View
     {
-        SEOTools::setTitle(e($medal->name.' Leaderboards'));
-        SEOTools::addImages([
+        $this->seo(
+            $medal->name.' Leaderboards',
+            'Halo Infinite '.$medal->name.' medal leaderboard. Players with the most '.$medal->name.' medals.',
             $medal->image,
+        );
+        $this->breadcrumbs([
+            'Medal Leaderboards' => route('medalLeaderboards'),
+            $medal->name => route('medalLeaderboard', $medal),
         ]);
-        SEOTools::setDescription(e('Halo Infinite Medal: '.$medal->name.' Leaderboards'));
 
         /** @var ScheduleTimer $timer */
         $timer = resolve(ScheduleTimerInterface::class);
@@ -45,8 +52,14 @@ class LeaderboardController extends Controller
     {
         $analyticClass = Analytic::getStatFromEnum($key);
 
-        SEOTools::setTitle(e($analyticClass->title().' Top Ten Leaderboards'));
-        SEOTools::setDescription(e('Top Ten Halo Infinite Leaderboards: '.$analyticClass->title()));
+        $this->seo(
+            $analyticClass->title().' Top Ten Leaderboards',
+            'Halo Infinite top ten leaderboard for '.$analyticClass->title().'.',
+        );
+        $this->breadcrumbs([
+            'Top Ten Leaderboards' => route('topTenLeaderboards'),
+            $analyticClass->title() => route('topTenLeaderboard', $key),
+        ]);
 
         return view('pages.topten-leaderboard', [
             'analyticClass' => $analyticClass,

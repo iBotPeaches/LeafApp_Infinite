@@ -6,6 +6,7 @@ namespace Tests\Feature\Pages;
 
 use App\Enums\CompetitiveMode;
 use App\Enums\Input;
+use App\Enums\PlayerTab;
 use App\Enums\Queue;
 use App\Models\Csr;
 use App\Models\Player;
@@ -322,6 +323,42 @@ class PlayerPageTest extends TestCase
         $response->assertStatus(Response::HTTP_OK);
         $response->assertSeeLivewire('competitive-page');
         $response->assertSeeLivewire('update-player-panel');
+    }
+
+    #[DataProvider('tabDescriptionDataProvider')]
+    public function test_loading_player_tab_sets_seo_description(string $tab, string $description): void
+    {
+        // Arrange
+        Http::fake();
+
+        $player = Player::factory()->createOne([
+            'gamertag' => 'gamertag',
+        ]);
+
+        // Act
+        $response = $this->get(route('player', [$player, $tab]));
+
+        // Assert
+        $response->assertStatus(Response::HTTP_OK);
+        $response->assertSee('<meta name="description" content="gamertag Halo Infinite '.$description.'.">', false);
+    }
+
+    public static function tabDescriptionDataProvider(): array
+    {
+        return [
+            'medals' => [
+                'tab' => PlayerTab::MEDALS,
+                'description' => 'medal counts',
+            ],
+            'custom' => [
+                'tab' => PlayerTab::CUSTOM,
+                'description' => 'custom game history',
+            ],
+            'lan' => [
+                'tab' => PlayerTab::LAN,
+                'description' => 'LAN game history',
+            ],
+        ];
     }
 
     public function test_loading_player_overview_page_as_hidden_player(): void

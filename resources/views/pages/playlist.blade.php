@@ -2,8 +2,6 @@
     /** @var App\Models\Playlist $playlist */
 ?>
 @extends('layouts.app')
-@section('title', 'Leaf - ' . $playlist->name)
-@section('description', 'Leaf - ' . $playlist->title)
 
 @section('content')
     <div class="columns">

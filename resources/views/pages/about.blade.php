@@ -1,5 +1,4 @@
 @extends('layouts.app')
-@section('title', 'Leaf - About')
 
 @section('content')
     <div class="columns">

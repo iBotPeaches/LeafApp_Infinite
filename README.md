@@ -96,7 +96,7 @@ Used for optimizing images that come from backdrops and emblems.
 1. Guzzle - https://github.com/guzzle/guzzle - MIT
 1. Livewire - https://github.com/livewire/livewire - MIT
 1. Enum - https://github.com/BenSampo/laravel-enum - MIT
-1. SEOTools - https://github.com/artesaos/seotools - MIT
+1. Head - https://github.com/laravel/head - MIT
 1. TheLeague/CSV - https://github.com/thephpleague/csv - MIT
 1. Socialite - https://github.com/laravel/socialite - MIT
 1. Sitemap - https://github.com/spatie/laravel-sitemap - MIT

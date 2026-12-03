@@ -12,6 +12,8 @@ use App\Support\Analytics\AnalyticInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Laravel\Head\Facades\Head;
+use Laravel\Head\Facades\Schema;
 
 class HomeController extends Controller
 {
@@ -45,6 +47,8 @@ class HomeController extends Controller
             ->orderByDesc('value')
             ->first();
 
+        Head::schema(Schema::webSite()->name('Leaf')->url(route('home')));
+
         return view('pages.home', [
             'lastUpdated' => $lastUpdated,
             'medalAnalytic' => $medalAnalytic,
@@ -55,11 +59,15 @@ class HomeController extends Controller
 
     public function about(): View
     {
+        $this->seo('About', 'About Leaf, a free and open source Halo Infinite stats tracker. Roadmap, feedback and credits.');
+
         return view('pages.about');
     }
 
     public function legal(): View
     {
+        $this->seo('Legal', 'Legal information, terms and privacy details for Leaf, the Halo Infinite stats tracker.');
+
         return view('pages.legal');
     }
 }

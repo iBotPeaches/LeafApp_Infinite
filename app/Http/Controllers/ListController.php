@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\View\View;
 
 class ListController extends Controller
 {
     public function banned(): View
     {
-        SEOTools::setTitle(e('Banned Players'));
-        SEOTools::setDescription(e('Halo Infinite - Banned Players'));
+        $this->seo('Banned Players', 'Halo Infinite players with active bans, as tracked by Leaf.');
 
         return view('pages.lists.banned');
     }

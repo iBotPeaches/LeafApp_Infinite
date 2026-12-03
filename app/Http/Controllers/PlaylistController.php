@@ -6,7 +6,6 @@ namespace App\Http\Controllers;
 
 use App\Enums\PlaylistTab;
 use App\Models\Playlist;
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,8 +24,12 @@ class PlaylistController extends Controller
             abort(Response::HTTP_NOT_FOUND);
         }
 
-        SEOTools::setTitle(e($playlist->name));
-        SEOTools::setDescription(e($playlist->title));
+        $this->seo(
+            $playlist->title,
+            $playlist->title.' Halo Infinite playlist. Current rotation, map and mode stats, and rotation history.',
+            $playlist->image,
+            canonical: $type === PlaylistTab::OVERVIEW ? route('playlist', $playlist) : null,
+        );
 
         $playlists = Playlist::query()
             ->where('is_active', true)
