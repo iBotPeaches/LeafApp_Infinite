@@ -9,7 +9,6 @@ use App\Models\Analytic;
 use App\Models\Medal;
 use App\Support\Schedule\ScheduleTimer;
 use App\Support\Schedule\ScheduleTimerInterface;
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\View\View;
 
 class LeaderboardController extends Controller
@@ -26,11 +25,11 @@ class LeaderboardController extends Controller
 
     public function medal(Medal $medal): View
     {
-        SEOTools::setTitle(e($medal->name.' Leaderboards'));
-        SEOTools::addImages([
+        $this->seo(
+            $medal->name.' Leaderboards',
+            'Halo Infinite Medal: '.$medal->name.' Leaderboards',
             $medal->image,
-        ]);
-        SEOTools::setDescription(e('Halo Infinite Medal: '.$medal->name.' Leaderboards'));
+        );
 
         /** @var ScheduleTimer $timer */
         $timer = resolve(ScheduleTimerInterface::class);
@@ -45,8 +44,10 @@ class LeaderboardController extends Controller
     {
         $analyticClass = Analytic::getStatFromEnum($key);
 
-        SEOTools::setTitle(e($analyticClass->title().' Top Ten Leaderboards'));
-        SEOTools::setDescription(e('Top Ten Halo Infinite Leaderboards: '.$analyticClass->title()));
+        $this->seo(
+            $analyticClass->title().' Top Ten Leaderboards',
+            'Top Ten Halo Infinite Leaderboards: '.$analyticClass->title(),
+        );
 
         return view('pages.topten-leaderboard', [
             'analyticClass' => $analyticClass,

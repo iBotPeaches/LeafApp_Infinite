@@ -10,7 +10,6 @@ use App\Http\Requests\LinkableRequest;
 use App\Jobs\ExportGameHistory;
 use App\Models\Player;
 use App\Models\User;
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -23,11 +22,11 @@ class PlayerController extends Controller
 {
     public function index(Request $request, Player $player, string $type = PlayerTab::OVERVIEW): Response
     {
-        SEOTools::setTitle(e($player->gamertag.' '.Str::title($type)));
-        SEOTools::addImages([
+        $this->seo(
+            $player->gamertag.' '.Str::title($type),
+            $player->gamertag.' Halo Infinite '.Str::title($type),
             $player->emblem_url,
-        ]);
-        SEOTools::setDescription(e($player->gamertag.' Halo Infinite '.Str::title($type)));
+        );
 
         return response()->view('pages.player', [
             'player' => $player,

@@ -18,6 +18,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Head\Facades\Head;
+use Laravel\Head\HeadBuilder;
 use Symfony\Component\HttpFoundation\Response;
 
 class AppServiceProvider extends ServiceProvider
@@ -46,6 +48,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(ScheduleTimerInterface::class, function ($app) {
             return new ScheduleTimer;
         });
+
+        Head::defaults(fn (HeadBuilder $head) => $head
+            ->title('Leaf - Halo Infinite Stats', suffix: ' - Leaf - Halo Infinite Stats')
+            ->searchableByRobots()
+            ->twitter());
 
         // @codeCoverageIgnoreStart
         $this->app->bind(FileUtilInterface::class, FileUtils::class);

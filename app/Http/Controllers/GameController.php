@@ -6,7 +6,6 @@ namespace App\Http\Controllers;
 
 use App\Jobs\ExportGame;
 use App\Models\Game;
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use League\Csv\Writer;
@@ -16,11 +15,7 @@ class GameController extends Controller
 {
     public function index(Game $game): View
     {
-        $images[] = $game->map->thumbnail_url;
-
-        SEOTools::setTitle(e($game->name));
-        SEOTools::addImages($images);
-        SEOTools::setDescription(e($game->description));
+        $this->seo($game->name, $game->description, $game->map->thumbnail_url);
 
         return view('pages.game', [
             'game' => $game,

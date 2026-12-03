@@ -7,7 +7,6 @@ namespace App\Http\Controllers;
 use App\Enums\Bracket;
 use App\Models\Championship;
 use App\Models\Matchup;
-use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Contracts\View\View;
 
 class HcsController extends Controller
@@ -19,8 +18,7 @@ class HcsController extends Controller
 
     public function championship(Championship $championship, string $bracket = Bracket::WINNERS, int $round = 1): View
     {
-        SEOTools::setTitle(e($championship->name));
-        SEOTools::setDescription(e($championship->name.' ('.$championship->region.')'));
+        $this->seo($championship->name, $championship->name.' ('.$championship->region.')');
 
         return view('pages.championship', [
             'championship' => $championship,
@@ -33,8 +31,7 @@ class HcsController extends Controller
     {
         $matchup->load('matchupTeams.players');
 
-        SEOTools::setTitle($matchup->title);
-        SEOTools::setDescription($matchup->description);
+        $this->seo($matchup->title, $matchup->description);
 
         return view('pages.matchup', [
             'championship' => $championship,

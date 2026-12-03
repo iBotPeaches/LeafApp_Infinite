@@ -5,11 +5,11 @@
     "require": {
         "php": "^8.5",
         "ext-pdo": "*",
-        "artesaos/seotools": "^1.1",
         "bensampo/laravel-enum": "^6.3",
         "guzzlehttp/guzzle": "^8.5",
         "jaybizzle/laravel-crawler-detect": "^2.0",
         "laravel/framework": "^13.3",
+        "laravel/head": "^0.3",
         "laravel/horizon": "^v5.15.0",
         "laravel/socialite": "^5.5",
         "laravel/tinker": "^3.0",
