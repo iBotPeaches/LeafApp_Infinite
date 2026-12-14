@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Actions\Player\DetectRenamedPlayers;
 use App\Enums\Experience;
 use App\Enums\Outcome;
 use App\Jobs\PullAppearance;
@@ -241,6 +242,7 @@ class Game extends Model implements HasDotApi
         }
 
         if (Arr::has($payload, 'players')) {
+            $currentPlayerIds = [];
             foreach (Arr::get($payload, 'players', []) as $playerData) {
                 $gamertag = Arr::get($playerData, 'name');
                 $type = Arr::get($playerData, 'properties.type', PlayerType::PLAYER);
@@ -263,7 +265,11 @@ class Game extends Model implements HasDotApi
                 $playerData['_leaf']['player'] = $player;
                 $playerData['_leaf']['game'] = $game;
                 GamePlayer::fromDotApi($playerData);
+                $currentPlayerIds[] = $player->id;
             }
+
+            // Anyone left on this game who was not in the payload may be a renamed player's old gamertag.
+            DetectRenamedPlayers::execute($game, $currentPlayerIds);
         }
 
         return $game;

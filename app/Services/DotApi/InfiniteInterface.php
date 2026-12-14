@@ -42,4 +42,6 @@ interface InfiniteInterface
     public function banSummary(Player $player): Collection;
 
     public function xuid(string $gamertag): ?string;
+
+    public function gamertagExists(string $gamertag): bool;
 }

@@ -9,6 +9,14 @@
                 @endif
             @endif
             <livewire:player-card :player="$player" />
+            @if ($player->aliases->isNotEmpty())
+                <div class="notification mb-2">
+                    <i class="fas fa-history"></i>
+                    <span class="has-tooltip-arrow" data-tooltip="This account changed its gamertag.">
+                        Formerly {{ $player->aliases->pluck('gamertag')->join(', ') }}
+                    </span>
+                </div>
+            @endif
             @if (!$player->is_hidden)
                 @if (in_array($type, ['matches', 'custom', 'lan']))
                     <div class="notification mb-2">
