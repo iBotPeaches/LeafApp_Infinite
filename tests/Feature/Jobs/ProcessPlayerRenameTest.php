@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Jobs;
 
 use App\Actions\Player\DetectRenamedPlayers;
+use App\Actions\Player\MergePlayers;
 use App\Jobs\ProcessPlayerRename;
 use App\Jobs\PullXuid;
 use App\Models\Game;
@@ -14,6 +15,7 @@ use App\Models\PlayerAlias;
 use App\Models\PlayerBan;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Mocks\Appearance\MockAppearanceService;
 use Tests\TestCase;
@@ -62,6 +64,71 @@ class ProcessPlayerRenameTest extends TestCase
 
         // Assert
         Bus::assertNotDispatched(ProcessPlayerRename::class);
+    }
+
+    public function test_not_detecting_when_current_player_is_bot(): void
+    {
+        // Arrange
+        Bus::fake([ProcessPlayerRename::class]);
+        [, $new, $game] = $this->renamedPair();
+        $new->update(['is_bot' => true]);
+
+        // Act
+        DetectRenamedPlayers::execute($game, [$new->id]);
+
+        // Assert
+        Bus::assertNotDispatched(ProcessPlayerRename::class);
+    }
+
+    public function test_not_merging_bots(): void
+    {
+        // Arrange
+        Bus::fake([PullXuid::class]);
+        Http::fake();
+        [$old, $new] = $this->renamedPair();
+        $old->update(['is_bot' => true]);
+
+        // Act
+        ProcessPlayerRename::dispatchSync($old, $new);
+
+        // Assert
+        Http::assertNothingSent();
+        $this->assertDatabaseHas('players', ['id' => $old->id]);
+    }
+
+    public function test_not_merging_player_into_itself(): void
+    {
+        // Arrange
+        Bus::fake([PullXuid::class]);
+        [$old] = $this->renamedPair();
+
+        // Act
+        MergePlayers::execute($old, $old);
+
+        // Assert
+        $this->assertDatabaseHas('players', ['id' => $old->id]);
+        $this->assertDatabaseCount('player_aliases', 0);
+    }
+
+    public function test_merging_drops_ban_new_gamertag_already_has(): void
+    {
+        // Arrange
+        Bus::fake([PullXuid::class]);
+        [$old, $new] = $this->renamedPair();
+        $message = 'You have been banned';
+        $oldBan = PlayerBan::factory()->createOne(['player_id' => $old->id, 'message' => $message]);
+        $newBan = PlayerBan::factory()->createOne([
+            'player_id' => $new->id,
+            'message' => $message,
+            'key' => md5(Str::slug($message).$new->id),
+        ]);
+
+        // Act
+        MergePlayers::execute($old, $new);
+
+        // Assert
+        $this->assertDatabaseMissing('player_bans', ['id' => $oldBan->id]);
+        $this->assertDatabaseHas('player_bans', ['id' => $newBan->id, 'player_id' => $new->id]);
     }
 
     public function test_merging_when_old_gamertag_no_longer_resolves(): void

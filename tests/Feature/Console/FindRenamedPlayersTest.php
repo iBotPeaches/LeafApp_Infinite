@@ -44,6 +44,26 @@ class FindRenamedPlayersTest extends TestCase
         );
     }
 
+    public function test_skipping_bots_and_pairs_with_different_xuids(): void
+    {
+        // Arrange
+        Bus::fake();
+        [$bot] = $this->renamedPair();
+        $bot->update(['is_bot' => true]);
+
+        [$old, $new] = $this->renamedPair();
+        $old->update(['xuid' => '1111']);
+        $new->update(['xuid' => '2222']);
+
+        // Act
+        $this->artisan('app:find-renamed-players', ['--merge' => true])
+            ->expectsOutput('Queued 0 pair(s) to be verified and merged.')
+            ->assertExitCode(0);
+
+        // Assert
+        Bus::assertNotDispatched(ProcessPlayerRename::class);
+    }
+
     /**
      * @return array{0: Player, 1: Player}
      */
