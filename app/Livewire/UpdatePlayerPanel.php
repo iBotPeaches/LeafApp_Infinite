@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire;
 
 use App\Enums\PlayerTab;
+use App\Jobs\FindPlayerRename;
 use App\Models\Player;
 use App\Support\Session\SeasonSession;
 use Illuminate\Http\Client\RequestException;
@@ -78,6 +79,12 @@ class UpdatePlayerPanel extends Component
                 }, 3);
             } catch (RequestException $exception) {
                 captureException($exception);
+
+                // A gamertag that no longer exists was likely renamed - look for who it became in its old games.
+                if ($exception->getCode() === 404) {
+                    FindPlayerRename::dispatch($this->player);
+                }
+
                 $color = 'is-danger';
                 $message = $exception->getCode() === 429
                     ? 'Rate Limit Hit :( - Try later.'
