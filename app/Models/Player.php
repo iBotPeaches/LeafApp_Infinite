@@ -69,6 +69,7 @@ use Spatie\Sitemap\Tags\Url;
  * @property-read Collection<int, Csr> $csrs
  * @property-read Collection<int, MatchupPlayer> $faceitPlayers
  * @property-read Collection<int, PlayerBan> $bans
+ * @property-read Collection<int, PlayerAlias> $aliases
  * @property-read Collection<int, MedalAnalytic> $medals
  * @property-read Collection<int, Analytic> $analytics
  * @property-read PlayerBan|null $latestBan
@@ -125,9 +126,17 @@ class Player extends Model implements HasDotApi, Sitemapable
             $client = resolve(InfiniteInterface::class);
             $client->appearance($gamertag);
 
-            return $this->query()
+            $player = $this->query()
                 ->where('gamertag', $gamertag)
                 ->first();
+
+            // Nobody owns this gamertag anymore - if it used to belong to a renamed player, send them there.
+            $alias = $player ? null : PlayerAlias::query()->where('gamertag', $gamertag)->first();
+            if ($alias) {
+                abort(redirect()->route('player', $alias->player));
+            }
+
+            return $player;
         }
     }
 
@@ -439,6 +448,14 @@ class Player extends Model implements HasDotApi, Sitemapable
     public function faceitPlayers(): HasMany
     {
         return $this->hasMany(MatchupPlayer::class);
+    }
+
+    /**
+     * @return HasMany<PlayerAlias, $this>
+     */
+    public function aliases(): HasMany
+    {
+        return $this->hasMany(PlayerAlias::class);
     }
 
     /**

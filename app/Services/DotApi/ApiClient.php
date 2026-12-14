@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\DotApi;
 
+use App\Actions\Player\DetectRenamedPlayers;
 use App\Enums\Mode as SystemMode;
 use App\Models\Category;
 use App\Models\Csr;
@@ -114,7 +115,12 @@ class ApiClient implements InfiniteInterface
                     $gameData['_leaf']['player'] = $player;
                     $gameData['_leaf']['game'] = $game;
 
-                    GamePlayer::fromDotApi($gameData);
+                    $gamePlayer = GamePlayer::fromDotApi($gameData);
+
+                    // A game we already had that gains this player may be holding them under an old gamertag.
+                    if ($game && $gamePlayer?->wasRecentlyCreated) {
+                        DetectRenamedPlayers::execute($game, [$player->id]);
+                    }
 
                     if (! $forceUpdate && $game && $game->id === $player->$lastGameIdVariable) {
                         break 2;
@@ -284,6 +290,21 @@ class ApiClient implements InfiniteInterface
         $data = $response->json();
 
         return Arr::get($data, 'data.xuid');
+    }
+
+    public function gamertagExists(string $gamertag): bool
+    {
+        $urlSafeGamertag = urlencode($gamertag);
+        $response = $this->asHaloInfinite()->get("appearance/players/{$urlSafeGamertag}/spartan-id");
+
+        if ($response->status() === ResponseAlias::HTTP_NOT_FOUND) {
+            return false;
+        }
+
+        // Anything else that is not a success (rate limit, outage) tells us nothing - do not guess.
+        $response->throw();
+
+        return true;
     }
 
     private function getPendingRequest(): PendingRequest
