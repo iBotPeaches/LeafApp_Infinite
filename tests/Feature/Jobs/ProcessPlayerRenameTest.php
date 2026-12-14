@@ -6,8 +6,12 @@ namespace Tests\Feature\Jobs;
 
 use App\Actions\Player\DetectRenamedPlayers;
 use App\Actions\Player\MergePlayers;
+use App\Enums\PlayerTab;
+use App\Jobs\FindPlayerRename;
 use App\Jobs\ProcessPlayerRename;
+use App\Jobs\PullAppearance;
 use App\Jobs\PullXuid;
+use App\Livewire\UpdatePlayerPanel;
 use App\Models\Game;
 use App\Models\GamePlayer;
 use App\Models\Player;
@@ -16,6 +20,7 @@ use App\Models\PlayerBan;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Livewire\Livewire;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Mocks\Appearance\MockAppearanceService;
 use Tests\TestCase;
@@ -129,6 +134,56 @@ class ProcessPlayerRenameTest extends TestCase
         // Assert
         $this->assertDatabaseMissing('player_bans', ['id' => $oldBan->id]);
         $this->assertDatabaseHas('player_bans', ['id' => $newBan->id, 'player_id' => $new->id]);
+    }
+
+    public function test_finding_new_gamertag_from_old_games(): void
+    {
+        // Arrange
+        Bus::fake([ProcessPlayerRename::class, PullXuid::class]);
+        [$old, $new] = $this->renamedPair();
+        GamePlayer::factory()->createOne(['player_id' => $old->id]);
+
+        // Act
+        FindPlayerRename::dispatchSync($old);
+
+        // Assert
+        Bus::assertDispatched(
+            ProcessPlayerRename::class,
+            fn (ProcessPlayerRename $job) => $job->oldPlayer->is($old) && $job->newPlayer->is($new)
+        );
+    }
+
+    public function test_not_finding_new_gamertag_without_shared_statline(): void
+    {
+        // Arrange
+        Bus::fake([ProcessPlayerRename::class, PullXuid::class]);
+        $row = GamePlayer::factory()->createOne();
+        GamePlayer::factory()->createOne(['game_id' => $row->game_id, 'kills' => $row->kills + 1]);
+
+        // Act
+        FindPlayerRename::dispatchSync($row->player);
+
+        // Assert
+        Bus::assertNotDispatched(ProcessPlayerRename::class);
+    }
+
+    public function test_refreshing_missing_gamertag_searches_for_rename(): void
+    {
+        // Arrange
+        Bus::fake([FindPlayerRename::class, PullAppearance::class]);
+        Http::fake(['*' => Http::response((new MockAppearanceService)->error404(), Response::HTTP_NOT_FOUND)]);
+        $player = Player::factory()->createOne();
+
+        // Act
+        Livewire::test(UpdatePlayerPanel::class, [
+            'player' => $player,
+            'type' => PlayerTab::OVERVIEW,
+        ])
+            ->call('processUpdate')
+            ->assertViewHas('color', 'is-danger');
+
+        // Assert
+        Bus::assertDispatched(FindPlayerRename::class, fn (FindPlayerRename $job) => $job->player->is($player));
     }
 
     public function test_merging_when_old_gamertag_no_longer_resolves(): void
