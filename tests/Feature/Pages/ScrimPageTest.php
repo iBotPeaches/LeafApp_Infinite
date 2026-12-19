@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Pages;
 
+use App\Enums\Outcome;
 use App\Models\Game;
 use App\Models\GamePlayer;
 use App\Models\GameTeam;
@@ -34,6 +35,46 @@ class ScrimPageTest extends TestCase
         // Assert
         $response->assertStatus(Response::HTTP_OK);
         $response->assertSeeLivewire('scrim-overview');
+    }
+
+    public function test_loading_scrim_overview_page_with_series(): void
+    {
+        // Arrange
+        Http::fake();
+
+        $scrim = Scrim::factory()->createOne([
+            'is_complete' => true,
+        ]);
+
+        foreach ([Outcome::WIN, Outcome::LOSS] as $outcome) {
+            $game = Game::factory()->createOne(['is_ffa' => false]);
+            $teams = GameTeam::factory()
+                ->for($game)
+                ->count(2)
+                ->sequence(
+                    ['internal_team_id' => 0, 'outcome' => $outcome],
+                    ['internal_team_id' => 1, 'outcome' => $outcome === Outcome::WIN ? Outcome::LOSS : Outcome::WIN],
+                )
+                ->create();
+
+            $teams->each(function (GameTeam $team) use ($game) {
+                GamePlayer::factory()->for($game)->count(2)->create(['game_team_id' => $team->id]);
+            });
+
+            GameScrim::factory()->createOne([
+                'scrim_id' => $scrim->id,
+                'game_id' => $game->id,
+            ]);
+        }
+
+        // Act
+        $response = $this->get(route('scrim', $scrim));
+
+        // Assert
+        $response->assertStatus(Response::HTTP_OK);
+        $response->assertSeeLivewire('scrim-overview');
+        $response->assertSee('Game Log');
+        $response->assertSee('Top Slayer');
     }
 
     public function test_loading_scrim_matches_page_with_data_as_ffa(): void

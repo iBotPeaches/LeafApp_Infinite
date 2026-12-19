@@ -4,6 +4,7 @@
         <tr>
             <th>Gamertag</th>
             <th><abbr title="Games Played">GP</abbr></th>
+            <th style="white-space: nowrap"><abbr title="Wins - Losses">W-L</abbr></th>
             <th><abbr title="Kills">K</abbr></th>
             <th><abbr title="Deaths">D</abbr></th>
             <th><abbr title="Assists">A</abbr></th>
@@ -11,8 +12,9 @@
             <th><abbr title="Kills + (Assists * .3) / Deaths">KDA</abbr></th>
             <th><abbr title="Shots Hit / Shots Taken">Accuracy</abbr></th>
             <th><abbr title="Damage Dealt">Dmg. Dealt</abbr></th>
-            <th><abbr title="Damage Taken">Dmg. Taken</abbr></th>
-            <th><abbr title="Ordered by Points">Avg Score</abbr></th>
+            <th class="is-hidden-mobile"><abbr title="Damage Taken">Dmg. Taken</abbr></th>
+            <th class="is-hidden-mobile">Medals</th>
+            <th class="is-hidden-mobile"><abbr title="Ordered by Points">Avg Score</abbr></th>
             <th>Avg Rank</th>
         </tr>
         </thead>
@@ -21,7 +23,7 @@
             <tr>
                 <td>
                     <article class="media">
-                        <figure class="media-left">
+                        <figure class="media-left is-hidden-mobile">
                             <p class="image is-32x32">
                                 @include('partials.game.team_emblem_url')
                             </p>
@@ -34,6 +36,7 @@
                     </article>
                 </td>
                 <td>{{ $gamePlayer->gameCount }}</td>
+                <td style="white-space: nowrap">{{ $gamePlayer->winCount }}-{{ $gamePlayer->gameCount - $gamePlayer->winCount }}</td>
                 <td>{{ $gamePlayer->kills }}</td>
                 <td>{{ $gamePlayer->deaths }}</td>
                 <td>{{ $gamePlayer->assists }}</td>
@@ -49,10 +52,11 @@
                 <td>
                     {{ number_format($gamePlayer->damage_dealt, 0) }}
                 </td>
-                <td>
+                <td class="is-hidden-mobile">
                     {{ number_format($gamePlayer->damage_taken, 0) }}
                 </td>
-                <td>{{ $gamePlayer->formatted_score }}</td>
+                <td class="is-hidden-mobile">{{ number_format($gamePlayer->medal_count) }}</td>
+                <td class="is-hidden-mobile">{{ $gamePlayer->formatted_score }}</td>
                 <td>
                     {{ number_format($gamePlayer->rank, 1) }}
                     @if (!$gamePlayer->was_at_end)

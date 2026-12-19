@@ -2,6 +2,10 @@
     /** @var App\Models\Game $game */
 ?>
 <article class="tile is-child notification {{ $game->winner?->color }}">
+    <p class="heading">
+        Game {{ $loop->iteration }}
+        <span class="is-pulled-right">{{ $game->duration }}</span>
+    </p>
     <p class="title">
         <a href="{{ route('game', [$game]) }}">
             {{ $game->map->shorthand }}
@@ -15,9 +19,7 @@
         @if ($game->winner)
             <span class="is-pulled-right">
                 @foreach ($game->winner->players as $player)
-                    <span class="has-tooltip-arrow" data-tooltip="{{ $player->player->gamertag }}">
-                        <img class="image is-inline is-32x32" src="{{ $player->player->emblem_url }}" alt="Emblem"/>
-                    </span>
+                    @include('partials.scrim.emblem', ['player' => $player->player, 'team' => $game->winner])
                 @endforeach
             </span>
         @endif

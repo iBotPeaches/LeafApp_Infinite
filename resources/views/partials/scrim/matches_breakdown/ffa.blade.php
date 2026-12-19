@@ -4,6 +4,10 @@
 $winningPlayer = $game->players->sortBy('rank')->first();
 ?>
 <article class="tile is-child notification is-dark">
+    <p class="heading">
+        Game {{ $loop->iteration }}
+        <span class="is-pulled-right">{{ $game->duration }}</span>
+    </p>
     <p class="title">
         <a href="{{ route('game', [$game]) }}">
             {{ $game->map->shorthand }}
@@ -18,9 +22,7 @@ $winningPlayer = $game->players->sortBy('rank')->first();
         {{ $game->gamevariant?->name ?? $game->category?->name }}
         @if ($winningPlayer)
             <span class="is-pulled-right">
-                <span class="has-tooltip-arrow" data-tooltip="{{ $winningPlayer->player->gamertag }}">
-                    <img class="image is-inline is-32x32" src="{{ $winningPlayer->player->emblem_url }}" alt="Emblem" />
-                </span>
+                @include('partials.scrim.emblem', ['player' => $winningPlayer->player, 'team' => null])
             </span>
         @endif
     </p>

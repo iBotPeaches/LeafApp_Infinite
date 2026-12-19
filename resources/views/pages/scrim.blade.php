@@ -3,9 +3,9 @@
 @section('content')
     <div class="columns">
         <div class="column">
-            <h1 class="title">Scrim</h1>
+            <h1 class="title">Scrim #{{ $scrim->id }}</h1>
             <h2 class="subtitle">
-                {{ $scrim->games->count() }} games played
+                {{ $scrim->games->count() }} {{ Str::plural('game', $scrim->games->count()) }} played
             </h2>
         </div>
         <div class="column is-four-fifths">
