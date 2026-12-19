@@ -44,6 +44,8 @@ class ExportGameTest extends TestCase
             'game_id' => $game->id,
             'team_id' => Team::factory()->createOne(['name' => 'Cobra'])->id,
             'internal_team_id' => 1,
+            'score' => 4200,
+            'final_score' => 50,
         ]);
         $earned = Medal::factory()->createOne(['name' => 'Double Kill']);
         Medal::factory()->createOne(['name' => 'Back Smack']);
@@ -66,6 +68,8 @@ class ExportGameTest extends TestCase
         $this->assertCount(1, $rows);
         $this->assertSame('Cobra', $rows[0]['Team']);
         $this->assertSame('1', $rows[0]['TeamId']);
+        $this->assertSame('4200', $rows[0]['TeamScore']);
+        $this->assertSame('50', $rows[0]['TeamFinalScore']);
         $this->assertSame('3', $rows[0]['MedalDoubleKill']);
         $this->assertSame('0', $rows[0]['MedalBackSmack']);
     }
