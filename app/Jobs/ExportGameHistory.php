@@ -15,6 +15,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class ExportGameHistory implements ShouldQueue
 {
@@ -33,6 +34,8 @@ class ExportGameHistory implements ShouldQueue
         'Queue',
         'PreCsr',
         'PostCsr',
+        'Team',
+        'TeamId',
         'WinningTeam',
         'WinningTeamCSR',
         'WinningTeamMMR',
@@ -94,9 +97,23 @@ class ExportGameHistory implements ShouldQueue
         $this->playerTab = $playerTab;
     }
 
+    /**
+     * Static columns followed by one column per medal (e.g. "MedalDoubleKill").
+     */
+    public static function header(): array
+    {
+        return array_merge(
+            self::$header,
+            ExportGame::medals()
+                ->map(fn (Medal $medal) => 'Medal'.Str::studly($medal->name))
+                ->all()
+        );
+    }
+
     public function handle(): array
     {
-        GamePlayer::$medalCache = Medal::all();
+        $medals = ExportGame::medals();
+        GamePlayer::$medalCache = $medals;
 
         $query = GamePlayer::query()
             ->select('game_players.*')
@@ -138,8 +155,8 @@ class ExportGameHistory implements ShouldQueue
 
         $query
             ->orderBy('games.occurred_at')
-            ->chunk(500, function (Collection $players) {
-                $players->each(function (GamePlayer $gamePlayer) {
+            ->chunk(500, function (Collection $players) use ($medals) {
+                $players->each(function (GamePlayer $gamePlayer) use ($medals) {
                     $perfectMedal = $gamePlayer->hydrated_medals->firstWhere('name', 'Perfect');
 
                     $this->data[] = [
@@ -155,6 +172,8 @@ class ExportGameHistory implements ShouldQueue
                         $gamePlayer->game->playlist?->queue?->description,
                         $gamePlayer->pre_csr ?? 0,
                         $gamePlayer->post_csr ?? 0,
+                        $gamePlayer->team?->team?->name,
+                        $gamePlayer->team?->internal_team_id,
                         $gamePlayer->game->winner?->team?->name,
                         $gamePlayer->game->winner?->csr,
                         $gamePlayer->game->winner?->mmr,
@@ -202,6 +221,7 @@ class ExportGameHistory implements ShouldQueue
                         $perfectMedal->count ?? 0,
                         $gamePlayer->medal_count,
                         $gamePlayer->game->duration_seconds,
+                        ...$medals->map(fn (Medal $medal) => $gamePlayer->medals[$medal->id] ?? 0)->all(),
                     ];
                 });
             });

@@ -60,7 +60,7 @@ class PlayerController extends Controller
         /** @var array $data */
         $data = ExportGameHistory::dispatchSync($player, $playerType);
         $writer = Writer::createFromString();
-        $writer->insertOne(ExportGameHistory::$header);
+        $writer->insertOne(ExportGameHistory::header());
         $writer->insertAll($data);
 
         $suffix = match ($playerType) {

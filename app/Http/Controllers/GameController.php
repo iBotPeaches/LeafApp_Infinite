@@ -28,7 +28,7 @@ class GameController extends Controller
         $data = ExportGame::dispatchSync($game);
 
         $writer = Writer::createFromString();
-        $writer->insertOne(ExportGame::$header);
+        $writer->insertOne(ExportGame::header());
         $writer->insertAll($data);
 
         $title = Str::slug($game->name.'-'.$game->occurred_at->toCookieString().'-export').'.csv';
