@@ -7,36 +7,26 @@
             This scrim has no games attached to it.
         </div>
     @else
-        <div class="level">
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading">Games</p>
-                    <p class="title">{{ $summary->games->count() }}</p>
-                </div>
+        <div class="columns is-mobile is-multiline is-centered has-text-centered">
+            <div class="column is-one-third-mobile">
+                <p class="heading">Games</p>
+                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ $summary->games->count() }}</p>
             </div>
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading">Time Played</p>
-                    <p class="title">{{ $summary->getDuration() }}</p>
-                </div>
+            <div class="column is-one-third-mobile">
+                <p class="heading">Time</p>
+                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ $summary->getDuration() }}</p>
             </div>
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading">Players</p>
-                    <p class="title">{{ $summary->getPlayerCount() }}</p>
-                </div>
+            <div class="column is-one-third-mobile">
+                <p class="heading">Players</p>
+                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ $summary->getPlayerCount() }}</p>
             </div>
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading">Total Kills</p>
-                    <p class="title">{{ number_format($summary->totalKills) }}</p>
-                </div>
+            <div class="column is-one-third-mobile">
+                <p class="heading">Kills</p>
+                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ number_format($summary->totalKills) }}</p>
             </div>
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading">Total Medals</p>
-                    <p class="title">{{ number_format($summary->totalMedals) }}</p>
-                </div>
+            <div class="column is-one-third-mobile">
+                <p class="heading">Medals</p>
+                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ number_format($summary->totalMedals) }}</p>
             </div>
         </div>
 

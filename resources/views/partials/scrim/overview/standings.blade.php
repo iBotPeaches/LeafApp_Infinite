@@ -7,21 +7,24 @@
         <tr>
             <th>#</th>
             <th>Side</th>
-            <th>Roster</th>
             <th><abbr title="Wins">W</abbr></th>
             <th><abbr title="Losses">L</abbr></th>
-            <th><abbr title="Draws">D</abbr></th>
+            <th class="is-hidden-mobile"><abbr title="Draws">D</abbr></th>
         </tr>
         </thead>
         <tbody>
         @foreach ($summary->sides as $side)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td style="white-space: nowrap">{{ $side['name'] }}</td>
-                <td>@include('partials.scrim.overview.roster', ['side' => $side])</td>
+                <td style="width: 100%; white-space: normal">
+                    <p class="has-text-weight-semibold">{{ $side['name'] }}</p>
+                    <div class="is-flex is-flex-wrap-wrap">
+                        @include('partials.scrim.overview.roster', ['side' => $side, 'size' => null])
+                    </div>
+                </td>
                 <td>{{ $side['wins'] }}</td>
                 <td>{{ $side['losses'] }}</td>
-                <td>{{ $side['draws'] }}</td>
+                <td class="is-hidden-mobile">{{ $side['draws'] }}</td>
             </tr>
         @endforeach
         </tbody>
