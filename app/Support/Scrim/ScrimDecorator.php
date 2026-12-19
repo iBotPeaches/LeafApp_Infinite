@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Scrim;
 
+use App\Enums\Outcome;
 use App\Models\Game;
 use App\Models\GamePlayer;
 use App\Models\Scrim;
@@ -21,12 +22,15 @@ class ScrimDecorator
         $scrim->games->each(function (Game $game) {
             $game->players->each(function (GamePlayer $gamePlayer) {
                 $playerId = $gamePlayer->player_id;
+                $isWin = $gamePlayer->outcome->is(Outcome::WIN()) ? 1 : 0;
 
                 if (! isset($this->mergedStats[$playerId])) {
                     $this->mergedStats[$playerId] = $gamePlayer;
                     $this->mergedStats[$playerId]['gameCount'] = 1;
+                    $this->mergedStats[$playerId]['winCount'] = $isWin;
                 } else {
                     $this->mergedStats[$playerId]['gameCount'] += 1;
+                    $this->mergedStats[$playerId]['winCount'] += $isWin;
 
                     $this->mergedStats[$playerId]['kills'] += $gamePlayer->kills;
                     $this->mergedStats[$playerId]['deaths'] += $gamePlayer->deaths;
@@ -38,6 +42,7 @@ class ScrimDecorator
                     $this->mergedStats[$playerId]['rank'] += $gamePlayer->rank;
                     $this->mergedStats[$playerId]['damage_dealt'] += $gamePlayer->damage_dealt;
                     $this->mergedStats[$playerId]['damage_taken'] += $gamePlayer->damage_taken;
+                    $this->mergedStats[$playerId]['medal_count'] += $gamePlayer->medal_count;
                 }
             });
         });

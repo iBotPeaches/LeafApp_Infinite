@@ -7,6 +7,7 @@
             <thead>
             <tr>
                 <th>Scrim</th>
+                <th>Games</th>
                 <th>Created By</th>
                 <th>Date</th>
             </tr>
@@ -18,7 +19,11 @@
                         <a href="{{ route('scrim', [$scrim]) }}">
                             Scrim {{ $scrim->id }}
                         </a>
+                        @if (!$scrim->is_complete)
+                            <span class="tag is-info is-light">Processing</span>
+                        @endif
                     </td>
+                    <td>{{ $scrim->games_count }}</td>
                     <td>
                         @if ($scrim->user->player)
                             @include('partials.links.player', ['player' => $scrim->user->player])

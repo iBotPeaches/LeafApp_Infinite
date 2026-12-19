@@ -19,10 +19,11 @@ class ScrimMatches extends Component
             'games.teams.players',
             'games.category',
             'games.map',
+            'games.gamevariant',
         ]);
 
         return view('livewire.scrim-matches', [
-            'games' => $this->scrim->games,
+            'games' => $this->scrim->games->sortBy('occurred_at')->values(),
         ]);
     }
 }

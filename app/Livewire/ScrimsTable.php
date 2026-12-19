@@ -22,6 +22,7 @@ class ScrimsTable extends Component
     {
         $scrims = Scrim::query()
             ->with('user.player')
+            ->withCount('games')
             ->orderByDesc('created_at')
             ->paginate();
 

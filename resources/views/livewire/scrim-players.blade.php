@@ -4,6 +4,7 @@
         <tr>
             <th>Gamertag</th>
             <th><abbr title="Games Played">GP</abbr></th>
+            <th><abbr title="Wins - Losses">W-L</abbr></th>
             <th><abbr title="Kills">K</abbr></th>
             <th><abbr title="Deaths">D</abbr></th>
             <th><abbr title="Assists">A</abbr></th>
@@ -12,6 +13,7 @@
             <th><abbr title="Shots Hit / Shots Taken">Accuracy</abbr></th>
             <th><abbr title="Damage Dealt">Dmg. Dealt</abbr></th>
             <th><abbr title="Damage Taken">Dmg. Taken</abbr></th>
+            <th>Medals</th>
             <th><abbr title="Ordered by Points">Avg Score</abbr></th>
             <th>Avg Rank</th>
         </tr>
@@ -34,6 +36,7 @@
                     </article>
                 </td>
                 <td>{{ $gamePlayer->gameCount }}</td>
+                <td>{{ $gamePlayer->winCount }}-{{ $gamePlayer->gameCount - $gamePlayer->winCount }}</td>
                 <td>{{ $gamePlayer->kills }}</td>
                 <td>{{ $gamePlayer->deaths }}</td>
                 <td>{{ $gamePlayer->assists }}</td>
@@ -52,6 +55,7 @@
                 <td>
                     {{ number_format($gamePlayer->damage_taken, 0) }}
                 </td>
+                <td>{{ number_format($gamePlayer->medal_count) }}</td>
                 <td>{{ $gamePlayer->formatted_score }}</td>
                 <td>
                     {{ number_format($gamePlayer->rank, 1) }}
