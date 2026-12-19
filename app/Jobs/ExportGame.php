@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Models\Game;
+use App\Models\GamePlayer;
+use App\Models\Medal;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class ExportGame implements ShouldQueue
 {
@@ -47,6 +51,8 @@ class ExportGame implements ShouldQueue
         'Score',
         'Perfects',
         'Medals',
+        'Team',
+        'TeamId',
         'TeamOutcome',
         'TeamRank',
         'TeamScore',
@@ -64,9 +70,36 @@ class ExportGame implements ShouldQueue
         $this->game = $game;
     }
 
+    /**
+     * Static columns followed by one column per medal (e.g. "MedalDoubleKill").
+     */
+    public static function header(): array
+    {
+        return array_merge(
+            self::$header,
+            self::medals()
+                ->map(fn (Medal $medal) => 'Medal'.Str::studly($medal->name))
+                ->all()
+        );
+    }
+
+    /**
+     * @return Collection<int, Medal>
+     */
+    public static function medals(): Collection
+    {
+        return Medal::query()
+            ->orderBy('name')
+            ->orderBy('id')
+            ->get();
+    }
+
     public function handle(): array
     {
         $this->game->load('players.team.players');
+
+        $medals = self::medals();
+        GamePlayer::$medalCache = $medals;
 
         foreach ($this->game->players->sortBy('outcome') as $gamePlayer) {
             $perfectMedal = $gamePlayer->hydrated_medals->firstWhere('name', 'Perfect');
@@ -105,14 +138,19 @@ class ExportGame implements ShouldQueue
                 $gamePlayer->getRawOriginal('score'),
                 $perfectMedal->count ?? 0,
                 $gamePlayer->medal_count,
+                $team?->team?->name,
+                $team?->internal_team_id,
                 $team?->outcome?->description,
                 $team?->rank,
                 $team?->score,
                 $team?->mmr,
                 $team?->csr,
                 $this->game->duration_seconds,
+                ...$medals->map(fn (Medal $medal) => $gamePlayer->medals[$medal->id] ?? 0)->all(),
             ];
         }
+
+        GamePlayer::$medalCache = null;
 
         return $this->data;
     }
