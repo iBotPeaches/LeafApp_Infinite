@@ -76,6 +76,44 @@ class ScrimSummaryTest extends TestCase
         $this->assertNotSame('Sub', $awards['Best K/D']['player']->gamertag);
     }
 
+    public function test_draws_are_tracked_and_empty_teams_are_ignored(): void
+    {
+        // Arrange
+        $scrim = Scrim::factory()->createOne();
+        $game = Game::factory()->createOne(['is_ffa' => false]);
+
+        foreach ([0, 1] as $internalTeamId) {
+            $team = GameTeam::factory()->createOne([
+                'game_id' => $game->id,
+                'internal_team_id' => $internalTeamId,
+                'outcome' => Outcome::DRAW,
+            ]);
+            GamePlayer::factory()->createOne([
+                'game_id' => $game->id,
+                'game_team_id' => $team->id,
+                'outcome' => Outcome::DRAW,
+            ]);
+        }
+
+        // Observers end up on a team with nobody on it.
+        GameTeam::factory()->createOne([
+            'game_id' => $game->id,
+            'internal_team_id' => 2,
+            'outcome' => Outcome::LOSS,
+        ]);
+
+        GameScrim::factory()->createOne(['scrim_id' => $scrim->id, 'game_id' => $game->id]);
+
+        // Act
+        $summary = new ScrimSummary($scrim);
+
+        // Assert
+        $this->assertCount(2, $summary->sides);
+        $this->assertSame([1, 1], array_column($summary->sides, 'draws'));
+        $this->assertSame([0, 0], array_column($summary->sides, 'wins'));
+        $this->assertNull($summary->gameLog[0]['winner']);
+    }
+
     public function test_ffa_series_tracks_each_player(): void
     {
         // Arrange

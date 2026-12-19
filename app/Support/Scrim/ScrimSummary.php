@@ -268,14 +268,8 @@ class ScrimSummary
                     : strcasecmp($side['players'][$a]->gamertag, $side['players'][$b]->gamertag);
             });
 
-            $captain = Arr::first($side['players']);
-            if ($captain === null) {
-                continue;
-            }
-
-            $side['name'] = count($side['players']) > 1
-                ? 'Team '.$captain->gamertag
-                : $captain->gamertag;
+            $captain = Arr::first($side['players'])->gamertag ?? 'Unknown';
+            $side['name'] = count($side['players']) > 1 ? 'Team '.$captain : $captain;
         }
         unset($side);
 
