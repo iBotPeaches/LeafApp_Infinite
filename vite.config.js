@@ -13,7 +13,7 @@ export default defineConfig({
         ]),
         purge({
             templates: ['blade'],
-            rehash: false,
+            rehash: true,
             safelist: {
                 greedy: [
                     /orange/,
