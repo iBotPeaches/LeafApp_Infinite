@@ -4612,16 +4612,16 @@
         },
         {
             "name": "sentry/sentry",
-            "version": "4.39.0",
+            "version": "4.40.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getsentry/sentry-php.git",
-                "reference": "a20fd258d650e302d1e16d6122cc0718e82354f4"
+                "reference": "39f08352d655c63072cbac93ae6388c429107d89"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getsentry/sentry-php/zipball/a20fd258d650e302d1e16d6122cc0718e82354f4",
-                "reference": "a20fd258d650e302d1e16d6122cc0718e82354f4",
+                "url": "https://api.github.com/repos/getsentry/sentry-php/zipball/39f08352d655c63072cbac93ae6388c429107d89",
+                "reference": "39f08352d655c63072cbac93ae6388c429107d89",
                 "shasum": ""
             },
             "require": {
@@ -4693,7 +4693,7 @@
             ],
             "support": {
                 "issues": "https://github.com/getsentry/sentry-php/issues",
-                "source": "https://github.com/getsentry/sentry-php/tree/4.39.0"
+                "source": "https://github.com/getsentry/sentry-php/tree/4.40.0"
             },
             "funding": [
                 {
@@ -4705,27 +4705,27 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-12-01T15:52:55+00:00"
+            "time": "2026-12-09T14:25:12+00:00"
         },
         {
             "name": "sentry/sentry-laravel",
-            "version": "4.31.0",
+            "version": "4.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getsentry/sentry-laravel.git",
-                "reference": "f40666aad6261a7cbc94bca061b3514ba09eeaa1"
+                "reference": "6cf9bf5def8426442a8ec215b138687eee4654eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getsentry/sentry-laravel/zipball/f40666aad6261a7cbc94bca061b3514ba09eeaa1",
-                "reference": "f40666aad6261a7cbc94bca061b3514ba09eeaa1",
+                "url": "https://api.github.com/repos/getsentry/sentry-laravel/zipball/6cf9bf5def8426442a8ec215b138687eee4654eb",
+                "reference": "6cf9bf5def8426442a8ec215b138687eee4654eb",
                 "shasum": ""
             },
             "require": {
                 "illuminate/support": "^6.0 | ^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0",
                 "nyholm/psr7": "^1.0",
                 "php": "^7.2 | ^8.0",
-                "sentry/sentry": "^4.38.0",
+                "sentry/sentry": "^4.40.0",
                 "symfony/psr-http-message-bridge": "^1.0 | ^2.0 | ^6.0 | ^7.0 | ^8.0"
             },
             "require-dev": {
@@ -4785,7 +4785,7 @@
             ],
             "support": {
                 "issues": "https://github.com/getsentry/sentry-laravel/issues",
-                "source": "https://github.com/getsentry/sentry-laravel/tree/4.31.0"
+                "source": "https://github.com/getsentry/sentry-laravel/tree/4.32.0"
             },
             "funding": [
                 {
@@ -4797,7 +4797,7 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-19T14:23:20+00:00"
+            "time": "2026-12-17T16:09:17+00:00"
         },
         {
             "name": "spatie/commonmark-shiki-highlighter",
@@ -7590,16 +7590,16 @@
         },
         {
             "name": "symfony/psr-http-message-bridge",
-            "version": "v8.2.0",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/psr-http-message-bridge.git",
-                "reference": "3d6c3785ee0aa498f6d912f1af7cf48fd978705b"
+                "reference": "dc389b90bf40d300bfea0298e36cb851f38ee5e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/3d6c3785ee0aa498f6d912f1af7cf48fd978705b",
-                "reference": "3d6c3785ee0aa498f6d912f1af7cf48fd978705b",
+                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/dc389b90bf40d300bfea0298e36cb851f38ee5e5",
+                "reference": "dc389b90bf40d300bfea0298e36cb851f38ee5e5",
                 "shasum": ""
             },
             "require": {
@@ -7653,7 +7653,7 @@
                 "psr-7"
             ],
             "support": {
-                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v8.2.0"
+                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -7673,7 +7673,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T14:12:36+00:00"
+            "time": "2026-12-15T18:49:40+00:00"
         },
         {
             "name": "symfony/routing",
