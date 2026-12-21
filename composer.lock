@@ -4942,16 +4942,16 @@
         },
         {
             "name": "spatie/laravel-markdown",
-            "version": "2.8.0",
+            "version": "2.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-markdown.git",
-                "reference": "eabe8c7e31c2739ad0fe63ba04eb2e3189608187"
+                "reference": "f218cc2a238f6dde404d6319c9e842e8e48428f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-markdown/zipball/eabe8c7e31c2739ad0fe63ba04eb2e3189608187",
-                "reference": "eabe8c7e31c2739ad0fe63ba04eb2e3189608187",
+                "url": "https://api.github.com/repos/spatie/laravel-markdown/zipball/f218cc2a238f6dde404d6319c9e842e8e48428f2",
+                "reference": "f218cc2a238f6dde404d6319c9e842e8e48428f2",
                 "shasum": ""
             },
             "require": {
@@ -4968,11 +4968,11 @@
                 "brianium/paratest": "^6.2|^7.8",
                 "nunomaduro/collision": "^5.3|^6.0|^7.0|^8.0",
                 "orchestra/testbench": "^6.15|^7.0|^8.0|^10.0|^11.0",
-                "pestphp/pest": "^1.22|^2.0|^3.7|^4.4",
-                "phpunit/phpunit": "^9.3|^11.5.3|^12.5.12",
+                "pestphp/pest": "^2.0|^3.7|^4.4|^5.0",
+                "phpunit/phpunit": "^10.5|^11.5.3|^12.5.12|^13.0",
                 "spatie/laravel-ray": "^1.23",
                 "spatie/pest-plugin-snapshots": "^1.1|^2.2|^3.0",
-                "vimeo/psalm": "^4.8|^6.7"
+                "vimeo/psalm": "^4.8|^6.7|^7.0"
             },
             "type": "library",
             "extra": {
@@ -5006,7 +5006,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/laravel-markdown/tree/2.8.0"
+                "source": "https://github.com/spatie/laravel-markdown/tree/2.8.1"
             },
             "funding": [
                 {
@@ -5014,7 +5014,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-22T18:53:36+00:00"
+            "time": "2026-12-17T09:40:13+00:00"
         },
         {
             "name": "spatie/laravel-package-tools",
