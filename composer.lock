@@ -4861,22 +4861,22 @@
         },
         {
             "name": "spatie/crawler",
-            "version": "9.4.4",
+            "version": "9.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/crawler.git",
-                "reference": "0fef16b71cee6d9e798753775d69652ac478b6be"
+                "reference": "6e430baceabf724b6e15132eff90ba15d17ce98e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/crawler/zipball/0fef16b71cee6d9e798753775d69652ac478b6be",
-                "reference": "0fef16b71cee6d9e798753775d69652ac478b6be",
+                "url": "https://api.github.com/repos/spatie/crawler/zipball/6e430baceabf724b6e15132eff90ba15d17ce98e",
+                "reference": "6e430baceabf724b6e15132eff90ba15d17ce98e",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
                 "guzzlehttp/guzzle": "^7.8.2 || ^8.0",
-                "guzzlehttp/psr7": "^2.6.3 || ^3.0",
+                "guzzlehttp/psr7": "^2.12.2 || ^3.0",
                 "php": "^8.4",
                 "psr/http-client": "^1.0",
                 "spatie/robots-txt": "^2.0",
@@ -4926,7 +4926,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/crawler/issues",
-                "source": "https://github.com/spatie/crawler/tree/9.4.4"
+                "source": "https://github.com/spatie/crawler/tree/9.5.2"
             },
             "funding": [
                 {
@@ -4938,7 +4938,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T11:07:07+00:00"
+            "time": "2026-12-18T10:57:04+00:00"
         },
         {
             "name": "spatie/laravel-markdown",
@@ -5079,16 +5079,16 @@
         },
         {
             "name": "spatie/laravel-sitemap",
-            "version": "8.2.0",
+            "version": "8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-sitemap.git",
-                "reference": "51f52030ab22abf5e95ed037fea5f8073114e784"
+                "reference": "3869af1c1d64447681197ab7de94f9e53fb8a7a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-sitemap/zipball/51f52030ab22abf5e95ed037fea5f8073114e784",
-                "reference": "51f52030ab22abf5e95ed037fea5f8073114e784",
+                "url": "https://api.github.com/repos/spatie/laravel-sitemap/zipball/3869af1c1d64447681197ab7de94f9e53fb8a7a3",
+                "reference": "3869af1c1d64447681197ab7de94f9e53fb8a7a3",
                 "shasum": ""
             },
             "require": {
@@ -5141,7 +5141,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/laravel-sitemap/tree/8.2.0"
+                "source": "https://github.com/spatie/laravel-sitemap/tree/8.2.2"
             },
             "funding": [
                 {
@@ -5149,20 +5149,20 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-06-24T07:59:14+00:00"
+            "time": "2026-12-18T10:13:04+00:00"
         },
         {
             "name": "spatie/robots-txt",
-            "version": "2.6.0",
+            "version": "2.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/robots-txt.git",
-                "reference": "a416c58e9572c8680d3c3720184b8ffb8320720d"
+                "reference": "2e3a90ec7d05ed9e6b8380029ed334d6bcb515bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/robots-txt/zipball/a416c58e9572c8680d3c3720184b8ffb8320720d",
-                "reference": "a416c58e9572c8680d3c3720184b8ffb8320720d",
+                "url": "https://api.github.com/repos/spatie/robots-txt/zipball/2e3a90ec7d05ed9e6b8380029ed334d6bcb515bc",
+                "reference": "2e3a90ec7d05ed9e6b8380029ed334d6bcb515bc",
                 "shasum": ""
             },
             "require": {
@@ -5197,7 +5197,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/robots-txt/issues",
-                "source": "https://github.com/spatie/robots-txt/tree/2.6.0"
+                "source": "https://github.com/spatie/robots-txt/tree/2.7.2"
             },
             "funding": [
                 {
@@ -5209,7 +5209,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-06T12:00:00+00:00"
+            "time": "2026-12-17T12:10:08+00:00"
         },
         {
             "name": "spatie/shiki-php",
@@ -5595,16 +5595,16 @@
         },
         {
             "name": "symfony/dom-crawler",
-            "version": "v8.2.0",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/dom-crawler.git",
-                "reference": "0bf3e73ed0d98abc2be097896a048cbc1518b98a"
+                "reference": "e4fab5f834ac14322d5eb16ddbd010101a61cf9d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/dom-crawler/zipball/0bf3e73ed0d98abc2be097896a048cbc1518b98a",
-                "reference": "0bf3e73ed0d98abc2be097896a048cbc1518b98a",
+                "url": "https://api.github.com/repos/symfony/dom-crawler/zipball/e4fab5f834ac14322d5eb16ddbd010101a61cf9d",
+                "reference": "e4fab5f834ac14322d5eb16ddbd010101a61cf9d",
                 "shasum": ""
             },
             "require": {
@@ -5641,7 +5641,7 @@
             "description": "Eases DOM navigation for HTML and XML documents",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/dom-crawler/tree/v8.2.0"
+                "source": "https://github.com/symfony/dom-crawler/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -5661,7 +5661,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T08:03:22+00:00"
+            "time": "2026-12-15T18:50:07+00:00"
         },
         {
             "name": "symfony/error-handler",
