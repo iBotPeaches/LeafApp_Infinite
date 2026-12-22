@@ -7,6 +7,7 @@ namespace App\Support\Modes;
 use App\Enums\Outcome;
 use App\Models\Category;
 use App\Models\Map;
+use Illuminate\Support\Str;
 use stdClass;
 
 class ModeResult
@@ -37,6 +38,7 @@ class ModeResult
 
     public function key(): string
     {
-        return $this->mapName.$this->categoryId;
+        // Keep the original name for the map lookup, even if only the ranked variant exists.
+        return $this->categoryId.':'.Str::chopEnd($this->mapName, ' - Ranked');
     }
 }
