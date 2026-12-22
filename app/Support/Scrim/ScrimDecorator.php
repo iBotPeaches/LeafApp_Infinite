@@ -25,7 +25,7 @@ class ScrimDecorator
                 $isWin = $gamePlayer->outcome->is(Outcome::WIN()) ? 1 : 0;
 
                 if (! isset($this->mergedStats[$playerId])) {
-                    $this->mergedStats[$playerId] = $gamePlayer;
+                    $this->mergedStats[$playerId] = clone $gamePlayer;
                     $this->mergedStats[$playerId]['gameCount'] = 1;
                     $this->mergedStats[$playerId]['winCount'] = $isWin;
                 } else {
@@ -35,8 +35,6 @@ class ScrimDecorator
                     $this->mergedStats[$playerId]['kills'] += $gamePlayer->kills;
                     $this->mergedStats[$playerId]['deaths'] += $gamePlayer->deaths;
                     $this->mergedStats[$playerId]['assists'] += $gamePlayer->assists;
-                    $this->mergedStats[$playerId]['kd'] += $gamePlayer->kd;
-                    $this->mergedStats[$playerId]['kda'] += $gamePlayer->kda;
                     $this->mergedStats[$playerId]['accuracy'] += $gamePlayer->accuracy;
                     $this->mergedStats[$playerId]['score'] += $gamePlayer->score;
                     $this->mergedStats[$playerId]['rank'] += $gamePlayer->rank;
@@ -47,9 +45,9 @@ class ScrimDecorator
             });
         });
 
-        foreach ($this->mergedStats as &$mergedStat) {
-            $mergedStat['kd'] = $mergedStat['kd'] / $mergedStat['gameCount'];
-            $mergedStat['kda'] = $mergedStat['kda'] / $mergedStat['gameCount'];
+        foreach ($this->mergedStats as $mergedStat) {
+            $mergedStat['kd'] = $mergedStat['kills'] / max($mergedStat['deaths'], 1);
+            $mergedStat['kda'] = $mergedStat['kills'] + ($mergedStat['assists'] / 3) - $mergedStat['deaths'];
             $mergedStat['accuracy'] = $mergedStat['accuracy'] / $mergedStat['gameCount'];
             $mergedStat['score'] = $mergedStat['score'] / $mergedStat['gameCount'];
             $mergedStat['rank'] = $mergedStat['rank'] / $mergedStat['gameCount'];

@@ -9,7 +9,7 @@
             <th><abbr title="Deaths">D</abbr></th>
             <th><abbr title="Assists">A</abbr></th>
             <th><abbr title="Kills / Deaths">KD</abbr></th>
-            <th><abbr title="Kills + (Assists * .3) / Deaths">KDA</abbr></th>
+            <th><abbr title="Kills + (Assists / 3) - Deaths">KDA</abbr></th>
             <th><abbr title="Shots Hit / Shots Taken">Accuracy</abbr></th>
             <th><abbr title="Damage Dealt">Dmg. Dealt</abbr></th>
             <th class="is-hidden-mobile"><abbr title="Damage Taken">Dmg. Taken</abbr></th>
