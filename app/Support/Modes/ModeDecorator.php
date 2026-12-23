@@ -20,8 +20,6 @@ class ModeDecorator
 
     public function __construct(Player $player, ?Season $season = null)
     {
-        $sums = [];
-
         // If we pre-query the gameIds in for the player. We can cut the next query down by millions
         $gameIds = GamePlayer::query()
             ->select('game_id')
@@ -56,16 +54,20 @@ class ModeDecorator
                     Outcome::LOSS(),
                 ]);
             })
-            ->each(function (ModeResult $modeResult) use (&$sums) {
-                if (! isset($sums[$modeResult->key()])) {
-                    $sums[$modeResult->key()] = 0;
-                }
+            ->groupBy(fn (ModeResult $row) => $row->key())
+            ->flatMap(function (Collection $mode) {
+                $total = $mode->sum('total');
 
-                $sums[$modeResult->key()] += $modeResult->total;
-            })
-            ->each(function (ModeResult $modeResult) use ($sums) {
-                $modeResult->percentWon = ($modeResult->total / $sums[$modeResult->key()]) * 100;
-                $modeResult->summedTotal = $sums[$modeResult->key()];
+                return $mode->groupBy(fn (ModeResult $row) => (int) $row->outcome->value)
+                    ->map(function (Collection $rows) use ($total) {
+                        /** @var ModeResult $result */
+                        $result = $rows->first();
+                        $result->total = $rows->sum('total');
+                        $result->summedTotal = $total;
+                        $result->percentWon = ($result->total / $total) * 100;
+
+                        return $result;
+                    });
             });
 
         $mapNames = $modes->pluck('mapName')->unique();
@@ -84,7 +86,9 @@ class ModeDecorator
         $this->modes = $modes
             ->map(function (ModeResult $modeResult) use ($maps, $categories) {
                 $modeResult->map = $maps[$modeResult->mapName];
-                $modeResult->category = $categories[$modeResult->categoryId] ?? null;
+                if ($modeResult->categoryId !== null) {
+                    $modeResult->category = $categories[$modeResult->categoryId] ?? null;
+                }
 
                 return $modeResult;
             });
