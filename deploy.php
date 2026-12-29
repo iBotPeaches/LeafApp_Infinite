@@ -25,7 +25,6 @@ task('deploy', [
     'artisan:migrate',
     'artisan:storage:link',
     'npm:local:upload',
-    'artisan:horizon:assets',
     'artisan:livewire:assets',
     'app:version:file',
     'app:sentry:version',
@@ -52,11 +51,6 @@ task('app:sentry:version', function () {
 task('app:sitemap', function () {
     cd('{{release_or_current_path}}');
     run('php artisan sitemap:generate');
-});
-
-task('artisan:horizon:assets', function () {
-    cd('{{release_or_current_path}}');
-    run('php artisan horizon:publish');
 });
 
 task('artisan:livewire:assets', function () {
