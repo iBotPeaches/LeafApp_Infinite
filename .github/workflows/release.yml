@@ -49,7 +49,7 @@ jobs:
         with:
           sourcemaps: './public/build/assets'
           url_prefix: '~/build/assets'
-          version: ${{ env.RELEASE_VERSION }}
+          release: ${{ env.RELEASE_VERSION }}
           environment: production
 
       - name: Release

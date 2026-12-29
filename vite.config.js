@@ -12,7 +12,7 @@ export default defineConfig({
             'resources/js/app.js',
         ]),
         purge({
-            templates: ['blade'],
+            paths: ['resources/views/**/*.blade.php'],
             rehash: true,
             safelist: {
                 greedy: [
