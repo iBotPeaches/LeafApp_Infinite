@@ -87,16 +87,16 @@ class Medal extends Model implements HasDotApi, Sitemapable
     public function getTooltipColorAttribute(): string
     {
         return match ((int) $this->difficulty->value) {
-            MedalDifficulty::LEGENDARY => 'has-tooltip-orange',
-            MedalDifficulty::MYTHIC => 'has-tooltip-purple',
-            MedalDifficulty::HEROIC => 'has-tooltip-info',
-            default => 'has-tooltip-success'
+            MedalDifficulty::LEGENDARY => 'tooltip-orange',
+            MedalDifficulty::MYTHIC => 'tooltip-purple',
+            MedalDifficulty::HEROIC => 'tooltip-info',
+            default => 'tooltip-success'
         };
     }
 
     public function getTextColorAttribute(): string
     {
-        return 'has-text-'.$this->color;
+        return 'text-'.$this->color;
     }
 
     public function toSitemapTag(): Url|string|array

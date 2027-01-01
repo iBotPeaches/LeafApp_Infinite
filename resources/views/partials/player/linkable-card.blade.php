@@ -1,5 +1,5 @@
 @if ($user->player && $player->id === $user->player->id)
-    <a class="button is-fullwidth is-small is-light is-danger" href="{{ route('playerUnlink', $player) }}" onclick="event.preventDefault(); document.getElementById('unlink-form').submit();">
+    <a class="btn w-full btn-sm btn-soft is-danger" href="{{ route('playerUnlink', $player) }}" onclick="event.preventDefault(); document.getElementById('unlink-form').submit();">
         This is not me.
     </a>
 
@@ -8,7 +8,7 @@
     </form>
 @endif
 @if (empty($user->player))
-    <a class="button is-fullwidth is-small is-primary" href="{{ route('playerLink', $player) }}" onclick="event.preventDefault(); document.getElementById('link-form').submit();">
+    <a class="btn w-full btn-sm is-primary" href="{{ route('playerLink', $player) }}" onclick="event.preventDefault(); document.getElementById('link-form').submit();">
         This is me.
     </a>
 

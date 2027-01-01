@@ -1,23 +1,23 @@
 <?php
     /** @var App\Models\Game $game */
 ?>
-<article class="tile is-child notification {{ $game->winner?->color }}">
-    <p class="heading">
+<article class="notification flow-root {{ $game->winner?->color }}">
+    <p class="mb-1 block text-xs tracking-wider uppercase">
         Game {{ $loop->iteration }}
-        <span class="is-pulled-right">{{ $game->duration }}</span>
+        <span class="float-right">{{ $game->duration }}</span>
     </p>
-    <p class="title">
+    <p class="text-3xl font-semibold leading-tight mb-1">
         <a href="{{ route('game', [$game]) }}">
             {{ $game->map->shorthand }}
         </a>
-        <span class="is-pulled-right">
+        <span class="float-right">
             <span class="tag is-dark">{{ $game->score }}</span>
         </span>
     </p>
-    <p class="subtitle">
+    <p class="text-xl leading-tight not-last:mb-6">
         {{ $game->gamevariant?->name ?? $game->category->name }}
         @if ($game->winner)
-            <span class="is-pulled-right">
+            <span class="float-right">
                 @foreach ($game->winner->players as $player)
                     @include('partials.scrim.emblem', ['player' => $player->player, 'team' => $game->winner])
                 @endforeach

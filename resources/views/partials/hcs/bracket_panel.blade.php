@@ -8,12 +8,12 @@
         Rounds
     </p>
     @foreach ($rounds as $roundNumber => $teams)
-        <a class="panel-block is-block"
+        <a class="panel-block"
            href="<?= route('championship', [$championship, $bracket, $roundNumber]); ?>"
         >
             Round {{ $roundNumber }}
-            <span class="is-pulled-right">
-                <span class="tag <?= $round == $roundNumber ? 'is-success' : 'is-light'; ?>">{{ $teams }} matchups</span>
+            <span class="float-right">
+                <span class="tag <?= $round == $roundNumber ? 'is-success' : ''; ?>">{{ $teams }} matchups</span>
             </span>
         </a>
     @endforeach

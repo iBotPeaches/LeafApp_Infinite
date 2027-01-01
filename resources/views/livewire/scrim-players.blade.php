@@ -1,5 +1,5 @@
-<div class="table-container">
-    <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<div class="overflow-x-auto not-last:mb-6">
+    <table class="table table-striped table-narrow">
         <thead>
         <tr>
             <th>Gamertag</th>
@@ -12,9 +12,9 @@
             <th><abbr title="Kills + (Assists / 3) - Deaths">KDA</abbr></th>
             <th><abbr title="Shots Hit / Shots Taken">Accuracy</abbr></th>
             <th><abbr title="Damage Dealt">Dmg. Dealt</abbr></th>
-            <th class="is-hidden-mobile"><abbr title="Damage Taken">Dmg. Taken</abbr></th>
-            <th class="is-hidden-mobile">Medals</th>
-            <th class="is-hidden-mobile"><abbr title="Ordered by Points">Avg Score</abbr></th>
+            <th class="max-md:hidden"><abbr title="Damage Taken">Dmg. Taken</abbr></th>
+            <th class="max-md:hidden">Medals</th>
+            <th class="max-md:hidden"><abbr title="Ordered by Points">Avg Score</abbr></th>
             <th>Avg Rank</th>
         </tr>
         </thead>
@@ -22,14 +22,14 @@
         @foreach ($gamePlayers as $gamePlayer)
             <tr>
                 <td>
-                    <article class="media">
-                        <figure class="media-left is-hidden-mobile">
-                            <p class="image is-32x32">
+                    <article class="flex items-start gap-4">
+                        <figure class="shrink-0 max-md:hidden">
+                            <p class="size-8">
                                 @include('partials.game.team_emblem_url')
                             </p>
                         </figure>
-                        <div class="media-content">
-                            <div class="content" style="white-space: nowrap">
+                        <div class="flex-auto">
+                            <div style="white-space: nowrap">
                                 @include('partials.links.player', ['player' => $gamePlayer->player])
                             </div>
                         </div>
@@ -46,17 +46,17 @@
                 <td class="{{ $gamePlayer->getKdaColor() }}">
                     {{ $gamePlayer->kda }}
                 </td>
-                <td class="has-background-{{ $gamePlayer->accuracy_color }}-light">
+                <td class="bg-{{ $gamePlayer->accuracy_color }}/15">
                     {{ number_format($gamePlayer->accuracy, 2) }}%
                 </td>
                 <td>
                     {{ number_format($gamePlayer->damage_dealt, 0) }}
                 </td>
-                <td class="is-hidden-mobile">
+                <td class="max-md:hidden">
                     {{ number_format($gamePlayer->damage_taken, 0) }}
                 </td>
-                <td class="is-hidden-mobile">{{ number_format($gamePlayer->medal_count) }}</td>
-                <td class="is-hidden-mobile">{{ $gamePlayer->formatted_score }}</td>
+                <td class="max-md:hidden">{{ number_format($gamePlayer->medal_count) }}</td>
+                <td class="max-md:hidden">{{ $gamePlayer->formatted_score }}</td>
                 <td>
                     {{ number_format($gamePlayer->rank, 1) }}
                     @if (!$gamePlayer->was_at_end)

@@ -7,7 +7,7 @@
             {{ $ban->message }}
             @if (! $ban->is_expired)
                 <br /><br />
-                <p class="is-size-7">
+                <p class="text-xs">
                     Days remaining: {{ $ban->days_remaining }}, for '{{ $ban->type }}', on scope: '{{ $ban->scope }}'
                 </p>
             @endif

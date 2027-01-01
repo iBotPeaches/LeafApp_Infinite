@@ -2,8 +2,8 @@
 /** @var App\Models\Medal[] $medals */
 ?>
 <div>
-    <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <div class="overflow-x-auto not-last:mb-6">
+        <table class="table table-striped table-narrow">
             <thead>
             <tr>
                 <th>Medal</th>
@@ -15,14 +15,14 @@
             @foreach ($medals as $medal)
                 <tr>
                     <td>
-                        <article class="tile is-flex">
-                            <figure class="media-left">
-                                <p class="image is-48x48">
+                        <article class="flex gap-4">
+                            <figure class="shrink-0">
+                                <p class="size-12">
                                     <img src="{{ $medal->image }}" alt="{{ $medal->name }}" />
                                 </p>
                             </figure>
-                            <div class="media-content">
-                                <div class="content">
+                            <div class="flex-auto">
+                                <div>
                                     <p>
                                         <a href="{{ route('medalLeaderboard', [$medal]) }}">
                                             <strong style="white-space: nowrap">

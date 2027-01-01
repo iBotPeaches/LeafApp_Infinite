@@ -2,7 +2,7 @@
 /** @var App\Models\Game $game */
 ?>
 <span
-    class="has-tooltip-arrow"
+    class="tooltip-arrow"
     data-tooltip="CSR: {{ $game->personal->pre_csr }} ({{ $game->personal->csr_change }})"
 >
     @switch (true)

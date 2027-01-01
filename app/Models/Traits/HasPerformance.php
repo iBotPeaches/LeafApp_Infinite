@@ -13,9 +13,9 @@ trait HasPerformance
         }
 
         return match (true) {
-            $this->kills > $this->expected_kills => 'has-background-success-light',
-            $this->kills < $this->expected_kills => 'has-background-danger-light',
-            $this->kills === $this->expected_kills => 'has-background-primary-light',
+            $this->kills > $this->expected_kills => 'bg-success/15',
+            $this->kills < $this->expected_kills => 'bg-danger/15',
+            $this->kills === $this->expected_kills => 'bg-primary/15',
             default => ''
         };
     }
@@ -27,9 +27,9 @@ trait HasPerformance
         }
 
         return match (true) {
-            $this->deaths > $this->expected_deaths => 'has-background-danger-light',
-            $this->deaths < $this->expected_deaths => 'has-background-success-light',
-            $this->deaths === $this->expected_deaths => 'has-background-primary-light',
+            $this->deaths > $this->expected_deaths => 'bg-danger/15',
+            $this->deaths < $this->expected_deaths => 'bg-success/15',
+            $this->deaths === $this->expected_deaths => 'bg-primary/15',
             default => ''
         };
     }

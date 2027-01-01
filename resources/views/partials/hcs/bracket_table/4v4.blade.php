@@ -1,7 +1,7 @@
 <?php
 /** @var App\Models\Matchup[]|Illuminate\Support\Collection $matchups */
 ?>
-<table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<table class="table table-striped table-narrow">
     <thead>
     <tr>
         <th>Team 1</th>
@@ -13,16 +13,16 @@
     </thead>
     <tbody>
     @foreach ($matchups as $matchup)
-        <tr class="{{ $matchup->isCancelled() ? 'has-background-danger-light' : null }}">
+        <tr class="{{ $matchup->isCancelled() ? 'bg-danger/15' : null }}">
             <td style="opacity: {{ $matchup->team1?->id === $matchup->loser?->id ? '40%' : '100%' }}">
-                <article class="media">
-                    <figure class="media-left">
-                        <p class="image is-32x32">
-                            <img class="is-rounded" src="{{ $matchup->team1?->avatar }}" alt="{{ $matchup->team1?->name }} "/>
+                <article class="flex items-start gap-4">
+                    <figure class="shrink-0">
+                        <p class="size-8">
+                            <img class="rounded-full" src="{{ $matchup->team1?->avatar }}" alt="{{ $matchup->team1?->name }} "/>
                         </p>
                     </figure>
-                    <div class="media-content">
-                        <div class="content" style="white-space: nowrap;">
+                    <div class="flex-auto">
+                        <div style="white-space: nowrap;">
                             <a href="{{ route('matchup', [$championship, $matchup]) }}">
                                 {{ $matchup->team1?->name }}
                             </a>
@@ -31,14 +31,14 @@
                 </article>
             </td>
             <td style="opacity: {{ $matchup->team2?->id === $matchup->loser?->id ? '40%' : '100%' }}">
-                <article class="media">
-                    <figure class="media-left">
-                        <p class="image is-32x32">
-                            <img class="is-rounded" src="{{ $matchup->team2?->avatar }}" alt="{{ $matchup->team2?->name }} "/>
+                <article class="flex items-start gap-4">
+                    <figure class="shrink-0">
+                        <p class="size-8">
+                            <img class="rounded-full" src="{{ $matchup->team2?->avatar }}" alt="{{ $matchup->team2?->name }} "/>
                         </p>
                     </figure>
-                    <div class="media-content">
-                        <div class="content" style="white-space: nowrap;">
+                    <div class="flex-auto">
+                        <div style="white-space: nowrap;">
                             <a href="{{ route('matchup', [$championship, $matchup]) }}">
                                 {{ $matchup->team2?->name }}
                             </a>
@@ -48,15 +48,15 @@
             </td>
             <td>
                 @if ($matchup->winner)
-                    <article class="media">
-                        <figure class="media-left">
-                            <p class="image is-32x32">
-                                <img class="is-rounded" src="{{ $matchup->winner?->avatar }}" alt="{{ $matchup->winner?->name }} "/>
+                    <article class="flex items-start gap-4">
+                        <figure class="shrink-0">
+                            <p class="size-8">
+                                <img class="rounded-full" src="{{ $matchup->winner?->avatar }}" alt="{{ $matchup->winner?->name }} "/>
                             </p>
                         </figure>
-                        <div class="media-content">
-                            <div class="content" style="white-space: nowrap;">
-                                <a class="is-bold" href="{{ route('matchup', [$championship, $matchup]) }}">
+                        <div class="flex-auto">
+                            <div style="white-space: nowrap;">
+                                <a href="{{ route('matchup', [$championship, $matchup]) }}">
                                     {{ $matchup->winner?->name }}
                                 </a>
                             </div>
@@ -84,7 +84,7 @@
             <td>
                 @if ($matchup->started_at && $matchup->ended_at)
                     <span
-                        class="has-tooltip-arrow"
+                        class="tooltip-arrow"
                         data-tooltip="Length: {{ $matchup->length }}"
                     >
                         @include('partials.player.date-link', ['date' => $matchup->ended_at])

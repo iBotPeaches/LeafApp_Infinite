@@ -8,7 +8,7 @@
         </div>
     </article>
 @else
-    <table class="table is-striped is-hoverable is-fullwidth">
+    <table class="table table-striped">
         <thead>
             <tr>
                 <th>Map/Mode</th>

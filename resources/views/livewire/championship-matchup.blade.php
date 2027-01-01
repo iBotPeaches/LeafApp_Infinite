@@ -5,8 +5,8 @@
 /** @var array $aggregateStats */
 ?>
 <div>
-    <h1 class="title">{{ $championship->name }}</h1>
-    <h2 class="subtitle">
+    <h1 class="text-3xl font-semibold leading-tight mb-1 text-strong">{{ $championship->name }}</h1>
+    <h2 class="text-xl leading-tight not-last:mb-6">
         {{ $matchup->bracket?->description }} Round {{ $matchup->round }}
         (<a target="_blank" href="{{ $matchup->faceitUrl }}" rel="nofollow">FaceIt</a>)
     </h2>

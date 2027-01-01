@@ -1,4 +1,4 @@
-<table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<table class="table table-striped table-narrow">
     <thead>
     <tr>
         <th>{{ $title }}</th>
@@ -17,12 +17,12 @@
                     <td>
                         @if (isset($diffs[$name]))
                             @if ($diffs[$name]['type'] === 'added')
-                                <span class="tag is-success is-light">Added</span>
+                                <span class="tag is-success tag-soft">Added</span>
                             @elseif ($diffs[$name]['type'] === 'changed')
                                 @if ($diffs[$name]['diff'] > 0)
-                                    <span class="tag is-success is-light">+{{ number_format($diffs[$name]['diff'], 1) }}%</span>
+                                    <span class="tag is-success tag-soft">+{{ number_format($diffs[$name]['diff'], 1) }}%</span>
                                 @else
-                                    <span class="tag is-danger is-light">{{ number_format($diffs[$name]['diff'], 1) }}%</span>
+                                    <span class="tag is-danger tag-soft">{{ number_format($diffs[$name]['diff'], 1) }}%</span>
                                 @endif
                             @endif
                         @endif
@@ -34,9 +34,9 @@
             @foreach($diffs as $name => $diff)
                 @if ($diff['type'] === 'removed')
                     <tr>
-                        <td class="has-text-grey-light">{{ $name }}</td>
-                        <td class="has-text-grey-light">-</td>
-                        <td><span class="tag is-danger is-light">Removed</span></td>
+                        <td class="text-grey-light">{{ $name }}</td>
+                        <td class="text-grey-light">-</td>
+                        <td><span class="tag is-danger tag-soft">Removed</span></td>
                     </tr>
                 @endif
             @endforeach

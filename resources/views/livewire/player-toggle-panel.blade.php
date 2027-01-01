@@ -1,10 +1,9 @@
 <div class="notification mb-1">
-    <div class="control has-icons-left">
-        <div class="select is-fullwidth">
-            <span class="icon is-large is-left">
-                <i class="fas fa-box"></i>
-            </span>
-            <select wire:model.live="seasonKey" wire:change="onSeasonChange">
+    <div class="relative">
+        <span class="pointer-events-none absolute top-0 left-0 inline-flex size-10 items-center justify-center text-border">
+            <i class="fas fa-box"></i>
+        </span>
+        <select class="input pl-10" wire:model.live="seasonKey" wire:change="onSeasonChange">
                 @foreach ($seasons as $seasonModel)
                     <option value="{{ $seasonModel->key }}">
                         {{ $seasonModel->season_id }}-{{ $seasonModel->name }}
@@ -12,19 +11,16 @@
                 @endforeach
                 <option value="-1">All Seasons</option>
             </select>
-        </div>
     </div>
     @if (in_array($type, ['overview', 'medals']))
-        <div class="control has-icons-left mt-3">
-            <div class="select is-fullwidth">
-                <span class="icon is-large is-left">
-                    <i class="fas fa-globe"></i>
-                </span>
-                <select wire:model.live="playerType" wire:change="onChange">
+        <div class="relative mt-3">
+        <span class="pointer-events-none absolute top-0 left-0 inline-flex size-10 items-center justify-center text-border">
+            <i class="fas fa-globe"></i>
+        </span>
+        <select class="input pl-10" wire:model.live="playerType" wire:change="onChange">
                     <option value="{{ App\Enums\Mode::MATCHMADE_RANKED }}">Ranked Only</option>
                     <option value="{{ App\Enums\Mode::MATCHMADE_PVP }}">All PVP</option>
                 </select>
-            </div>
-        </div>
+    </div>
     @endif
 </div>

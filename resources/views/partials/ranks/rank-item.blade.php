@@ -1,20 +1,20 @@
 <?php
 /** @var App\Models\Rank $rank */
 ?>
-<article class="column">
-    <div class="notification is-flex is-light {{ $rank->threshold > $player?->xp ? 'is-danger' : 'is-success' }}">
-        <figure class="media-left">
-            <p class="image is-32x32">
+<article>
+    <div class="notification notification-soft flex h-full gap-4 {{ $rank->threshold > $player?->xp ? 'is-danger' : 'is-success' }}">
+        <figure class="shrink-0">
+            <p class="size-8">
                 <img src="{{ $rank->icon }}" alt="{{ $rank->name }}"/>
             </p>
         </figure>
-        <div class="media-content">
-            <div class="content">
+        <div class="flex-auto">
+            <div>
                 <p>
                     <span>
                         {{ $rank->name }}
                     </span>
-                    <span class="is-clipped" style="display: block;">
+                    <span class="overflow-hidden" style="display: block;">
                         {{ number_format($rank->threshold) }}
                     </span>
                 </p>

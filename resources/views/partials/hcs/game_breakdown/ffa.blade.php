@@ -7,15 +7,15 @@
     </div>
 @endif
 @foreach ($games as $game)
-    <div class="tile is-ancestor">
-        <div class="tile is-parent is-vertical">
-            <article class="tile is-child notification is-dark">
-                <p class="title">
+    <div class="not-last:mb-6">
+        <div>
+            <article class="notification flow-root is-dark">
+                <p class="text-3xl font-semibold leading-tight mb-1">
                     <a href="{{ route('game', [$game]) }}">
                         {{ $game->map->shorthand }}
                     </a>
                 </p>
-                <p class="subtitle">{{ $game->gamevariant?->name ?? $game->category?->name }}</p>
+                <p class="text-xl leading-tight not-last:mb-6">{{ $game->gamevariant?->name ?? $game->category?->name }}</p>
             </article>
         </div>
     </div>

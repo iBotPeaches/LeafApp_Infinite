@@ -3,7 +3,7 @@
 ?>
 <div wire:init="loadBadges">
     @if ($topTen != null && count($topTen) > 0)
-        <article class="message is-small mb-2">
+        <article class="message text-xs mb-2">
             <div class="message-header">
                 <p>Top Ten</p>
             </div>

@@ -2,8 +2,8 @@
 /** @var App\Models\Game[] $games */
 ?>
 <div>
-    <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <div class="overflow-x-auto not-last:mb-6">
+        <table class="table table-striped table-narrow">
             <thead>
                 <tr>
                     <th>Playlist</th>
@@ -59,6 +59,6 @@
             </tbody>
         </table>
     </div>
-    {{ $games->links(view: 'pagination::bulma-simple', data: ['scrollTo' => false]) }}
+    {{ $games->links(view: 'pagination::leaf-simple', data: ['scrollTo' => false]) }}
     @include('partials.global.under_construction')
 </div>

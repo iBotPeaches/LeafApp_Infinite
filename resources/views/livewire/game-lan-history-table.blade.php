@@ -12,8 +12,8 @@
             </div>
         </article>
     @else
-        <div class="table-container">
-            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+        <div class="overflow-x-auto not-last:mb-6">
+            <table class="table table-striped table-narrow">
                 <thead>
                 <tr>
                     <th>Map</th>
@@ -59,7 +59,7 @@
                         <td class="{{ $game->personal->getKdaColor() }}">
                             {{ $game->personal->kda }}
                         </td>
-                        <td class="has-background-{{ $game->personal->accuracy_color }}-light">
+                        <td class="bg-{{ $game->personal->accuracy_color }}/15">
                             {{ $game->personal->accuracy }}%
                         </td>
                         <td>{{ $game->personal->rank }}</td>

@@ -2,45 +2,32 @@
 /** @var App\Models\Overview[]|\Illuminate\Support\Collection $overviews */
 ?>
 <div class="mb-2">
-    <h1 class="title">Map Overviews</h1>
-    <h2 class="subtitle">
+    <h1 class="text-3xl font-semibold leading-tight mb-1 text-strong">Map Overviews</h1>
+    <h2 class="text-xl leading-tight not-last:mb-6">
         An overview of a Map (versions, gametypes, players) in
         <a href="{{ route('overviews', ['filterType' => 'matchmaking']) }}">matchmaking</a> or
         <a href="{{ route('overviews', ['filterType' => 'customs']) }}">customs</a>.
     </h2>
-    @foreach ($overviews->chunk(4) as $chunk)
-        <div class="columns is-equal-height">
-            @foreach ($chunk as $overview)
-                <div class="column">
-                    <div class="card">
-                        <a class="card-image" href="{{ route('overview', [$overview]) }}">
-                            <figure class="image is-4by3">
-                                <img src="{{ $overview->image }}" alt="Map image">
-                            </figure>
+    <div class="grid grid-cols-1 gap-6 not-last:mb-6 md:grid-cols-4">
+        @foreach ($overviews as $overview)
+            <div class="rounded bg-surface shadow-card">
+                <a class="block [&_img]:rounded-t" href="{{ route('overview', [$overview]) }}">
+                    <figure class="aspect-4/3 *:size-full">
+                        <img src="{{ $overview->image }}" alt="Map image">
+                    </figure>
+                </a>
+                <div class="p-6">
+                    <p class="mb-1 text-2xl leading-tight font-semibold text-strong">
+                        <a href="{{ route('overview', [$overview]) }}">
+                            {{ $overview->name }}
                         </a>
-                        <div class="card-content">
-                            <div class="media">
-                                <div class="media-content">
-                                    <p class="title is-4">
-                                        <a href="{{ route('overview', [$overview]) }}">
-                                            {{ $overview->name }}
-                                        </a>
-                                    </p>
-                                    <p class="subtitle is-6">
-                                        @include('partials.player.date-link', ['date' => $overview->updated_at])
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    </p>
+                    <p class="leading-tight">
+                        @include('partials.player.date-link', ['date' => $overview->updated_at])
+                    </p>
                 </div>
-            @endforeach
-            @if ($chunk->count() < 4)
-                @for ($i = 0; $i < 4 - $chunk->count(); $i++)
-                    <div class="column is-one-quarter"></div>
-                @endfor
-            @endif
-        </div>
-    @endforeach
+            </div>
+        @endforeach
+    </div>
     {{ $overviews->links(data: ['scrollTo' => false]) }}
 </div>

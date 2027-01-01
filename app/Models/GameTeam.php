@@ -87,15 +87,15 @@ class GameTeam extends Model implements HasDotApi
     public function getTooltipColorAttribute(): string
     {
         return match ($this->internal_team_id) {
-            DotApiTeam::EAGLE => 'has-tooltip-eagle',
-            DotApiTeam::COBRA => 'has-tooltip-cobra',
-            DotApiTeam::HADES => 'has-tooltip-hades',
-            DotApiTeam::VALKYRIE => 'has-tooltip-valkyrie',
-            DotApiTeam::RAMPART => 'has-tooltip-rampart',
-            DotApiTeam::CUTLASS => 'has-tooltip-cutlass',
-            DotApiTeam::VALOR => 'has-tooltip-valor',
-            DotApiTeam::HAZARD => 'has-tooltip-hazard',
-            default => 'has-tooltip-dark',
+            DotApiTeam::EAGLE => 'tooltip-eagle',
+            DotApiTeam::COBRA => 'tooltip-cobra',
+            DotApiTeam::HADES => 'tooltip-hades',
+            DotApiTeam::VALKYRIE => 'tooltip-valkyrie',
+            DotApiTeam::RAMPART => 'tooltip-rampart',
+            DotApiTeam::CUTLASS => 'tooltip-cutlass',
+            DotApiTeam::VALOR => 'tooltip-valor',
+            DotApiTeam::HAZARD => 'tooltip-hazard',
+            default => 'tooltip-dark',
         };
     }
 

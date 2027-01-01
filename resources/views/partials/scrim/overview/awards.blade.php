@@ -1,19 +1,19 @@
 <?php
 /** @var App\Support\Scrim\ScrimSummary $summary */
 ?>
-<div class="columns is-mobile is-multiline">
+<div class="grid grid-cols-2 gap-6 not-last:mb-6 lg:grid-cols-3">
     @foreach ($summary->awards as $award)
-        <div class="column is-one-third-desktop is-half-tablet is-half-mobile is-flex">
-            <div class="box is-flex is-align-items-center px-4 py-4" style="width: 100%">
-                <span class="icon is-large has-text-info mr-4 is-hidden-mobile" style="flex-shrink: 0">
+        <div class="flex min-w-0">
+            <div class="flex w-full items-center rounded-lg bg-surface p-4 shadow-card">
+                <span class="mr-4 inline-flex size-12 shrink-0 items-center justify-center text-info max-md:hidden">
                     <i class="fa fa-2x {{ $award['icon'] }}"></i>
                 </span>
-                <div style="min-width: 0">
-                    <p class="heading mb-1">{{ $award['title'] }}</p>
-                    <p class="has-text-weight-semibold is-size-5 is-size-6-mobile" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
+                <div class="min-w-0">
+                    <p class="mb-1 block text-xs tracking-wider uppercase">{{ $award['title'] }}</p>
+                    <p class="truncate text-xl font-semibold max-md:text-base">
                         @include('partials.links.player', ['player' => $award['player']])
                     </p>
-                    <p class="is-size-6 is-size-7-mobile">{{ $award['value'] }}</p>
+                    <p class="text-base max-md:text-xs">{{ $award['value'] }}</p>
                 </div>
             </div>
         </div>

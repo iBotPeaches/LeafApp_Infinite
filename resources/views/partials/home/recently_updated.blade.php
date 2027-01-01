@@ -1,14 +1,14 @@
 <?php
 /** @var App\Models\Player[] $lastUpdated */
 ?>
-<section class="card">
-    <header class="card-header">
-        <p class="card-header-title">
+<section class="rounded bg-surface shadow-card">
+    <header class="flex shadow-header">
+        <p class="flex grow items-center px-4 py-3 font-bold text-strong">
             Recently Updated
         </p>
     </header>
-    <div class="card-content">
-        <table class="table table-bordered is-fullwidth">
+    <div class="p-6">
+        <table class="table">
             <thead>
             <tr>
                 <th>Gamertag</th>
@@ -19,8 +19,8 @@
             @foreach ($lastUpdated as $player)
                 <tr>
                     <td>
-                        <article class="media">
-                            <figure class="media-left">
+                        <article class="flex items-start gap-4">
+                            <figure class="shrink-0">
                                 @if ($player->is_cheater)
                                     <span class="tag is-danger">Banned</span>
                                 @elseif ($player->is_donator)
@@ -28,13 +28,13 @@
                                 @elseif ($player->is_botfarmer)
                                     <span class="tag is-info">Farmer</span>
                                 @else
-                                    <p class="image is-32x32">
+                                    <p class="size-8">
                                         <img src="{{ $player->emblem_url }}" alt="{{ $player->gamertag }} Emblem"/>
                                     </p>
                                 @endif
                             </figure>
-                            <div class="media-content">
-                                <div class="content">
+                            <div class="flex-auto">
+                                <div>
                                     @include('partials.links.player', ['player' => $player])
                                 </div>
                             </div>

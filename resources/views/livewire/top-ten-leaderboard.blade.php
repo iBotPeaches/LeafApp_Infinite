@@ -11,8 +11,8 @@ use App\Enums\AnalyticType;
             Oops. No one with this stat yet - just wait an hour.
         </div>
     @else
-        <div class="table-container">
-            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+        <div class="overflow-x-auto not-last:mb-6">
+            <table class="table table-striped table-narrow">
                 <thead>
                     <tr>
                         <th>Place</th>
@@ -39,14 +39,14 @@ use App\Enums\AnalyticType;
                         </td>
                         @if ($analyticClass->type()->notIn([AnalyticType::ONLY_GAME(), AnalyticType::OVERVIEW_STAT()]))
                             <td>
-                                <article class="media">
-                                    <figure class="media-left">
-                                        <p class="image is-32x32">
+                                <article class="flex items-start gap-4">
+                                    <figure class="shrink-0">
+                                        <p class="size-8">
                                             <img src="{{ $result->player?->emblem_url }}" alt="emblem">
                                         </p>
                                     </figure>
-                                    <div class="media-content">
-                                        <div class="content" style="white-space: nowrap">
+                                    <div class="flex-auto">
+                                        <div style="white-space: nowrap">
                                             @include('partials.links.player', ['player' => $result->player])
                                             @if ($result->player?->is_donator)
                                                 <span class="tag is-success" data-tooltip="Donated via BuyMeACoffee" style="border-bottom: 0;">
@@ -86,7 +86,7 @@ use App\Enums\AnalyticType;
             </table>
         </div>
         {{ $results->links(data: ['scrollTo' => false]) }}
-        <div class="notification is-light is-hidden-mobile mb-2 mt-2">
+        <div class="notification max-md:hidden mb-2 mt-2">
             export to csv: <a href="{{ $analyticClass->displayExportUrl(10) }}" rel="nofollow">top 10</a>,
             <a href="{{ $analyticClass->displayExportUrl(100) }}" rel="nofollow">top 100</a> or
             <a href="{{ $analyticClass->displayExportUrl(1000) }}" rel="nofollow">top 1,000</a>.

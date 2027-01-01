@@ -7,17 +7,17 @@
         </article>
     @else
         @foreach ($historicRotations as $index => $entry)
-            <article class="panel {{ $index === 0 ? 'is-info' : 'is-light' }}">
+            <article class="panel {{ $index === 0 ? 'is-info' : '' }}">
                 <p class="panel-heading">
                     {{ $entry['date']->toFormattedDateString() }}
                     @if ($index === 0)
-                        <span class="tag is-success is-light ml-2">Current</span>
+                        <span class="tag is-success tag-soft ml-2">Current</span>
                     @endif
                 </p>
-                <div class="panel-block is-block">
-                    <div class="columns">
-                        <div class="column">
-                            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+                <div class="panel-block">
+                    <div class="flex flex-col gap-6 md:flex-row">
+                        <div class="min-w-0 flex-1">
+                            <table class="table table-striped table-narrow">
                                 <thead>
                                 <tr>
                                     <th>Map</th>
@@ -36,9 +36,9 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="column is-narrow">
+                        <div class="shrink-0">
                             <strong>Maps</strong>
-                            <table class="table is-striped is-narrow is-hoverable is-fullwidth mb-3">
+                            <table class="table table-striped table-narrow mb-3">
                                 <tbody>
                                 @foreach ($entry['maps'] as $name => $value)
                                     <tr>
@@ -49,7 +49,7 @@
                                 </tbody>
                             </table>
                             <strong>Gametypes</strong>
-                            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+                            <table class="table table-striped table-narrow">
                                 <tbody>
                                 @foreach ($entry['gametypes'] as $name => $value)
                                     <tr>

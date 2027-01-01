@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="columns">
-        <div class="column">
-            <h1 class="title">Scrim #{{ $scrim->id }}</h1>
-            <h2 class="subtitle">
+    <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-5">
+        <div>
+            <h1 class="text-3xl font-semibold leading-tight mb-1 text-strong">Scrim #{{ $scrim->id }}</h1>
+            <h2 class="text-xl leading-tight not-last:mb-6">
                 {{ $scrim->games->count() }} {{ Str::plural('game', $scrim->games->count()) }} played
             </h2>
         </div>
-        <div class="column is-four-fifths">
+        <div class="md:col-span-4">
             @include('partials.scrim.navigation')
         </div>
     </div>

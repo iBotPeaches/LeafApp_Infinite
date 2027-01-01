@@ -4,20 +4,20 @@
 ?>
 <div wire:init="loadBadges">
     @if ($medals != null && count($medals) > 0)
-        <article class="message is-small mb-2">
+        <article class="message text-xs mb-2">
             <div class="message-header">
                 <p>Medal Leaderboard</p>
             </div>
             <div class="message-body">
                 @foreach ($medals as $medal)
-                    <article class="tile is-flex">
-                        <figure class="media-left">
-                            <p class="image is-24x24">
+                    <article class="flex gap-4">
+                        <figure class="shrink-0">
+                            <p class="size-6">
                                 <img src="{{ $medal['medal']->image }}" alt="{{ $medal['medal']->name }}"/>
                             </p>
                         </figure>
-                        <div class="media-content">
-                            <div class="content is-clipped">
+                        <div class="flex-auto">
+                            <div class="overflow-hidden">
                                 @th($medal->place) in <a href="{{ route('medalLeaderboard', [$medal->medal]) }}">{{ $medal->medal->name }}</a> medals with {{ number_format($medal->value) }}
                             </div>
                         </div>
@@ -27,7 +27,7 @@
         </article>
     @endif
     @if ($topTen != null && count($topTen) > 0)
-        <article class="message is-small mb-2">
+        <article class="message text-xs mb-2">
             <div class="message-header">
                 <p>Analytic Leaderboard</p>
             </div>

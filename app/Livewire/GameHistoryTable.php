@@ -30,7 +30,7 @@ class GameHistoryTable extends Component
 
     public function paginationView(): string
     {
-        return 'pagination::bulma';
+        return 'pagination::leaf';
     }
 
     public function render(): View

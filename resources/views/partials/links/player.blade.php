@@ -4,10 +4,10 @@
 @if ($player)
     <a
         href="{{ route('player', [$player]) }}"
-        class="{{ $player->is_cheater ? 'is-cheater' : '' }} {{ $player->is_donator ? 'is-donator' : '' }}"
+        class="{{ $player->is_cheater ? 'line-through hover:no-underline' : '' }} {{ $player->is_donator ? 'font-bold' : '' }}"
     >
         {{ $player->gamertag }}
     </a>
 @else
-    <span class="has-text-grey">Unknown</span>
+    <span class="text-grey">Unknown</span>
 @endif

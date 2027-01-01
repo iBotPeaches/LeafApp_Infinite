@@ -23,7 +23,7 @@ class GameTeamModelTest extends TestCase
 
         // Act & Assert
         $this->assertEquals('is-'.$expected, $gameTeam->color);
-        $this->assertEquals('has-tooltip-'.$expected, $gameTeam->tooltip_color);
+        $this->assertEquals('tooltip-'.$expected, $gameTeam->tooltip_color);
     }
 
     public static function teamColorDataProvider(): array
