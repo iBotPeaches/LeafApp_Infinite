@@ -17,18 +17,18 @@
             @include('partials.global.account_private')
         @else
             @foreach ($medals as $medal)
-                <article class="flex-1 flex">
-                    <figure class="media-left">
-                        <p class="image size-12">
+                <article class="flex gap-4">
+                    <figure class="shrink-0">
+                        <p class="size-12">
                             <img
-                                class="{{ $medal->count === 0 ? 'is-greyscale' : '' }}"
+                                class="{{ $medal->count === 0 ? 'opacity-50 hover:opacity-100' : '' }}"
                                 src="{{ $medal->image }}"
                                 alt="{{ $medal->name }}"
                             />
                         </p>
                     </figure>
-                    <div class="media-content">
-                        <div class="content">
+                    <div class="flex-auto">
+                        <div>
                             <p>
                                 <a
                                     href="{{ route('medalLeaderboard', [$medal]) }}"
@@ -43,8 +43,8 @@
                             </p>
                         </div>
                     </div>
-                    <div class="media-right">
-                    <span class="tag {{ $medal->count === 0 ? 'is-light' : 'is-dark' }}">
+                    <div class="shrink-0">
+                    <span class="tag {{ $medal->count === 0 ? '' : 'is-dark' }}">
                         {{ number_format($medal->count) }}
                     </span>
                     </div>

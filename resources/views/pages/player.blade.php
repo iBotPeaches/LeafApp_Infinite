@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="columns">
-        <div class="column">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
+        <div>
             @if (!$player->is_hidden)
                 @if (in_array($type, ['overview', 'medals', 'competitive', 'modes']))
                     <livewire:player-toggle-panel :type="$type" />
@@ -20,7 +20,7 @@
             @if (!$player->is_hidden)
                 @if (in_array($type, ['matches', 'custom', 'lan']))
                     <div class="notification mb-2">
-                        <a class="is-small" href="{{ route('historyCsv', [$player, $type]) }}" rel="nofollow">export to csv</a>
+                        <a href="{{ route('historyCsv', [$player, $type]) }}" rel="nofollow">export to csv</a>
 
                         @if (in_array($type, ['custom', 'matches', 'lan']))
                             <livewire:scrim-toggle-panel></livewire:scrim-toggle-panel>
@@ -76,12 +76,12 @@
             @endif
         </div>
             @if ($player->is_hidden)
-                <div class="column md:w-3/4 md:flex-none">
+                <div class="md:col-span-3">
                     @include('partials.global.account_hidden')
                     @include('partials.global.account_private')
                 </div>
             @else
-                <div class="column md:w-3/4 md:flex-none">
+                <div class="md:col-span-3">
                     @include('partials.player.navigation')
                     @include('partials.player.ban-header')
                     @include('partials.player.tabs.' . $type, ['player' => $player])

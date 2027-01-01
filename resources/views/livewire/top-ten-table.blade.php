@@ -2,10 +2,10 @@
 /** @var App\Models\Analytic[] $stats */
 ?>
 <div>
-    <h1 class="title">Top Ten Leaderboards</h1>
-    <h2 class="subtitle">A collection of random stats that updates once every other day.</h2>
-    <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <h1 class="text-3xl font-semibold leading-tight mb-1 text-strong">Top Ten Leaderboards</h1>
+    <h2 class="text-xl leading-tight not-last:mb-6">A collection of random stats that updates once every other day.</h2>
+    <div class="overflow-x-auto not-last:mb-6">
+        <table class="table table-striped table-narrow">
             <thead>
                 <tr>
                     <th>Stat</th>

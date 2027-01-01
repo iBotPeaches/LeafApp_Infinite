@@ -1,8 +1,8 @@
 <?php
 /** @var App\Support\Scrim\ScrimSummary $summary */
 ?>
-<div class="table-container">
-    <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<div class="overflow-x-auto not-last:mb-6">
+    <table class="table table-striped table-narrow">
         <thead>
         <tr>
             <th>#</th>
@@ -29,7 +29,7 @@
                 <td class="max-md:hidden">
                     @if ($entry['topSlayer'])
                         @include('partials.links.player', ['player' => $entry['topSlayer']->player])
-                        <span class="tag is-light">{{ $entry['topSlayer']->kills }}</span>
+                        <span class="tag">{{ $entry['topSlayer']->kills }}</span>
                     @else
                         -
                     @endif

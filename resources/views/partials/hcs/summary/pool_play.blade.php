@@ -2,7 +2,7 @@
 /** @var App\Models\Championship $championship */
 /** @var App\Support\Bracket\BracketResult[] $summary */
 ?>
-<table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<table class="table table-striped table-narrow">
     <thead>
     <tr>
         <th>Team</th>

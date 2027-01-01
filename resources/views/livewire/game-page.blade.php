@@ -1,8 +1,8 @@
 <?php
 /** @var App\Models\Game $game */
 ?>
-<div class="columns">
-    <div class="column">
+<div class="grid grid-cols-1 gap-6 md:grid-cols-5">
+    <div>
         @include('partials.game.game-card')
         @include('partials.game.team-breakdown')
         @if ($game->outdated && !config('services.dotapi.disabled'))
@@ -14,7 +14,7 @@
         <livewire:game-badges :game="$game" />
 
     </div>
-    <div class="column md:w-4/5 md:flex-none">
+    <div class="md:col-span-4">
         @foreach ($groupedGamePlayers as $teamId => $gamePlayers)
             @include('partials.game.team-table', ['team' => $game->findTeamFromTeamId($teamId)])
         @endforeach

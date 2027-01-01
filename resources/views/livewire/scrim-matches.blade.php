@@ -3,8 +3,8 @@
 ?>
 <div>
     @foreach ($games as $game)
-        <div class="columns">
-            <div class="column md:flex md:flex-col">
+        <div class="not-last:mb-6">
+            <div>
                 @if ($game->is_ffa)
                     @include('partials.scrim.matches_breakdown.ffa')
                 @else

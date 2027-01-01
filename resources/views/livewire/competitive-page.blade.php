@@ -13,9 +13,9 @@
                 <p class="panel-heading">
                     Competitive Play ({{ $isCurrentSeason || $isAllSeasons ? 'Current' : 'Previous' }})
                 </p>
-                <div class="panel-block block">
-                    <div class="table-container">
-                        <table class="table is-striped is-hoverable is-fullwidth">
+                <div class="panel-block">
+                    <div class="overflow-x-auto not-last:mb-6">
+                        <table class="table table-striped">
                             <thead>
                             <tr>
                                 <th>Playlist</th>
@@ -32,14 +32,14 @@
                                         {!! $playlist->icon !!}
                                     </td>
                                     <td>
-                                        <article class="media">
-                                            <div class="card-image {{ 'is-' . Str::slug($playlist->rank) }}">
-                                                <p class="image size-8">
+                                        <article class="flex items-start gap-4">
+                                            <div class="relative [&_img]:w-full [&_img]:rounded-t {{ 'is-' . Str::slug($playlist->rank) }}">
+                                                <p class="size-8">
                                                     <img src="{{ $playlist->toCsrObject()->url() }}" alt="{{ $playlist->rank }}">
                                                 </p>
                                             </div>
-                                            <div class="media-content">
-                                                <div class="content" style="white-space: nowrap">
+                                            <div class="flex-auto">
+                                                <div style="white-space: nowrap">
                                                     &nbsp;{{ $playlist->rank }}
                                                 </div>
                                             </div>
@@ -58,11 +58,11 @@
                                                 class="tooltip-arrow tooltip-text-center"
                                                 data-tooltip="{{ $playlist->getRankPercentTooltip() }}"
                                             >
-                                                <div class="progress-wrapper overflow-hidden">
+                                                <div class="relative overflow-hidden">
                                                     @if ($playlist->matches_remaining > 0)
-                                                        <p class="progress-value text-white">{{ $playlist->matches_remaining }} matches left.</p>
+                                                        <p class="absolute top-0 left-1/2 -translate-x-1/2 text-[0.667rem] leading-4 font-bold text-white">{{ $playlist->matches_remaining }} matches left.</p>
                                                     @else
-                                                        <p class="progress-value text-white">{{ number_format($playlist->csr) }} / {{ number_format($playlist->next_csr) }} CSR</p>
+                                                        <p class="absolute top-0 left-1/2 -translate-x-1/2 text-[0.667rem] leading-4 font-bold text-white">{{ number_format($playlist->csr) }} / {{ number_format($playlist->next_csr) }} CSR</p>
                                                     @endif
                                                     <progress
                                                         class="progress {{ $playlist->getRankPercentColor() }}"
@@ -87,11 +87,11 @@
         @endif
         @if ($allTime->isNotEmpty())
             <div class="divider">Records</div>
-            <div class="columns">
-                <div class="column">
-                    <h5 class="title is-5">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 not-last:mb-6">
+                <div>
+                    <h5 class="text-xl font-semibold leading-tight not-last:mb-6 text-strong">
                         Season High
-                        <span class="subtitle is-6 float-right">
+                        <span class="text-base leading-tight not-last:mb-6 float-right">
                         CSR
                     </span>
                     </h5>
@@ -101,10 +101,10 @@
                         @endif
                     @endforeach
                 </div>
-                <div class="column">
-                    <h5 class="title is-5">
+                <div>
+                    <h5 class="text-xl font-semibold leading-tight not-last:mb-6 text-strong">
                         All Time
-                        <span class="subtitle is-6 float-right">
+                        <span class="text-base leading-tight not-last:mb-6 float-right">
                         CSR
                     </span>
                     </h5>

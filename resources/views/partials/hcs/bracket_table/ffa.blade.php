@@ -1,7 +1,7 @@
 <?php
 /** @var App\Models\Matchup[]|Illuminate\Support\Collection $matchups */
 ?>
-<table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<table class="table table-striped table-narrow">
     <thead>
     <tr>
         <th>1<sup>st</sup></th>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html class="h-full overflow-y-scroll bg-page pt-13 antialiased" lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,7 +21,7 @@
     <link rel="manifest" href="/site.webmanifest">
 </head>
 
-<body class="flex flex-col">
+<body class="flex min-h-full flex-col px-4 text-body">
     @include('partials.global.navigation')
     <main class="relative mx-auto mt-4 mb-1 w-full grow lg:max-w-[960px] xl:max-w-[1152px] 2xl:max-w-[1344px]">
         @yield('content')

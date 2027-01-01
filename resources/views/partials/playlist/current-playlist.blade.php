@@ -1,17 +1,17 @@
 <?php
     /** @var App\Models\Playlist $playlist */
 ?>
-<div class="card mb-2">
-    <div class="card-image">
-        <figure @class(['image', 'is-greyscale' => !$playlist->is_active])>
+<div class="rounded bg-surface shadow-card mb-2">
+    <div class="relative [&_img]:w-full [&_img]:rounded-t">
+        <figure @class(['opacity-50 hover:opacity-100' => !$playlist->is_active])>
             <img src="{{ $playlist->image }}" alt="{{ $playlist->name }}">
         </figure>
     </div>
-    <div class="card-content">
-        <h1 class="title is-4">
+    <div class="p-6">
+        <h1 class="text-2xl font-semibold leading-tight mb-1 text-strong">
             {{ $playlist->name }}
         </h1>
-        <h2 class="subtitle is-6">
+        <h2 class="text-base leading-tight not-last:mb-6">
             {{ $playlist->title }}
         </h2>
         <span class="tag">

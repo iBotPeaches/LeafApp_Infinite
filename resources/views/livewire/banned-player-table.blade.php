@@ -2,10 +2,10 @@
 /** @var App\Models\Player[] $players */
 ?>
 <div>
-    <h1 class="title">Banned Halo Infinite Players</h1>
-    <h2 class="subtitle">A collection of banned players that Leaf knows about.</h2>
-    <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <h1 class="text-3xl font-semibold leading-tight mb-1 text-strong">Banned Halo Infinite Players</h1>
+    <h2 class="text-xl leading-tight not-last:mb-6">A collection of banned players that Leaf knows about.</h2>
+    <div class="overflow-x-auto not-last:mb-6">
+        <table class="table table-striped table-narrow">
             <thead>
             <tr>
                 <th>Gamertag</th>
@@ -18,14 +18,14 @@
             @foreach ($players as $player)
                 <tr>
                     <td>
-                        <article class="media">
-                            <figure class="media-left">
-                                <p class="image size-8">
+                        <article class="flex items-start gap-4">
+                            <figure class="shrink-0">
+                                <p class="size-8">
                                     <img src="{{ $player->emblem_url }}" alt="emblem">
                                 </p>
                             </figure>
-                            <div class="media-content">
-                                <div class="content" style="white-space: nowrap">
+                            <div class="flex-auto">
+                                <div style="white-space: nowrap">
                                     @include('partials.links.player', ['player' => $player])
                                     @if ($player->is_donator)
                                         <span class="tag is-success" data-tooltip="Donated via BuyMeACoffee" style="border-bottom: 0;">

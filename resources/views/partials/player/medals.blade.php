@@ -1,15 +1,15 @@
 @foreach ($medalGroup as $medal)
-    <article class="flex-1 md:flex">
-        <figure class="media-left">
-            <p class="image size-12">
+    <article class="flex gap-4">
+        <figure class="shrink-0">
+            <p class="size-12">
                 <img src="{{ $medal->image }}" alt="{{ $medal->name }}"/>
             </p>
         </figure>
-        <div class="media-content">
-            <div class="content">
+        <div class="flex-auto">
+            <div>
                 <p>
                     <span
-                        class="tooltip-arrow tooltip-arrow {{ $medal->tooltip_color }}"
+                        class="tooltip-arrow {{ $medal->tooltip_color }}"
                         data-tooltip="{{ $medal->description }}"
                     >
                         <a href="{{ route('medalLeaderboard', [$medal]) }}"

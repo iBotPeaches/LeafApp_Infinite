@@ -1,8 +1,10 @@
 <div class="notification mb-1">
-    <nav class="breadcrumb" aria-label="breadcrumbs">
-        <ul>
-            <li><a href="{{ route('medalLeaderboards') }}">Medals</a></li>
-            <li class="is-active"><a href="#" aria-current="page" style="text-decoration: none;">{{ $medal->name }}</a></li>
+    <nav aria-label="breadcrumbs">
+        <ul class="flex flex-wrap items-center whitespace-nowrap">
+            <li><a class="pr-3" href="{{ route('medalLeaderboards') }}">Medals</a></li>
+            <li class="flex items-center before:text-grey-light before:content-['/']">
+                <span class="px-3 text-strong" aria-current="page">{{ $medal->name }}</span>
+            </li>
         </ul>
     </nav>
 </div>

@@ -9,15 +9,15 @@
         <p class="panel-heading">
             Rotation Versions
         </p>
-        <div class="panel-block block">
+        <div class="panel-block">
             <p>
                 <strong>Current:</strong>
-                <span class="tag is-info is-light">{{ $currentRotation->created_at->toFormattedDateString() }}</span>
+                <span class="tag is-info tag-soft">{{ $currentRotation->created_at->toFormattedDateString() }}</span>
             </p>
             @if ($previousRotation)
                 <p class="mt-1">
                     <strong>Previous:</strong>
-                    <span class="tag is-light">{{ $previousRotation->created_at->toFormattedDateString() }}</span>
+                    <span class="tag">{{ $previousRotation->created_at->toFormattedDateString() }}</span>
                 </p>
             @endif
         </div>

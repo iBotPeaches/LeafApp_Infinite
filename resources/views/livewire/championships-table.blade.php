@@ -2,8 +2,8 @@
 /** @var App\Models\Championship[] $championships */
 ?>
 <div>
-    <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <div class="overflow-x-auto not-last:mb-6">
+        <table class="table table-striped table-narrow">
             <thead>
             <tr>
                 <th>Tournament</th>

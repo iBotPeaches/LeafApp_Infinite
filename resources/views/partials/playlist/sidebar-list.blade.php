@@ -7,7 +7,7 @@
         Playlists
     </p>
     @foreach ($playlists as $p)
-        <a class="panel-block block <?= $p->id === $playlist->id ? 'bg-link-light' : ''; ?>"
+        <a class="panel-block <?= $p->id === $playlist->id ? 'bg-link/15' : ''; ?>"
            href="<?= route('playlist', [$p, $type]); ?>"
         >
             {{ $p->name }}

@@ -1,11 +1,11 @@
-<article class="message is-small {{ $color }} mb-2">
+<article class="message text-xs {{ $color }} mb-2">
     <div class="message-header">
         <p>Want an update?</p>
     </div>
     <div class="message-body">
         @if (isset($button))
             <button
-                class="button is-success is-outlined is-fullwidth"
+                class="btn is-success btn-outline w-full"
                 wire:click="processUpdate"
                 wire:loading.remove
             >

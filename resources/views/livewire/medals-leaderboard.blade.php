@@ -24,14 +24,14 @@
             </span>
         </div>
     @else
-        <div class="table-container">
-            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+        <div class="overflow-x-auto not-last:mb-6">
+            <table class="table table-striped table-narrow">
                 <thead>
                 <tr>
                     <th>Place</th>
                     <th>Gamertag</th>
                     <th>
-                        <img class="image size-8" src="{{ $medal->image }}" alt="{{ $medal->name }}">
+                        <img class="size-8" src="{{ $medal->image }}" alt="{{ $medal->name }}">
                     </th>
                     <th>Time Played (hours)</th>
                 </tr>
@@ -43,14 +43,14 @@
                             @th($result->place)
                         </td>
                         <td>
-                            <article class="media">
-                                <figure class="media-left">
-                                    <p class="image size-8">
+                            <article class="flex items-start gap-4">
+                                <figure class="shrink-0">
+                                    <p class="size-8">
                                         <img src="{{ $result->player?->emblem_url }}" alt="emblem">
                                     </p>
                                 </figure>
-                                <div class="media-content">
-                                    <div class="content" style="white-space: nowrap">
+                                <div class="flex-auto">
+                                    <div style="white-space: nowrap">
                                         @include('partials.links.player', ['player' => $result->player])
                                         @if ($result->player?->is_donator)
                                             <span class="tag is-success" data-tooltip="Donated via BuyMeACoffee" style="border-bottom: 0;">

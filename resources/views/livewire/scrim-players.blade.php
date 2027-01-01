@@ -1,5 +1,5 @@
-<div class="table-container">
-    <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+<div class="overflow-x-auto not-last:mb-6">
+    <table class="table table-striped table-narrow">
         <thead>
         <tr>
             <th>Gamertag</th>
@@ -22,14 +22,14 @@
         @foreach ($gamePlayers as $gamePlayer)
             <tr>
                 <td>
-                    <article class="media">
-                        <figure class="media-left max-md:hidden">
-                            <p class="image size-8">
+                    <article class="flex items-start gap-4">
+                        <figure class="shrink-0 max-md:hidden">
+                            <p class="size-8">
                                 @include('partials.game.team_emblem_url')
                             </p>
                         </figure>
-                        <div class="media-content">
-                            <div class="content" style="white-space: nowrap">
+                        <div class="flex-auto">
+                            <div style="white-space: nowrap">
                                 @include('partials.links.player', ['player' => $gamePlayer->player])
                             </div>
                         </div>
@@ -46,7 +46,7 @@
                 <td class="{{ $gamePlayer->getKdaColor() }}">
                     {{ $gamePlayer->kda }}
                 </td>
-                <td class="bg-{{ $gamePlayer->accuracy_color }}-light">
+                <td class="bg-{{ $gamePlayer->accuracy_color }}/15">
                     {{ number_format($gamePlayer->accuracy, 2) }}%
                 </td>
                 <td>

@@ -1,6 +1,6 @@
 <span>
 @auth
-        | <a class="is-small" wire:click="createScrim">
+        | <a wire:click="createScrim">
             create scrim
 
             @if ($gameCount > 0)

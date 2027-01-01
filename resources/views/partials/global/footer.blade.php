@@ -3,7 +3,7 @@ $version = App\Support\System\VersionHelper::getVersionString();
 $color = config('services.dotapi.disabled') ? 'is-danger' : 'is-warning';
 ?>
 <footer class="mt-auto bg-subtle px-6 pt-12 pb-8">
-    <div class="content text-center">
+    <div class="text-center">
         @if (config('services.dotapi.warning_message'))
             <div class="notification {{ $color }}">
                 {!! config('services.dotapi.warning_message') !!}

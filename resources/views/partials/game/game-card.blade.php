@@ -1,10 +1,10 @@
 <?php
 /** @var App\Models\Game $game */
 ?>
-<div class="card mb-3">
-    <div class="card-image has-ribbon">
+<div class="rounded bg-surface shadow-card mb-3">
+    <div class="relative [&_img]:w-full [&_img]:rounded-t">
         @if ($game->season_number)
-            <div class="ribbon is-small is-primary">
+            <div class="absolute top-2 right-0 z-2 bg-primary px-2 text-xs text-white">
                 <span
                     class="tooltip-success tooltip-arrow tooltip-bottom"
                     data-tooltip="{{ __('seasons.' . $game->season_number) }}"
@@ -13,15 +13,15 @@
                 </span>
             </div>
         @endif
-        <figure class="image">
+        <figure>
             <img src="{{ $game->map->image }}" alt="{{ $game->map->name }}">
         </figure>
     </div>
-    <div class="card-content">
-        <div class="media">
-            <div class="media-content">
-                <h1 class="title is-4">{{ $game->map->shorthand }}</h1>
-                <h2 class="subtitle is-6">
+    <div class="p-6">
+        <div class="flex items-start gap-4">
+            <div class="flex-auto">
+                <h1 class="text-2xl font-semibold leading-tight mb-1 text-strong">{{ $game->map->shorthand }}</h1>
+                <h2 class="text-base leading-tight not-last:mb-6">
                     <span class="tooltip-arrow" data-tooltip="Base Mode: {{ $game->gamevariant?->category?->name ?? 'Unknown Gametype' }}">
                         {{ $game->gamevariant?->name ?? $game->category?->name }}
                     </span>
@@ -40,7 +40,7 @@
                 </h2>
             </div>
         </div>
-        <div class="content">
+        <div>
             <time class="text-xs local-date" datetime="{{ $game->occurred_at->toIso8601ZuluString() }}">
                 {{ $game->occurred_at->toDayDateTimeString() }} (UTC)
             </time>

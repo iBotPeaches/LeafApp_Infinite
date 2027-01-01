@@ -4,9 +4,9 @@
 ?>
 <div>
     @include('partials.playlist.inactive-disclaimer')
-    <div class="columns">
-        <div class="column">
-            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 not-last:mb-6">
+        <div>
+            <table class="table table-striped table-narrow">
                 <thead>
                 <tr>
                     <th>Map</th>
@@ -25,7 +25,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="column">
+        <div>
             <article class="panel is-info">
                 <p class="panel-heading">
                     Map Breakdown

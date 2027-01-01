@@ -1,4 +1,4 @@
-<article class="message is-small {{ $color }}" wire:init="processUpdate">
+<article class="message text-xs {{ $color }}" wire:init="processUpdate">
     <div class="message-header">
         <p>Checking for players</p>
     </div>

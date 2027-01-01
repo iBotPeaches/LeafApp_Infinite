@@ -1,43 +1,404 @@
 @import 'tailwindcss';
 
-@import './theme.css';
-@import './base.css';
-@import './components/typography.css';
-@import './components/elements.css';
-@import './components/forms.css';
-@import './components/layout.css';
-@import './components/navigation.css';
-@import './components/tooltip.css';
-
 @source '../views';
 @source '../../app';
+
+/* Class names assembled at runtime, e.g. `is-{{ $medal->color }}` or `'text-'.$this->color`. */
+@source inline('is-{primary,info,success,dark,orange,purple}');
+@source inline('text-{success,warning,danger,info,primary,orange,purple}');
+@source inline('bg-{success,warning,danger,info,primary,dark}/15');
 
 /* Dark mode is class based so the navbar toggle can override the system preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Class names assembled at runtime (`bg-{{ $color }}-light`, `'text-'.$this->color`). */
-@source inline('bg-{success,warning,danger,info,primary}-light');
-@source inline('text-{success,warning,danger,info,primary,orange,purple}');
+@theme {
+    --font-sans: BlinkMacSystemFont, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    --breakpoint-*: initial;
+    --breakpoint-md: 769px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1216px;
+    --breakpoint-2xl: 1408px;
+
+    /* Sizes only: line-height is inherited (1.5) unless a `leading-*` utility says otherwise. */
+    --text-*: initial;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+    --text-4xl: 2.5rem;
+    --text-5xl: 3rem;
+
+    --color-*: initial;
+    --color-white: #fff;
+    --color-black: #0a0a0a;
+
+    /* Surfaces and text. These flip under `.dark`, so templates rarely need `dark:` variants. */
+    --color-page: #fff;
+    --color-surface: #fff;
+    --color-subtle: #fafafa;
+    --color-muted: #f5f5f5;
+    --color-border: #dbdbdb;
+    --color-border-hover: #b5b5b5;
+    --color-body: #4a4a4a;
+    --color-strong: #363636;
+    --color-grey: #7a7a7a;
+    --color-grey-light: #b5b5b5;
+    --color-anchor: #485fc7;
+
+    /* Tones. Usable as utilities (`text-success`, `bg-danger/15`) and as `is-*` on components. */
+    --color-dark: #363636;
+    --color-light: #f5f5f5;
+    --color-primary: #00d1b2;
+    --color-link: #485fc7;
+    --color-info: #3e8ed0;
+    --color-success: #48c78e;
+    --color-warning: #ffe08a;
+    --color-danger: #f14668;
+    --color-orange: #ff8606;
+    --color-purple: #9400ff;
+
+    /* Halo team colours */
+    --color-eagle: #da3a04;
+    --color-cobra: #49b8fe;
+    --color-hades: #8fed23;
+    --color-valkyrie: #ffea00;
+    --color-rampart: #8d3ac4;
+    --color-cutlass: #ed9628;
+    --color-valor: #ba7435;
+    --color-hazard: #868686;
+
+    --shadow-card: 0 0.5em 1em -0.125em rgb(10 10 10 / 0.1), 0 0 0 1px rgb(10 10 10 / 0.02);
+    --shadow-header: 0 0.125em 0.25em rgb(10 10 10 / 0.1);
+}
 
 /*
- * Grid primitives. Gutters live on the column (padding) with a matching negative margin on
- * the row, so fractional widths (`column md:w-3/4 md:flex-none`) always add up to 100%.
- * Rows stack below the tablet breakpoint unless given `flex`.
+ * Tones: `is-success`, `is-eagle`, ... work for every theme colour and only set variables.
+ * Components read them, so a colour name returned from PHP works on any component. Text
+ * colour on a solid tone is picked automatically (dark on light tones, white otherwise).
  */
-@utility columns {
-    margin: -0.75rem;
+@utility is-* {
+    --tone: --value(--color-*);
+    --on-tone: oklch(from var(--tone) clamp(0.25, (0.8 - l) * 1000, 1) 0 0);
+    --tone-soft: color-mix(in oklab, var(--tone) 12%, transparent);
+    --tone-text: color-mix(in oklab, var(--tone) 50%, var(--color-strong));
+}
 
-    &:where(:not(:last-child)) {
-        margin-bottom: 0.75rem;
+@utility tooltip-* {
+    --tooltip: --value(--color-*);
+}
+
+@layer base {
+    .dark {
+        color-scheme: dark;
+
+        --color-page: #14161a;
+        --color-surface: #1c1f24;
+        --color-subtle: #191b20;
+        --color-muted: #262a31;
+        --color-border: #3a3f49;
+        --color-border-hover: #59606d;
+        --color-body: #c3c7ce;
+        --color-strong: #eceef1;
+        --color-grey: #959aa4;
+        --color-grey-light: #6c727d;
+        --color-anchor: #8ea2ff;
+        --color-dark: #343943;
+        --color-light: #2c3038;
+
+        --shadow-card: 0 0.5em 1em -0.125em rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.06);
+        --shadow-header: 0 0.125em 0.25em rgb(0 0 0 / 0.4);
     }
 
-    @media (width >= 769px) {
-        display: flex;
+    a {
+        @apply cursor-pointer text-anchor hover:text-strong;
+    }
+
+    strong {
+        @apply font-bold text-strong;
+    }
+
+    a strong {
+        @apply text-current;
+    }
+
+    hr {
+        @apply my-6 h-0.5 border-0 bg-muted;
     }
 }
 
-@utility column {
-    display: block;
-    flex: 1 1 0;
-    padding: 0.75rem;
+@layer components {
+    .btn {
+        --tone: initial;
+        --on-tone: initial;
+        @apply inline-flex h-[2.5em] cursor-pointer items-center justify-center rounded border px-[1em] whitespace-nowrap select-none hover:brightness-95;
+        border-color: var(--tone, var(--color-border));
+        background-color: var(--tone, var(--color-surface));
+        color: var(--on-tone, var(--color-strong));
+    }
+
+    .btn-outline {
+        @apply bg-transparent hover:brightness-100;
+        color: var(--tone-text);
+
+        &:hover {
+            background-color: var(--tone);
+            color: var(--on-tone);
+        }
+    }
+
+    .btn-soft {
+        @apply border-transparent;
+        background-color: var(--tone-soft);
+        color: var(--tone-text);
+    }
+
+    .btn-sm {
+        @apply rounded-sm text-xs;
+    }
+
+    .tag {
+        --tone: initial;
+        --on-tone: initial;
+        @apply inline-flex h-[2em] items-center justify-center rounded px-[0.75em] text-xs whitespace-nowrap;
+        background-color: var(--tone, var(--color-muted));
+        color: var(--on-tone, var(--color-body));
+    }
+
+    .tag-soft {
+        background-color: var(--tone-soft);
+        color: var(--tone-text);
+    }
+
+    .notification {
+        --tone: initial;
+        --on-tone: initial;
+        @apply relative rounded py-5 pr-10 pl-6 not-last:mb-6;
+        background-color: var(--tone, var(--color-muted));
+        color: var(--on-tone, inherit);
+    }
+
+    .notification-soft {
+        background-color: var(--tone-soft);
+        color: var(--tone-text);
+    }
+
+    .message {
+        --tone: initial;
+        --on-tone: initial;
+        --tone-soft: initial;
+        --tone-text: initial;
+        @apply rounded not-last:mb-6;
+        background-color: var(--tone-soft, var(--color-muted));
+    }
+
+    .message-header {
+        @apply rounded-t px-[1em] py-[0.75em] leading-tight font-bold;
+        background-color: var(--tone, var(--color-dark));
+        color: var(--on-tone, var(--color-white));
+    }
+
+    .message-body {
+        @apply px-[1.5em] py-[1.25em];
+        color: var(--tone-text, inherit);
+    }
+
+    /* Links and bold text inside a toned block follow the block's text colour. */
+    :is(.notification, .message) a:not(.btn, .tag) {
+        @apply text-current underline;
+    }
+
+    :is(.notification, .message, .btn) strong {
+        @apply text-current;
+    }
+
+    .panel {
+        --tone: initial;
+        --on-tone: initial;
+        @apply rounded-lg shadow-card not-last:mb-6;
+    }
+
+    .panel-heading {
+        @apply rounded-t-lg px-4 py-3 text-xl leading-tight font-bold;
+        background-color: var(--tone, var(--color-muted));
+        color: var(--on-tone, var(--color-strong));
+    }
+
+    .panel-block {
+        @apply block px-3 py-2 text-strong not-last:border-b not-last:border-muted last:rounded-b-lg;
+    }
+
+    a.panel-block {
+        @apply hover:bg-muted;
+    }
+
+    .table {
+        @apply w-full bg-surface text-strong not-last:mb-6;
+
+        :is(td, th) {
+            @apply border-b border-border px-3 py-2 text-left align-top;
+        }
+
+        td {
+            @apply whitespace-nowrap;
+        }
+
+        thead :is(td, th) {
+            @apply border-b-2;
+        }
+
+        tbody tr:last-child :is(td, th) {
+            @apply border-b-0;
+        }
+
+        tbody tr:hover {
+            @apply bg-subtle;
+        }
+    }
+
+    .table-narrow :is(td, th) {
+        @apply px-2 py-1;
+    }
+
+    .table-striped tbody tr:nth-child(even) {
+        @apply bg-subtle hover:bg-muted;
+    }
+
+    .tabs {
+        @apply flex overflow-x-auto whitespace-nowrap select-none not-last:mb-6;
+
+        ul {
+            @apply flex grow justify-center border-b border-border;
+        }
+
+        a {
+            @apply -mb-px flex items-center justify-center gap-2 border-b border-border px-4 py-2 text-body hover:border-strong hover:text-strong;
+        }
+
+        li.is-active a {
+            @apply border-anchor text-anchor;
+        }
+    }
+
+    .tabs-boxed {
+        li {
+            @apply grow;
+        }
+
+        a {
+            @apply rounded-t border border-transparent hover:border-b-border hover:bg-muted;
+        }
+
+        li.is-active a {
+            @apply border-border border-b-transparent bg-page;
+        }
+    }
+
+    .tabs-toggle {
+        ul {
+            @apply border-b-0;
+        }
+
+        li {
+            @apply grow not-first:-ml-px;
+        }
+
+        a {
+            @apply mb-0 border border-border hover:border-border-hover hover:bg-muted;
+        }
+
+        li:first-child a {
+            @apply rounded-l;
+        }
+
+        li:last-child a {
+            @apply rounded-r;
+        }
+
+        li.is-active a {
+            @apply z-1 border-link bg-link text-white;
+        }
+    }
+
+    .navbar-item {
+        @apply block px-3 py-2 text-body hover:bg-subtle hover:text-anchor lg:flex lg:items-center lg:text-(--on-tone) lg:hover:bg-black/10 lg:hover:text-(--on-tone);
+    }
+
+    .input {
+        @apply h-10 w-full rounded border border-border bg-surface px-3 text-strong inset-shadow-xs placeholder:text-strong/30 hover:border-border-hover focus:border-anchor focus:ring-2 focus:ring-anchor/25 focus:outline-none;
+    }
+
+    /* Horizontal rule with a centred label. */
+    .divider {
+        @apply my-6 flex items-center gap-2.5 text-xs font-semibold tracking-wide text-grey uppercase before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border;
+    }
+
+    .progress {
+        --tone: initial;
+        @apply block h-4 w-full appearance-none overflow-hidden rounded-full border-0 bg-muted;
+
+        &::-webkit-progress-bar {
+            @apply bg-transparent;
+        }
+
+        &::-webkit-progress-value {
+            background-color: var(--tone, var(--color-body));
+        }
+
+        &::-moz-progress-bar {
+            background-color: var(--tone, var(--color-body));
+        }
+    }
+
+    /*
+     * CSS-only tooltips: <span data-tooltip="Text" class="tooltip-arrow tooltip-success">.
+     * Modifiers: tooltip-arrow, tooltip-bottom, tooltip-text-center and tooltip-{colour}.
+     */
+    [data-tooltip] {
+        --tooltip: light-dark(#4a4a4a, #3a3e48);
+        @apply relative cursor-pointer;
+
+        &::before {
+            content: attr(data-tooltip);
+            @apply pointer-events-none invisible absolute bottom-full left-1/2 z-50 mb-1.5 -translate-x-1/2 rounded-sm px-4 py-2 font-sans text-xs font-normal tracking-normal whitespace-pre normal-case opacity-0;
+            background-color: var(--tooltip);
+            color: oklch(from var(--tooltip) clamp(0.25, (0.8 - l) * 1000, 1) 0 0);
+        }
+
+        &.tooltip-arrow::after {
+            content: '';
+            @apply pointer-events-none invisible absolute bottom-full left-1/2 z-50 -mb-1.5 -translate-x-1/2 border-6 border-transparent opacity-0;
+            border-top-color: var(--tooltip);
+        }
+
+        &.tooltip-bottom::before {
+            @apply top-full bottom-auto mt-1.5 mb-0;
+        }
+
+        &.tooltip-bottom.tooltip-arrow::after {
+            @apply top-full bottom-auto -mt-1.5 mb-0 border-transparent;
+            border-bottom-color: var(--tooltip);
+        }
+
+        &.tooltip-text-center::before {
+            @apply text-center;
+        }
+
+        &:hover::before,
+        &:hover::after {
+            @apply visible opacity-100;
+        }
+    }
+
+    /* Inline hints get a dashed underline so they are discoverable. */
+    span[data-tooltip] {
+        border-bottom: 1px dashed color-mix(in oklab, var(--tooltip) 60%, var(--color-border));
+    }
+
+    /* The unranked emblem ships white, so flip it on light backgrounds only. */
+    .is-unranked {
+        @apply invert dark:invert-0;
+    }
 }

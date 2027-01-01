@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="columns">
-        <div class="column">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 not-last:mb-6">
+        <div>
             <article class="message is-dark">
                 <div class="message-header">
                     <p>What about the roadmap?</p>
@@ -64,7 +64,7 @@
                 </div>
             </article>
         </div>
-        <div class="column">
+        <div>
             <article class="message is-dark">
                 <div class="message-header">
                     <p>What powers my service record?</p>

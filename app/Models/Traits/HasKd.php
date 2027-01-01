@@ -21,14 +21,14 @@ trait HasKd
     public function getKdColor(): string
     {
         return $this->kd >= 1
-            ? 'bg-success-light'
-            : 'bg-danger-light';
+            ? 'bg-success/15'
+            : 'bg-danger/15';
     }
 
     public function getKdaColor(): string
     {
         return $this->kda >= 1
-            ? 'bg-success-light'
-            : 'bg-danger-light';
+            ? 'bg-success/15'
+            : 'bg-danger/15';
     }
 }

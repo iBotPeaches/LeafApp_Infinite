@@ -2,8 +2,8 @@
 /** @var App\Models\Scrim[] $scrims */
 ?>
 <div>
-    <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+    <div class="overflow-x-auto not-last:mb-6">
+        <table class="table table-striped table-narrow">
             <thead>
             <tr>
                 <th>Scrim</th>
@@ -20,7 +20,7 @@
                             Scrim {{ $scrim->id }}
                         </a>
                         @if (!$scrim->is_complete)
-                            <span class="tag is-info is-light">Processing</span>
+                            <span class="tag is-info tag-soft">Processing</span>
                         @endif
                     </td>
                     <td>{{ $scrim->games_count }}</td>

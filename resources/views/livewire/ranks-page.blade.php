@@ -5,12 +5,12 @@
     @if ($player)
         @include('partials.ranks.player-card')
     @else
-        <div class="notification is-light">
+        <div class="notification">
             Sign in with <a href="{{ route('login') }}">Google</a> and add your gamertag to see your progress.
         </div>
     @endif
     @foreach ($ranks->chunk(5) as $rankGroup)
-        <div class="columns mb-4">
+        <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-5">
             @foreach ($rankGroup as $rank)
                @include('partials.ranks.rank-item')
             @endforeach

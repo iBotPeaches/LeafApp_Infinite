@@ -2,16 +2,16 @@
 /** @var App\Models\Overview $overview */
 ?>
 <div>
-    <div class="card">
-        <div class="card-image">
-            <figure class="image aspect-4/3">
+    <div class="rounded bg-surface shadow-card">
+        <div class="relative [&_img]:w-full [&_img]:rounded-t">
+            <figure class="aspect-4/3 *:size-full">
                 <img src="{{ $overview->image }}" alt="Map image">
             </figure>
         </div>
-        <div class="card-content">
-            <div class="media">
-                <div class="media-content">
-                    <p class="title is-4">
+        <div class="p-6">
+            <div class="flex items-start gap-4">
+                <div class="flex-auto">
+                    <p class="text-2xl font-semibold leading-tight not-last:mb-6 text-strong">
                         {{ $overview->name }}
                     </p>
                 </div>

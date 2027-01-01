@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="columns">
-        <div class="column">
+    <div>
+        <div>
             <livewire:scrims-table></livewire:scrims-table>
         </div>
     </div>

@@ -2,7 +2,7 @@
     /** @var App\Models\Playlist $playlist */
 ?>
 @if ($playlist->is_active)
-    <div class="notification is-light mb-2">
+    <div class="notification mb-2">
         {{ $playlist->description }}
     </div>
 @else
