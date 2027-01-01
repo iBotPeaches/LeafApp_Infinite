@@ -1,0 +1,350 @@
+/*
+ * Design tokens.
+ *
+ * Light values live in @theme (so they double as Tailwind utilities, e.g. `text-success`,
+ * `bg-danger-light`). Dark values override the same variables under `.dark`, which means
+ * templates rarely need `dark:` variants - the tokens flip instead.
+ */
+@theme static {
+    --font-sans: BlinkMacSystemFont, -apple-system, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+        'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    --font-mono: monospace;
+
+    /* Breakpoints: tablet / desktop / widescreen / fullhd. */
+    --breakpoint-*: initial;
+    --breakpoint-md: 769px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1216px;
+    --breakpoint-2xl: 1408px;
+
+    /* Font sizes carry no line-height, everything inherits 1.5 from <body>. */
+    --text-*: initial;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+    --text-4xl: 2.5rem;
+    --text-5xl: 3rem;
+
+    --radius-*: initial;
+    --radius-sm: 2px;
+    --radius: 4px;
+    --radius-lg: 6px;
+    --radius-full: 9999px;
+
+    --color-*: initial;
+    --color-white: #fff;
+    --color-black: #0a0a0a;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+
+    /* Surfaces */
+    --color-page: #fff;
+    --color-surface: #fff;
+    --color-muted: #f5f5f5;
+    --color-subtle: #fafafa;
+    --color-border: #dbdbdb;
+    --color-border-light: #ededed;
+    --color-border-hover: #b5b5b5;
+
+    /* Text */
+    --color-body: #4a4a4a;
+    --color-strong: #363636;
+    --color-grey: #7a7a7a;
+    --color-grey-light: #b5b5b5;
+    --color-code: #da1039;
+
+    /* Solid "dark" blocks (panel headings, dark tags); stays dark in both schemes. */
+    --color-dark: #363636;
+    --color-dark-invert: #fff;
+    --color-light: #f5f5f5;
+    --color-light-invert: rgb(0 0 0 / 0.7);
+
+    /* Brand tones: base, tinted background (-light) and readable text on that tint (-dark). */
+    --color-primary: #00d1b2;
+    --color-primary-light: #ebfffc;
+    --color-primary-dark: #00947e;
+    --color-link: #485fc7;
+    --color-link-light: #eff1fa;
+    --color-link-dark: #3850b7;
+    --color-info: #3e8ed0;
+    --color-info-light: #eff5fb;
+    --color-info-dark: #296fa8;
+    --color-success: #48c78e;
+    --color-success-light: #effaf5;
+    --color-success-dark: #257953;
+    --color-warning: #ffe08a;
+    --color-warning-light: #fffaeb;
+    --color-warning-dark: #946c00;
+    --color-danger: #f14668;
+    --color-danger-light: #feecf0;
+    --color-danger-dark: #cc0f35;
+
+    /* Medal difficulties */
+    --color-orange: #ff8606;
+    --color-orange-light: #fff5eb;
+    --color-orange-dark: #ad5900;
+    --color-purple: #9400ff;
+    --color-purple-light: #f6ebff;
+    --color-purple-dark: #9100fa;
+
+    /* Halo team colours */
+    --color-eagle: #da3a04;
+    --color-eagle-light: #fff0eb;
+    --color-eagle-dark: #e63d04;
+    --color-cobra: #49b8fe;
+    --color-cobra-light: #ebf7ff;
+    --color-cobra-dark: #0164a2;
+    --color-hades: #8fed23;
+    --color-hades-light: #f5fdec;
+    --color-hades-dark: #4e890b;
+    --color-valkyrie: #ffea00;
+    --color-valkyrie-light: #fffdeb;
+    --color-valkyrie-dark: #948800;
+    --color-rampart: #8d3ac4;
+    --color-rampart-light: #f6effa;
+    --color-rampart-dark: #8838bd;
+    --color-cutlass: #ed9628;
+    --color-cutlass-light: #fdf6ec;
+    --color-cutlass-dark: #9b5c0d;
+    --color-valor: #ba7435;
+    --color-valor-light: #faf5ef;
+    --color-valor-dark: #a76830;
+    --color-hazard: #868686;
+    --color-hazard-light: #f5f5f5;
+    --color-hazard-dark: #696969;
+
+    --shadow-*: initial;
+    --shadow-card: 0 0.5em 1em -0.125em rgb(10 10 10 / 0.1), 0 0 0 1px rgb(10 10 10 / 0.02);
+    --shadow-header: 0 0.125em 0.25em rgb(10 10 10 / 0.1);
+    --shadow-menu: 0 8px 16px rgb(10 10 10 / 0.1);
+    --shadow-input: inset 0 0.0625em 0.125em rgb(10 10 10 / 0.05);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --tooltip-background: rgb(74 74 74 / 0.9);
+        --placeholder: rgb(54 54 54 / 0.3);
+    }
+
+    .dark {
+        color-scheme: dark;
+        --tooltip-background: rgb(58 62 72 / 0.96);
+        --placeholder: rgb(236 238 241 / 0.3);
+
+        --color-page: #14161a;
+        --color-surface: #1c1f24;
+        --color-muted: #262a31;
+        --color-subtle: #191b20;
+        --color-border: #3a3f49;
+        --color-border-light: #2c3038;
+        --color-border-hover: #59606d;
+
+        --color-body: #c3c7ce;
+        --color-strong: #eceef1;
+        --color-grey: #959aa4;
+        --color-grey-light: #6c727d;
+        --color-code: #ff7a95;
+
+        --color-dark: #30343c;
+        --color-light: #2c3038;
+        --color-light-invert: rgb(255 255 255 / 0.8);
+
+        --color-primary-light: color-mix(in srgb, var(--color-primary) 14%, var(--color-page));
+        --color-primary-dark: #4be6cf;
+        --color-link: #8ea2ff;
+        --color-link-light: color-mix(in srgb, #485fc7 22%, var(--color-page));
+        --color-link-dark: #a9b8ff;
+        --color-info-light: color-mix(in srgb, var(--color-info) 18%, var(--color-page));
+        --color-info-dark: #7fbdf0;
+        --color-success-light: color-mix(in srgb, var(--color-success) 16%, var(--color-page));
+        --color-success-dark: #6fdcaa;
+        --color-warning-light: color-mix(in srgb, var(--color-warning) 14%, var(--color-page));
+        --color-warning-dark: #ffd666;
+        --color-danger-light: color-mix(in srgb, var(--color-danger) 18%, var(--color-page));
+        --color-danger-dark: #ff8aa1;
+
+        --color-orange-light: color-mix(in srgb, var(--color-orange) 16%, var(--color-page));
+        --color-orange-dark: #ffa94d;
+        --color-purple: #b14dff;
+        --color-purple-light: color-mix(in srgb, var(--color-purple) 18%, var(--color-page));
+        --color-purple-dark: #c98bff;
+
+        --color-eagle-light: color-mix(in srgb, var(--color-eagle) 18%, var(--color-page));
+        --color-eagle-dark: #ff7d52;
+        --color-cobra-light: color-mix(in srgb, var(--color-cobra) 16%, var(--color-page));
+        --color-cobra-dark: #7ccbff;
+        --color-hades-light: color-mix(in srgb, var(--color-hades) 12%, var(--color-page));
+        --color-hades-dark: #a9f254;
+        --color-valkyrie-light: color-mix(in srgb, var(--color-valkyrie) 12%, var(--color-page));
+        --color-valkyrie-dark: #fff04d;
+        --color-rampart-light: color-mix(in srgb, var(--color-rampart) 20%, var(--color-page));
+        --color-rampart-dark: #c18be6;
+        --color-cutlass-light: color-mix(in srgb, var(--color-cutlass) 16%, var(--color-page));
+        --color-cutlass-dark: #f5b765;
+        --color-valor-light: color-mix(in srgb, var(--color-valor) 18%, var(--color-page));
+        --color-valor-dark: #dba06a;
+        --color-hazard-light: color-mix(in srgb, var(--color-hazard) 18%, var(--color-page));
+        --color-hazard-dark: #b3b3b3;
+
+        --shadow-card: 0 0.5em 1em -0.125em rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.06);
+        --shadow-header: 0 0.125em 0.25em rgb(0 0 0 / 0.4);
+        --shadow-menu: 0 8px 16px rgb(0 0 0 / 0.5);
+        --shadow-input: inset 0 0.0625em 0.125em rgb(0 0 0 / 0.3);
+    }
+}
+
+/*
+ * Tones.
+ *
+ * `is-success`, `is-danger`, `is-eagle`... only set variables. Components (tag, button,
+ * notification, message, panel, progress, navbar, ribbon) read them, so a colour name
+ * returned from PHP works on any component. Each component resets the variables at its
+ * root so a tone never leaks into an untoned component nested inside a toned one.
+ */
+@layer components {
+    :where(.tag, .button, .notification, .message, .panel, .progress, .navbar, .ribbon, .help, .input, .select) {
+        --tone: initial;
+        --tone-invert: initial;
+        --tone-light: initial;
+        --tone-dark: initial;
+    }
+
+    /* Declared first so `is-success is-light` keeps the success tint. */
+    .is-light {
+        --tone: var(--color-light);
+        --tone-invert: var(--color-light-invert);
+        --tone-light: var(--color-light);
+        --tone-dark: var(--color-light-invert);
+    }
+
+    .is-dark {
+        --tone: var(--color-dark);
+        --tone-invert: var(--color-dark-invert);
+        --tone-light: var(--color-subtle);
+        --tone-dark: var(--color-body);
+    }
+
+    .is-black {
+        --tone: var(--color-black);
+        --tone-invert: #fff;
+        --tone-light: var(--color-subtle);
+        --tone-dark: var(--color-body);
+    }
+
+    .is-primary {
+        --tone: var(--color-primary);
+        --tone-invert: #fff;
+        --tone-light: var(--color-primary-light);
+        --tone-dark: var(--color-primary-dark);
+    }
+
+    .is-link {
+        --tone: #485fc7;
+        --tone-invert: #fff;
+        --tone-light: var(--color-link-light);
+        --tone-dark: var(--color-link-dark);
+    }
+
+    .is-info {
+        --tone: var(--color-info);
+        --tone-invert: #fff;
+        --tone-light: var(--color-info-light);
+        --tone-dark: var(--color-info-dark);
+    }
+
+    .is-success {
+        --tone: var(--color-success);
+        --tone-invert: #fff;
+        --tone-light: var(--color-success-light);
+        --tone-dark: var(--color-success-dark);
+    }
+
+    .is-warning {
+        --tone: var(--color-warning);
+        --tone-invert: rgb(0 0 0 / 0.7);
+        --tone-light: var(--color-warning-light);
+        --tone-dark: var(--color-warning-dark);
+    }
+
+    .is-danger {
+        --tone: var(--color-danger);
+        --tone-invert: #fff;
+        --tone-light: var(--color-danger-light);
+        --tone-dark: var(--color-danger-dark);
+    }
+
+    .is-orange {
+        --tone: var(--color-orange);
+        --tone-invert: #fff;
+        --tone-light: var(--color-orange-light);
+        --tone-dark: var(--color-orange-dark);
+    }
+
+    .is-purple {
+        --tone: var(--color-purple);
+        --tone-invert: #fff;
+        --tone-light: var(--color-purple-light);
+        --tone-dark: var(--color-purple-dark);
+    }
+
+    .is-eagle {
+        --tone: var(--color-eagle);
+        --tone-invert: #fff;
+        --tone-light: var(--color-eagle-light);
+        --tone-dark: var(--color-eagle-dark);
+    }
+
+    .is-cobra {
+        --tone: var(--color-cobra);
+        --tone-invert: #fff;
+        --tone-light: var(--color-cobra-light);
+        --tone-dark: var(--color-cobra-dark);
+    }
+
+    .is-hades {
+        --tone: var(--color-hades);
+        --tone-invert: rgb(0 0 0 / 0.7);
+        --tone-light: var(--color-hades-light);
+        --tone-dark: var(--color-hades-dark);
+    }
+
+    .is-valkyrie {
+        --tone: var(--color-valkyrie);
+        --tone-invert: rgb(0 0 0 / 0.7);
+        --tone-light: var(--color-valkyrie-light);
+        --tone-dark: var(--color-valkyrie-dark);
+    }
+
+    .is-rampart {
+        --tone: var(--color-rampart);
+        --tone-invert: #fff;
+        --tone-light: var(--color-rampart-light);
+        --tone-dark: var(--color-rampart-dark);
+    }
+
+    .is-cutlass {
+        --tone: var(--color-cutlass);
+        --tone-invert: #fff;
+        --tone-light: var(--color-cutlass-light);
+        --tone-dark: var(--color-cutlass-dark);
+    }
+
+    .is-valor {
+        --tone: var(--color-valor);
+        --tone-invert: #fff;
+        --tone-light: var(--color-valor-light);
+        --tone-dark: var(--color-valor-dark);
+    }
+
+    .is-hazard {
+        --tone: var(--color-hazard);
+        --tone-invert: #fff;
+        --tone-light: var(--color-hazard-light);
+        --tone-dark: var(--color-hazard-dark);
+    }
+}

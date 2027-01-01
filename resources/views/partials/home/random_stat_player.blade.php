@@ -12,7 +12,7 @@
     </header>
     <div class="card-content">
         <figure class="media-left">
-            <p class="image is-64x64">
+            <p class="image size-16">
                 <img src="{{ $record->player->emblem_url }}" alt="{{ $record->player->gamertag }}"/>
             </p>
         </figure>

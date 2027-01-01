@@ -17,7 +17,7 @@
                         <i class="fab fa-xbox"></i>
                     </span>
                     @error('gamertag')
-                        <span class="icon is-small is-right has-text-danger">
+                        <span class="icon is-small is-right text-danger">
                             <i class="fas fa-exclamation-triangle" title="The gamertag is invalid"></i>
                         </span>
                     @enderror

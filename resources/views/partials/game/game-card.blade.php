@@ -6,7 +6,7 @@
         @if ($game->season_number)
             <div class="ribbon is-small is-primary">
                 <span
-                    class="has-tooltip-success has-tooltip-arrow has-tooltip-bottom"
+                    class="tooltip-success tooltip-arrow tooltip-bottom"
                     data-tooltip="{{ __('seasons.' . $game->season_number) }}"
                 >
                     Season {{ $game->season_number }}
@@ -22,7 +22,7 @@
             <div class="media-content">
                 <h1 class="title is-4">{{ $game->map->shorthand }}</h1>
                 <h2 class="subtitle is-6">
-                    <span class="has-tooltip-arrow" data-tooltip="Base Mode: {{ $game->gamevariant?->category?->name ?? 'Unknown Gametype' }}">
+                    <span class="tooltip-arrow" data-tooltip="Base Mode: {{ $game->gamevariant?->category?->name ?? 'Unknown Gametype' }}">
                         {{ $game->gamevariant?->name ?? $game->category?->name }}
                     </span>
                     @if ($game->playlist)
@@ -41,7 +41,7 @@
             </div>
         </div>
         <div class="content">
-            <time class="is-size-7 local-date" datetime="{{ $game->occurred_at->toIso8601ZuluString() }}">
+            <time class="text-xs local-date" datetime="{{ $game->occurred_at->toIso8601ZuluString() }}">
                 {{ $game->occurred_at->toDayDateTimeString() }} (UTC)
             </time>
         </div>

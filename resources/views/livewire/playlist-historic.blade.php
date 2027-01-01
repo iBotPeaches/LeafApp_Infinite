@@ -14,7 +14,7 @@
                         <span class="tag is-success is-light ml-2">Current</span>
                     @endif
                 </p>
-                <div class="panel-block is-block">
+                <div class="panel-block block">
                     <div class="columns">
                         <div class="column">
                             <table class="table is-striped is-narrow is-hoverable is-fullwidth">
@@ -36,7 +36,7 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="column is-narrow">
+                        <div class="column md:w-auto md:flex-none">
                             <strong>Maps</strong>
                             <table class="table is-striped is-narrow is-hoverable is-fullwidth mb-3">
                                 <tbody>

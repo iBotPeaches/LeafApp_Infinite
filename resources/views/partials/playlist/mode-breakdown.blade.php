@@ -34,8 +34,8 @@
             @foreach($diffs as $name => $diff)
                 @if ($diff['type'] === 'removed')
                     <tr>
-                        <td class="has-text-grey-light">{{ $name }}</td>
-                        <td class="has-text-grey-light">-</td>
+                        <td class="text-grey-light">{{ $name }}</td>
+                        <td class="text-grey-light">-</td>
                         <td><span class="tag is-danger is-light">Removed</span></td>
                     </tr>
                 @endif

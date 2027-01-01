@@ -10,7 +10,7 @@
             it only shows data that was recorded as "current" when it was that previous season.
 
             <br /><br />
-            <span class="is-size-7">
+            <span class="text-xs">
                 tldr - don't trust this.
             </span>
         </div>
@@ -19,7 +19,7 @@
         <div class="notification is-warning">
             Oops. No one with this medal in this category yet.
             <br /><br />
-            <span class="is-size-7">
+            <span class="text-xs">
                 or this Season doesn't have enough data.
             </span>
         </div>
@@ -31,7 +31,7 @@
                     <th>Place</th>
                     <th>Gamertag</th>
                     <th>
-                        <img class="image is-32x32" src="{{ $medal->image }}" alt="{{ $medal->name }}">
+                        <img class="image size-8" src="{{ $medal->image }}" alt="{{ $medal->name }}">
                     </th>
                     <th>Time Played (hours)</th>
                 </tr>
@@ -45,7 +45,7 @@
                         <td>
                             <article class="media">
                                 <figure class="media-left">
-                                    <p class="image is-32x32">
+                                    <p class="image size-8">
                                         <img src="{{ $result->player?->emblem_url }}" alt="emblem">
                                     </p>
                                 </figure>
@@ -70,7 +70,7 @@
                         <td>{{ number_format($result->value) }}</td>
                         <td>
                             <span
-                                class="has-tooltip-arrow"
+                                class="tooltip-arrow"
                                 data-tooltip="{{ number_format($result->value / max($result->time_played, 1), 2) }} medals per hour."
                             >
                                 {{ number_format($result->time_played) }}

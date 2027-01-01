@@ -14,7 +14,7 @@
         <livewire:game-badges :game="$game" />
 
     </div>
-    <div class="column is-four-fifths">
+    <div class="column md:w-4/5 md:flex-none">
         @foreach ($groupedGamePlayers as $teamId => $gamePlayers)
             @include('partials.game.team-table', ['team' => $game->findTeamFromTeamId($teamId)])
         @endforeach

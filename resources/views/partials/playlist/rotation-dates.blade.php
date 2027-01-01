@@ -9,7 +9,7 @@
         <p class="panel-heading">
             Rotation Versions
         </p>
-        <div class="panel-block is-block">
+        <div class="panel-block block">
             <p>
                 <strong>Current:</strong>
                 <span class="tag is-info is-light">{{ $currentRotation->created_at->toFormattedDateString() }}</span>

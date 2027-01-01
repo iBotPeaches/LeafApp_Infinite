@@ -59,6 +59,6 @@
             </tbody>
         </table>
     </div>
-    {{ $games->links(view: 'pagination::bulma-simple', data: ['scrollTo' => false]) }}
+    {{ $games->links(view: 'pagination::leaf-simple', data: ['scrollTo' => false]) }}
     @include('partials.global.under_construction')
 </div>

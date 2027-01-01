@@ -1,0 +1,633 @@
+@layer components {
+    /* ---------- Icon & image ---------- */
+    .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .icon.is-small {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .icon.is-large {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* Wrapper that makes its <img> fill it; size it with utilities (`image size-8`). */
+    .image {
+        position: relative;
+        display: block;
+    }
+
+    .image img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .image img.is-rounded {
+        border-radius: var(--radius-full);
+    }
+
+    .image:is(.aspect-square, .aspect-4\/3) img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+    }
+
+    /* ---------- Tag ---------- */
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2em;
+        padding-right: 0.75em;
+        padding-left: 0.75em;
+        border-radius: var(--radius);
+        background-color: var(--tone, var(--color-muted));
+        color: var(--tone-invert, var(--color-body));
+        font-size: 0.75rem;
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+
+    .tag.is-light {
+        background-color: var(--tone-light);
+        color: var(--tone-dark);
+    }
+
+    .tag.is-large {
+        font-size: 1.25rem;
+    }
+
+    .tag.is-rounded {
+        border-radius: var(--radius-full);
+    }
+
+    a.tag:hover {
+        text-decoration: underline;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .tags .tag {
+        margin-bottom: 0.5rem;
+    }
+
+    .tags .tag:not(:last-child) {
+        margin-right: 0.5rem;
+    }
+
+    .tags:last-child {
+        margin-bottom: -0.5rem;
+    }
+
+    .tags:not(:last-child) {
+        margin-bottom: 1rem;
+    }
+
+    .tags.has-addons .tag {
+        margin-right: 0;
+    }
+
+    .tags.has-addons .tag:not(:first-child) {
+        margin-left: 0;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .tags.has-addons .tag:not(:last-child) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    /* ---------- Notification ---------- */
+    .notification {
+        position: relative;
+        padding: 1.25rem 2.5rem 1.25rem 1.5rem;
+        border-radius: var(--radius);
+        background-color: var(--tone, var(--color-muted));
+        color: var(--tone-invert, inherit);
+    }
+
+    .notification.is-light {
+        background-color: var(--tone-light);
+        color: var(--tone-dark);
+    }
+
+    .notification a:not(.button) {
+        color: currentColor;
+        text-decoration: underline;
+    }
+
+    .notification strong,
+    .notification .title,
+    .notification .subtitle,
+    .notification .content {
+        color: currentColor;
+    }
+
+    .notification code {
+        background: var(--color-surface);
+    }
+
+    /* ---------- Message ---------- */
+    .message {
+        border-radius: var(--radius);
+        background-color: var(--tone-light, var(--color-muted));
+        font-size: 1rem;
+    }
+
+    .message.is-small {
+        font-size: 0.75rem;
+    }
+
+    .message strong {
+        color: currentColor;
+    }
+
+    .message a:not(.button):not(.tag) {
+        color: currentColor;
+        text-decoration: underline;
+    }
+
+    .message-header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75em 1em;
+        border-radius: var(--radius) var(--radius) 0 0;
+        background-color: var(--tone, light-dark(#4a4a4a, var(--color-dark)));
+        color: var(--tone-invert, #fff);
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .message-body {
+        padding: 1.25em 1.5em;
+        border: 0 solid var(--tone, var(--color-border));
+        border-left-width: 4px;
+        border-radius: var(--radius);
+        color: var(--tone-dark, var(--color-body));
+    }
+
+    .message-header + .message-body {
+        border-width: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    .message-body code {
+        background-color: var(--color-surface);
+    }
+
+    /* ---------- Card & box ---------- */
+    .card {
+        position: relative;
+        max-width: 100%;
+        border-radius: 0.25rem;
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-card);
+        color: var(--color-body);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: stretch;
+        box-shadow: var(--shadow-header);
+    }
+
+    .card-header-title {
+        display: flex;
+        flex-grow: 1;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        color: var(--color-strong);
+        font-weight: 700;
+    }
+
+    .card-image {
+        position: relative;
+        display: block;
+    }
+
+    .card-image:first-child img {
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+    }
+
+    .card-image:last-child img {
+        border-bottom-right-radius: 0.25rem;
+        border-bottom-left-radius: 0.25rem;
+    }
+
+    .card-content {
+        padding: 1.5rem;
+    }
+
+    .card-content:first-child,
+    .card-header:first-child {
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+    }
+
+    .card-content:last-child,
+    .card-header:last-child {
+        border-bottom-right-radius: 0.25rem;
+        border-bottom-left-radius: 0.25rem;
+    }
+
+    .card .media:not(:last-child) {
+        margin-bottom: 1.5rem;
+    }
+
+    .box {
+        display: block;
+        padding: 1.25rem;
+        border-radius: var(--radius-lg);
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-card);
+        color: var(--color-body);
+    }
+
+    /* ---------- Panel ---------- */
+    .panel {
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        font-size: 1rem;
+    }
+
+    .panel:not(:last-child) {
+        margin-bottom: 1.5rem;
+    }
+
+    .panel-heading {
+        padding: 0.75em 1em;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        background-color: var(--tone, var(--color-border-light));
+        color: var(--tone-invert, var(--color-strong));
+        font-size: 1.25em;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .panel-block {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0.5em 0.75em;
+        color: var(--color-strong);
+    }
+
+    .panel-block:not(:last-child) {
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .panel-block:last-child {
+        border-bottom-right-radius: var(--radius-lg);
+        border-bottom-left-radius: var(--radius-lg);
+    }
+
+    .panel-block.is-active {
+        color: var(--color-strong);
+    }
+
+    a.panel-block {
+        cursor: pointer;
+    }
+
+    a.panel-block:hover {
+        background-color: var(--color-muted);
+    }
+
+    /* ---------- Table ---------- */
+    .table {
+        background-color: var(--color-surface);
+        color: var(--color-strong);
+    }
+
+    .table td,
+    .table th {
+        padding: 0.5em 0.75em;
+        border: 0 solid var(--color-border);
+        border-bottom-width: 1px;
+        vertical-align: top;
+    }
+
+    .table th {
+        color: var(--color-strong);
+    }
+
+    .table th:not([align]) {
+        text-align: left;
+    }
+
+    .table thead td,
+    .table thead th {
+        border-width: 0 0 2px;
+        color: var(--color-strong);
+    }
+
+    .table tbody tr:last-child td,
+    .table tbody tr:last-child th {
+        border-bottom-width: 0;
+    }
+
+    .table.is-fullwidth {
+        width: 100%;
+    }
+
+    .table.is-narrow td,
+    .table.is-narrow th {
+        padding: 0.25em 0.5em;
+    }
+
+    .table.is-striped tbody tr:nth-child(2n) {
+        background-color: var(--color-subtle);
+    }
+
+    .table.is-hoverable tbody tr:hover {
+        background-color: var(--color-subtle);
+    }
+
+    .table.is-hoverable.is-striped tbody tr:hover:nth-child(2n) {
+        background-color: var(--color-muted);
+    }
+
+    .table-container {
+        max-width: 100%;
+        overflow: auto hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ---------- Progress ---------- */
+    .progress {
+        display: block;
+        width: 100%;
+        height: 1rem;
+        padding: 0;
+        overflow: hidden;
+        border: none;
+        border-radius: var(--radius-full);
+        appearance: none;
+        /* Firefox paints the track from the element itself. */
+        background-color: var(--color-border-light);
+    }
+
+    .progress::-webkit-progress-bar {
+        background-color: var(--color-border-light);
+    }
+
+    .progress::-webkit-progress-value {
+        background-color: var(--tone, var(--color-body));
+    }
+
+    .progress::-moz-progress-bar {
+        background-color: var(--tone, var(--color-body));
+    }
+
+    .progress.is-small {
+        height: 0.75rem;
+    }
+
+    .progress.is-large {
+        height: 1.5rem;
+    }
+
+    .progress-wrapper {
+        position: relative;
+    }
+
+    .progress-value {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: calc(1rem / 1.5);
+        font-weight: bold;
+        line-height: 1rem;
+    }
+
+    .progress.is-small + .progress-value {
+        font-size: calc(0.75rem / 1.5);
+        line-height: 0.75rem;
+    }
+
+    .progress.is-large + .progress-value {
+        font-size: calc(1.5rem / 1.5);
+        line-height: 1.5rem;
+    }
+
+    /* ---------- Ribbon (corner label on a card image) ---------- */
+    .has-ribbon {
+        position: relative;
+    }
+
+    .ribbon {
+        position: absolute;
+        top: 0.5em;
+        right: 0;
+        z-index: 2;
+        justify-content: center;
+        padding-right: 0.75em;
+        padding-left: 0.75em;
+        border: 0.1rem solid var(--tone, var(--color-border));
+        border-right: none;
+        background-color: var(--tone, var(--color-surface));
+        color: var(--tone-invert, var(--color-strong));
+        font-size: 1rem;
+        font-weight: 400;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .ribbon.is-small {
+        font-size: 0.75rem;
+    }
+
+    /* ---------- Button ---------- */
+    .button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.5em;
+        padding: calc(0.5em - 1px) 1em;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        appearance: none;
+        background-color: var(--color-surface);
+        color: var(--color-strong);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1.5;
+        text-align: center;
+        vertical-align: top;
+        white-space: nowrap;
+        user-select: none;
+    }
+
+    .button strong {
+        color: inherit;
+    }
+
+    .button:hover {
+        border-color: var(--color-border-hover);
+        color: var(--color-strong);
+    }
+
+    .button:focus {
+        border-color: var(--color-link);
+        outline: none;
+        color: var(--color-strong);
+    }
+
+    .button:focus:not(:active) {
+        box-shadow: 0 0 0 0.125em color-mix(in srgb, var(--tone, var(--color-link)) 25%, transparent);
+    }
+
+    .button:active {
+        border-color: var(--color-body);
+    }
+
+    /* Toned buttons */
+    .button:is(
+            .is-primary,
+            .is-link,
+            .is-info,
+            .is-success,
+            .is-warning,
+            .is-danger,
+            .is-dark,
+            .is-light,
+            .is-black
+        ) {
+        border-color: transparent;
+        background-color: var(--tone);
+        color: var(--tone-invert);
+    }
+
+    .button:is(
+            .is-primary,
+            .is-link,
+            .is-info,
+            .is-success,
+            .is-warning,
+            .is-danger,
+            .is-dark,
+            .is-light,
+            .is-black
+        ):hover {
+        border-color: transparent;
+        background-color: color-mix(in srgb, var(--tone) 94%, black);
+        color: var(--tone-invert);
+    }
+
+    .button:is(
+            .is-primary,
+            .is-link,
+            .is-info,
+            .is-success,
+            .is-warning,
+            .is-danger,
+            .is-dark,
+            .is-light,
+            .is-black
+        ):active {
+        background-color: color-mix(in srgb, var(--tone) 88%, black);
+    }
+
+    .button.is-outlined {
+        border-color: var(--tone);
+        background-color: transparent;
+        color: var(--tone);
+    }
+
+    .button.is-outlined:is(:hover, :focus) {
+        border-color: var(--tone);
+        background-color: var(--tone);
+        color: var(--tone-invert);
+    }
+
+    /* Pale tones disappear as outlines on a dark page, so use the readable variant there. */
+    .dark .button.is-outlined:not(:hover, :focus) {
+        border-color: var(--tone-dark);
+        color: var(--tone-dark);
+    }
+
+    .button.is-small {
+        border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+    }
+
+    .button.is-rounded {
+        padding-right: 1.25em;
+        padding-left: 1.25em;
+        border-radius: var(--radius-full);
+    }
+
+    .button.is-fullwidth {
+        display: flex;
+        width: 100%;
+    }
+
+    .button[disabled] {
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    .button .icon {
+        width: 1.5em;
+        height: 1.5em;
+    }
+
+    .button .icon:first-child:not(:last-child) {
+        margin-right: 0.25em;
+        margin-left: calc(-0.5em - 1px);
+    }
+
+    .button .icon:last-child:not(:first-child) {
+        margin-right: calc(-0.5em - 1px);
+        margin-left: 0.25em;
+    }
+
+    .button .icon:first-child:last-child {
+        margin-right: calc(-0.5em - 1px);
+        margin-left: calc(-0.5em - 1px);
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .buttons .button {
+        margin-bottom: 0.5rem;
+    }
+
+    .buttons .button:not(:last-child):not(.is-fullwidth) {
+        margin-right: 0.5rem;
+    }
+
+    .buttons:last-child {
+        margin-bottom: -0.5rem;
+    }
+
+    .buttons:not(:last-child) {
+        margin-bottom: 1rem;
+    }
+}

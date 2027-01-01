@@ -9,8 +9,8 @@
         <h2 class="subtitle is-6">
             Xp {{ number_format($player->xp) }}
         </h2>
-        <div class="progress-wrapper is-clipped">
-            <p class="progress-value has-text-white">
+        <div class="progress-wrapper overflow-hidden">
+            <p class="progress-value text-white">
                 {{ $player->percent_progress_to_hero }}% towards Hero Rank.
             </p>
             <progress

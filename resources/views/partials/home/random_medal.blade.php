@@ -7,14 +7,14 @@
             <a href="{{ route('medalLeaderboard', [$medalAnalytic->medal]) }}" class="{{ $medalAnalytic->medal->text_color }}">
                 {{ $medalAnalytic->medal->name }}
             </a>
-            <i class="is-size-7">
+            <i class="text-xs">
                 &nbsp; - {{ $medalAnalytic->medal->description }}
             </i>
         </div>
     </header>
     <div class="card-content">
         <figure class="media-left">
-            <p class="image is-64x64">
+            <p class="image size-16">
                 <img src="{{ $medalAnalytic->medal->image }}" alt="{{ $medalAnalytic->medal->name }}"/>
             </p>
         </figure>

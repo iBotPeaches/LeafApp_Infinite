@@ -13,7 +13,7 @@
                 <p class="panel-heading">
                     Competitive Play ({{ $isCurrentSeason || $isAllSeasons ? 'Current' : 'Previous' }})
                 </p>
-                <div class="panel-block is-block">
+                <div class="panel-block block">
                     <div class="table-container">
                         <table class="table is-striped is-hoverable is-fullwidth">
                             <thead>
@@ -34,7 +34,7 @@
                                     <td>
                                         <article class="media">
                                             <div class="card-image {{ 'is-' . Str::slug($playlist->rank) }}">
-                                                <p class="image is-32x32">
+                                                <p class="image size-8">
                                                     <img src="{{ $playlist->toCsrObject()->url() }}" alt="{{ $playlist->rank }}">
                                                 </p>
                                             </div>
@@ -55,14 +55,14 @@
                                     <td style="min-width: 200px;">
                                         @if (! $playlist->isOnyx())
                                             <div
-                                                class="has-tooltip-arrow has-tooltip-text-centered"
+                                                class="tooltip-arrow tooltip-text-center"
                                                 data-tooltip="{{ $playlist->getRankPercentTooltip() }}"
                                             >
-                                                <div class="progress-wrapper is-clipped">
+                                                <div class="progress-wrapper overflow-hidden">
                                                     @if ($playlist->matches_remaining > 0)
-                                                        <p class="progress-value has-text-white">{{ $playlist->matches_remaining }} matches left.</p>
+                                                        <p class="progress-value text-white">{{ $playlist->matches_remaining }} matches left.</p>
                                                     @else
-                                                        <p class="progress-value has-text-white">{{ number_format($playlist->csr) }} / {{ number_format($playlist->next_csr) }} CSR</p>
+                                                        <p class="progress-value text-white">{{ number_format($playlist->csr) }} / {{ number_format($playlist->next_csr) }} CSR</p>
                                                     @endif
                                                     <progress
                                                         class="progress {{ $playlist->getRankPercentColor() }}"
@@ -91,7 +91,7 @@
                 <div class="column">
                     <h5 class="title is-5">
                         Season High
-                        <span class="subtitle is-6 is-pulled-right">
+                        <span class="subtitle is-6 float-right">
                         CSR
                     </span>
                     </h5>
@@ -104,7 +104,7 @@
                 <div class="column">
                     <h5 class="title is-5">
                         All Time
-                        <span class="subtitle is-6 is-pulled-right">
+                        <span class="subtitle is-6 float-right">
                         CSR
                     </span>
                     </h5>

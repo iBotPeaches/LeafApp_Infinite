@@ -8,7 +8,7 @@
             <livewire:player-toggle-panel type="medals"/>
             @include('partials.leaderboard.common.next_refresh')
         </div>
-        <div class="column is-three-quarters">
+        <div class="column md:w-3/4 md:flex-none">
             <livewire:medals-leaderboard :medal="$medal"/>
         </div>
     </div>

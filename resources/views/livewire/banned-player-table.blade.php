@@ -20,7 +20,7 @@
                     <td>
                         <article class="media">
                             <figure class="media-left">
-                                <p class="image is-32x32">
+                                <p class="image size-8">
                                     <img src="{{ $player->emblem_url }}" alt="emblem">
                                 </p>
                             </figure>
@@ -42,7 +42,7 @@
                             </div>
                         </article>
                     </td>
-                    <td class="has-tooltip-arrow has-tooltip-text-left-mobile"
+                    <td class="tooltip-arrow tooltip-text-left-mobile"
                         data-tooltip="{{ $player->latestBan->days_remaining }} days remaining"
                     >
                         {{ $player->latestBan->short_message }}

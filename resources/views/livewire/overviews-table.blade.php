@@ -9,12 +9,12 @@
         <a href="{{ route('overviews', ['filterType' => 'customs']) }}">customs</a>.
     </h2>
     @foreach ($overviews->chunk(4) as $chunk)
-        <div class="columns is-equal-height">
+        <div class="columns *:*:h-full">
             @foreach ($chunk as $overview)
                 <div class="column">
                     <div class="card">
                         <a class="card-image" href="{{ route('overview', [$overview]) }}">
-                            <figure class="image is-4by3">
+                            <figure class="image aspect-4/3">
                                 <img src="{{ $overview->image }}" alt="Map image">
                             </figure>
                         </a>
@@ -37,7 +37,7 @@
             @endforeach
             @if ($chunk->count() < 4)
                 @for ($i = 0; $i < 4 - $chunk->count(); $i++)
-                    <div class="column is-one-quarter"></div>
+                    <div class="column md:w-1/4 md:flex-none"></div>
                 @endfor
             @endif
         </div>

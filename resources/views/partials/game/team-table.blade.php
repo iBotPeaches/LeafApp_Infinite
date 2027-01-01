@@ -8,23 +8,23 @@ use Illuminate\Support\Str;
 <article class="panel {{ $team->color ?? 'is-dark' }}">
     <p class="panel-heading">
         @if ($team)
-            <img class="is-16x16 image is-inline-block" src="{{ $team->emblem_url }}" alt="Emblem">
+            <img class="size-4 image inline-block" src="{{ $team->emblem_url }}" alt="Emblem">
         @endif
         {{ $team->name ?? 'Players' }}
         @if ($game->playlist)
-            <span class="is-pulled-right">
+            <span class="float-right">
                 @if ($team)
                     @if ($team->csr > 0)
-                        <span class="has-tooltip-arrow" data-tooltip="Team Competitive Skill Rank">
-                            <span class="is-hidden-mobile">CSR: </span>{{ number_format($team->csr, 2) }}
+                        <span class="tooltip-arrow" data-tooltip="Team Competitive Skill Rank">
+                            <span class="max-md:hidden">CSR: </span>{{ number_format($team->csr, 2) }}
                         </span>
                     @endif
                     @if ($team->csr > 0 && $team->mmr)
                         |
                     @endif
                     @if ($team->mmr)
-                        <span class="has-tooltip-arrow" data-tooltip="Team MatchMaking Ratio">
-                            <span class="is-hidden-mobile">MMR: </span>{{ number_format($team->mmr, 2) }}
+                        <span class="tooltip-arrow" data-tooltip="Team MatchMaking Ratio">
+                            <span class="max-md:hidden">MMR: </span>{{ number_format($team->mmr, 2) }}
                         </span>
                     @endif
                 @endif
@@ -63,7 +63,7 @@ use Illuminate\Support\Str;
                                 @elseif ($gamePlayer->player->is_cheater)
                                     <span class="tag is-danger">Banned</span>
                                 @else
-                                    <p class="image is-32x32">
+                                    <p class="image size-8">
                                         @include('partials.game.team_emblem_url')
                                     </p>
                                 @endif
@@ -79,7 +79,7 @@ use Illuminate\Support\Str;
                         <td>
                             <article class="media">
                                 <figure class="media-left">
-                                    <p class="image is-32x32 {{ 'is-' . Str::slug($gamePlayer->level) }}">
+                                    <p class="image size-8 {{ 'is-' . Str::slug($gamePlayer->level) }}">
                                         <img src="{{ $gamePlayer->level_image }}" alt="{{ $gamePlayer->level }}"/>
                                     </p>
                                 </figure>
@@ -87,11 +87,11 @@ use Illuminate\Support\Str;
                                     <div class="content" style="white-space: nowrap;">
                                         @if ($gamePlayer->pre_csr > 0)
                                             <span
-                                                class="has-tooltip-arrow {{ $gamePlayer->team->tooltip_color ?? '' }}"
+                                                class="tooltip-arrow {{ $gamePlayer->team->tooltip_color ?? '' }}"
                                                 data-tooltip="CSR: {{ $gamePlayer->pre_csr }} ({{ $gamePlayer->csr_change }})"
                                             >
                                                 @if ($gamePlayer->pre_csr > 1500)
-                                                    <span class="has-text-weight-light">
+                                                    <span class="font-light">
                                                         {{ number_format($gamePlayer->pre_csr) }}
                                                     </span>
                                                 @endif
@@ -133,7 +133,7 @@ use Illuminate\Support\Str;
                     <td class="{{ $gamePlayer->getKdaColor() }}">
                         {{ $gamePlayer->kda }}
                     </td>
-                    <td class="has-background-{{ $gamePlayer->accuracy_color }}-light">
+                    <td class="bg-{{ $gamePlayer->accuracy_color }}-light">
                         {{ $gamePlayer->accuracy }}%
                     </td>
                     <td>{{ $gamePlayer->formatted_score }}</td>

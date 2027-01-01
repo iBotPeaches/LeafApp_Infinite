@@ -1,15 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="hero">
-        <div class="hero-body">
-            <h1 class="title">
-                Leaf
-            </h1>
-            <h3 class="subtitle">
-                Tracking Halo Infinite Stats
-            </h3>
-        </div>
+    <section class="px-6 py-12 md:p-12">
+        <h1 class="title">
+            Leaf
+        </h1>
+        <h3 class="subtitle">
+            Tracking Halo Infinite Stats
+        </h3>
     </section>
     <div class="columns">
         <div class="column">

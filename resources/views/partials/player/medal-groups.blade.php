@@ -1,6 +1,6 @@
-<div class="divider is-hidden-mobile">Medals</div>
+<div class="divider max-md:hidden">Medals</div>
 @foreach ($serviceRecord->hydrated_medals->chunk(5) as $medalGroup)
-    <div class="tile is-ancestor mb-4 is-hidden-mobile">
+    <div class="columns mb-4 max-md:hidden">
         @include('partials.player.medals')
     </div>
 @endforeach

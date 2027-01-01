@@ -13,11 +13,11 @@
     </thead>
     <tbody>
     @foreach ($matchups as $matchup)
-        <tr class="{{ $matchup->isCancelled() ? 'has-background-danger-light' : null }}">
+        <tr class="{{ $matchup->isCancelled() ? 'bg-danger-light' : null }}">
             <td style="opacity: {{ $matchup->team1?->id === $matchup->loser?->id ? '40%' : '100%' }}">
                 <article class="media">
                     <figure class="media-left">
-                        <p class="image is-32x32">
+                        <p class="image size-8">
                             <img class="is-rounded" src="{{ $matchup->team1?->avatar }}" alt="{{ $matchup->team1?->name }} "/>
                         </p>
                     </figure>
@@ -33,7 +33,7 @@
             <td style="opacity: {{ $matchup->team2?->id === $matchup->loser?->id ? '40%' : '100%' }}">
                 <article class="media">
                     <figure class="media-left">
-                        <p class="image is-32x32">
+                        <p class="image size-8">
                             <img class="is-rounded" src="{{ $matchup->team2?->avatar }}" alt="{{ $matchup->team2?->name }} "/>
                         </p>
                     </figure>
@@ -50,7 +50,7 @@
                 @if ($matchup->winner)
                     <article class="media">
                         <figure class="media-left">
-                            <p class="image is-32x32">
+                            <p class="image size-8">
                                 <img class="is-rounded" src="{{ $matchup->winner?->avatar }}" alt="{{ $matchup->winner?->name }} "/>
                             </p>
                         </figure>
@@ -84,7 +84,7 @@
             <td>
                 @if ($matchup->started_at && $matchup->ended_at)
                     <span
-                        class="has-tooltip-arrow"
+                        class="tooltip-arrow"
                         data-tooltip="Length: {{ $matchup->length }}"
                     >
                         @include('partials.player.date-link', ['date' => $matchup->ended_at])

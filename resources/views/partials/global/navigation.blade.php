@@ -3,7 +3,7 @@
         ? 'is-danger'
         : (is_null(config('services.dotapi.warning_message')) ? 'is-success' : 'is-warning');
 ?>
-<nav class="navbar is-fixed-top {{ $color }}" role="navigation" aria-label="main navigation">
+<nav class="navbar {{ $color }}" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
         <a class="navbar-item" href="{{ url('/') }}">
             Leaf
@@ -69,7 +69,17 @@
                             {{ csrf_field() }}
                         </form>
                     @endauth
-                    <a target="_blank" href="https://www.buymeacoffee.com/iBotPeaches" rel="nofollow" class="button is-warning has-tooltip-bottom" data-tooltip="Donate">
+                    <button
+                        type="button"
+                        class="button is-light tooltip-bottom"
+                        data-theme-toggle
+                        data-tooltip="Toggle dark mode"
+                        aria-label="Toggle dark mode"
+                    >
+                        <span class="dark:hidden"><i class="fas fa-moon"></i></span>
+                        <span class="hidden dark:inline"><i class="fas fa-sun"></i></span>
+                    </button>
+                    <a target="_blank" href="https://www.buymeacoffee.com/iBotPeaches" rel="nofollow" class="button is-warning tooltip-bottom" data-tooltip="Donate">
                         <i class="fas fa-coffee"></i>
                     </a>
                 </div>

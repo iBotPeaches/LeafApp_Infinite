@@ -108,14 +108,14 @@ class ServiceRecord extends Model implements HasDotApi
     {
         switch (true) {
             case $this->win_percent > 50:
-                return 'has-text-success';
+                return 'text-success';
 
             case $this->win_percent > 35:
-                return 'has-text-warning';
+                return 'text-warning';
 
             default:
             case $this->win_percent < 35:
-                return 'has-text-danger';
+                return 'text-danger';
         }
     }
 
@@ -123,14 +123,14 @@ class ServiceRecord extends Model implements HasDotApi
     {
         switch (true) {
             case $this->kda >= 2:
-                return 'has-text-success';
+                return 'text-success';
 
             case $this->kda > 1:
-                return 'has-text-warning';
+                return 'text-warning';
 
             default:
             case $this->kda < 1:
-                return 'has-text-danger';
+                return 'text-danger';
         }
     }
 
@@ -138,14 +138,14 @@ class ServiceRecord extends Model implements HasDotApi
     {
         switch (true) {
             case $this->kd >= 1:
-                return 'has-text-success';
+                return 'text-success';
 
             case $this->kd > 0.5:
-                return 'has-text-warning';
+                return 'text-warning';
 
             default:
             case $this->kd < 0.5:
-                return 'has-text-danger';
+                return 'text-danger';
         }
     }
 

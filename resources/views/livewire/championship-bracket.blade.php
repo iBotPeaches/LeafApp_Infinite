@@ -31,7 +31,7 @@
                 @include('partials.hcs.bracket_table.summary')
             </div>
         @else
-            <div class="column is-one-fifth">
+            <div class="column md:w-1/5 md:flex-none">
                 @if ($championship->status?->is(App\Enums\FaceItStatus::CANCELLED))
                     <div class="notification is-warning">
                         This championship was marked as cancelled.

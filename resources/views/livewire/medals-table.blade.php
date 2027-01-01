@@ -15,9 +15,9 @@
             @foreach ($medals as $medal)
                 <tr>
                     <td>
-                        <article class="tile is-flex">
+                        <article class="flex-1 flex">
                             <figure class="media-left">
-                                <p class="image is-48x48">
+                                <p class="image size-12">
                                     <img src="{{ $medal->image }}" alt="{{ $medal->name }}" />
                                 </p>
                             </figure>

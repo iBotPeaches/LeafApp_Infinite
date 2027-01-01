@@ -3,7 +3,7 @@
 ?>
 <div class="divider">Quick Peek</div>
 <div class="level">
-    <div class="level-item has-text-centered">
+    <div class="level-item text-center">
         <div>
             <p class="heading">Total Matches</p>
             <p class="title">
@@ -11,13 +11,13 @@
             </p>
         </div>
     </div>
-    <div class="level-item has-text-centered">
+    <div class="level-item text-center">
         <div>
             <p class="heading">Total Players</p>
             <p class="title">{{ number_format($stat->total_players) }}</p>
         </div>
     </div>
-    <div class="level-item has-text-centered">
+    <div class="level-item text-center">
         <div>
             <p class="heading">Total Unique Players</p>
             <p class="title">

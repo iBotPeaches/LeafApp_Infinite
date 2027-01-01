@@ -1,0 +1,220 @@
+@layer components {
+    .input,
+    .select select {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 2.5em;
+        padding: calc(0.5em - 1px) calc(0.75em - 1px);
+        border: 1px solid var(--tone, var(--color-border));
+        border-radius: var(--radius);
+        appearance: none;
+        background-color: var(--color-surface);
+        color: var(--color-strong);
+        font-size: 1rem;
+        line-height: 1.5;
+        vertical-align: top;
+    }
+
+    .input::placeholder {
+        color: var(--placeholder);
+        opacity: 1;
+    }
+
+    :is(.input, .select select):hover {
+        border-color: var(--tone, var(--color-border-hover));
+    }
+
+    :is(.input, .select select):is(:focus, :active) {
+        border-color: var(--tone, var(--color-link));
+        outline: none;
+        box-shadow: 0 0 0 0.125em color-mix(in srgb, var(--tone, var(--color-link)) 25%, transparent);
+    }
+
+    .input {
+        width: 100%;
+        max-width: 100%;
+        box-shadow: var(--shadow-input);
+    }
+
+    .select {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        height: 2.5em;
+        vertical-align: top;
+    }
+
+    .select select {
+        display: block;
+        max-width: 100%;
+        padding-right: 2.5em;
+        cursor: pointer;
+        font-size: 1em;
+        outline: none;
+    }
+
+    /* Chevron */
+    .select::after {
+        content: ' ';
+        position: absolute;
+        top: 50%;
+        right: 1.125em;
+        z-index: 4;
+        display: block;
+        width: 0.625em;
+        height: 0.625em;
+        margin-top: -0.4375em;
+        border: 3px solid var(--color-link);
+        border-top: 0;
+        border-right: 0;
+        border-radius: 2px;
+        pointer-events: none;
+        transform: rotate(-45deg);
+        transform-origin: center;
+    }
+
+    .select:hover::after {
+        border-color: var(--color-strong);
+    }
+
+    .select.is-fullwidth,
+    .select.is-fullwidth select {
+        width: 100%;
+    }
+
+    .field:not(:last-child) {
+        margin-bottom: 0.75rem;
+    }
+
+    .field.has-addons,
+    .field.is-grouped {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .field.has-addons .control:not(:last-child) {
+        margin-right: -1px;
+    }
+
+    .field.has-addons .control:first-child:not(:only-child) :is(.button, .input, .select select) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .field.has-addons .control:last-child:not(:only-child) :is(.button, .input, .select select) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .field.has-addons .control :is(.button, .input, .select select):hover {
+        z-index: 2;
+    }
+
+    .field.has-addons .control :is(.button, .input, .select select):is(:focus, :active) {
+        z-index: 3;
+    }
+
+    .field.has-addons .control.is-expanded,
+    .field.is-grouped > .control.is-expanded {
+        flex-grow: 1;
+        flex-shrink: 1;
+    }
+
+    .field.is-grouped > .control {
+        flex-shrink: 0;
+    }
+
+    .field.is-grouped > .control:not(:last-child) {
+        margin-right: 0.75rem;
+        margin-bottom: 0;
+    }
+
+    .field.is-grouped.is-grouped-multiline {
+        flex-wrap: wrap;
+    }
+
+    .field.is-grouped.is-grouped-multiline > .control {
+        margin-bottom: 0.75rem;
+    }
+
+    .field.is-grouped.is-grouped-multiline:last-child {
+        margin-bottom: -0.75rem;
+    }
+
+    .field.is-grouped.is-grouped-multiline:not(:last-child) {
+        margin-bottom: 0;
+    }
+
+    .control {
+        position: relative;
+        clear: both;
+        font-size: 1rem;
+        text-align: inherit;
+    }
+
+    .control:is(.has-icons-left, .has-icons-right) .icon {
+        position: absolute;
+        top: 0;
+        z-index: 4;
+        width: 2.5em;
+        height: 2.5em;
+        color: var(--color-border);
+        pointer-events: none;
+    }
+
+    .control:is(.has-icons-left, .has-icons-right) :is(.input, .select):focus ~ .icon {
+        color: var(--color-body);
+    }
+
+    .control.has-icons-left :is(.input, .select select) {
+        padding-left: 2.5em;
+    }
+
+    .control.has-icons-right :is(.input, .select select) {
+        padding-right: 2.5em;
+    }
+
+    .control.has-icons-left .icon.is-left {
+        left: 0;
+    }
+
+    .control.has-icons-right .icon.is-right {
+        right: 0;
+    }
+
+    /* Spinner shown while Livewire is working. */
+    .control.is-loading::after {
+        content: '';
+        position: absolute;
+        top: 0.625em;
+        right: 0.625em;
+        z-index: 4;
+        display: block;
+        width: 1em;
+        height: 1em;
+        border: 2px solid var(--color-border);
+        border-top-color: transparent;
+        border-right-color: transparent;
+        border-radius: var(--radius-full);
+        animation: spin-around 500ms infinite linear;
+    }
+
+    .help {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--tone, inherit);
+        font-size: 0.75rem;
+    }
+
+    @keyframes spin-around {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(359deg);
+        }
+    }
+}

@@ -41,7 +41,7 @@ use App\Enums\AnalyticType;
                             <td>
                                 <article class="media">
                                     <figure class="media-left">
-                                        <p class="image is-32x32">
+                                        <p class="image size-8">
                                             <img src="{{ $result->player?->emblem_url }}" alt="emblem">
                                         </p>
                                     </figure>
@@ -86,7 +86,7 @@ use App\Enums\AnalyticType;
             </table>
         </div>
         {{ $results->links(data: ['scrollTo' => false]) }}
-        <div class="notification is-light is-hidden-mobile mb-2 mt-2">
+        <div class="notification is-light max-md:hidden mb-2 mt-2">
             export to csv: <a href="{{ $analyticClass->displayExportUrl(10) }}" rel="nofollow">top 10</a>,
             <a href="{{ $analyticClass->displayExportUrl(100) }}" rel="nofollow">top 100</a> or
             <a href="{{ $analyticClass->displayExportUrl(1000) }}" rel="nofollow">top 1,000</a>.

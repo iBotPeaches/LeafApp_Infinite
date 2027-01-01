@@ -1,6 +1,6 @@
-<article class="tile is-flex">
+<article class="flex-1 flex">
     <figure class="media-left">
-        <p class="image is-48x48 {{ 'is-' . Str::slug($playlist->rank) }}">
+        <p class="image size-12 {{ 'is-' . Str::slug($playlist->rank) }}">
             <img src="{{ $playlist->toCsrObject()->url() }}" alt="{{ $playlist->rank }}"/>
         </p>
     </figure>

@@ -10,14 +10,14 @@
             </div>
             <div class="message-body">
                 @foreach ($medals as $medal)
-                    <article class="tile is-flex">
+                    <article class="flex-1 flex">
                         <figure class="media-left">
-                            <p class="image is-24x24">
+                            <p class="image size-6">
                                 <img src="{{ $medal['medal']->image }}" alt="{{ $medal['medal']->name }}"/>
                             </p>
                         </figure>
                         <div class="media-content">
-                            <div class="content is-clipped">
+                            <div class="content overflow-hidden">
                                 @th($medal->place) in <a href="{{ route('medalLeaderboard', [$medal->medal]) }}">{{ $medal->medal->name }}</a> medals with {{ number_format($medal->value) }}
                             </div>
                         </div>

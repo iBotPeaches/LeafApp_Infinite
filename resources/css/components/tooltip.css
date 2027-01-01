@@ -1,0 +1,179 @@
+/*
+ * CSS-only tooltips: <span data-tooltip="Text" class="tooltip-arrow tooltip-success">.
+ *
+ * Modifiers: tooltip-arrow, tooltip-bottom, tooltip-text-center, tooltip-text-left-mobile
+ * and tooltip-{tone} for colour.
+ */
+@layer components {
+    [data-tooltip] {
+        --tooltip-color: var(--tooltip-background);
+        --tooltip-text: #fff;
+        position: relative;
+        overflow: visible;
+        cursor: pointer;
+    }
+
+    [data-tooltip]::before,
+    [data-tooltip].tooltip-arrow::after {
+        position: absolute;
+        z-index: 1020;
+        display: inline-block;
+        box-sizing: border-box;
+        overflow: hidden;
+        color: var(--tooltip-text);
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-style: normal;
+        font-weight: 400;
+        hyphens: auto;
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+    }
+
+    [data-tooltip]::before {
+        content: attr(data-tooltip);
+        inset: 0 auto auto 50%;
+        margin-top: -5px;
+        margin-bottom: auto;
+        padding: 0.5rem 1rem;
+        border-radius: 2px;
+        background: var(--tooltip-color);
+        line-height: 1.5;
+        text-decoration: none;
+        text-overflow: ellipsis;
+        text-transform: none;
+        letter-spacing: normal;
+        white-space: pre;
+        transform: translate(-50%, -100%);
+    }
+
+    [data-tooltip].tooltip-arrow::after {
+        content: '';
+        inset: 0 auto auto 50%;
+        margin: -5px auto auto -5px;
+        border: 6px solid transparent;
+        border-top-color: var(--tooltip-color);
+    }
+
+    [data-tooltip].tooltip-bottom::before {
+        inset: auto auto 0 50%;
+        margin-top: auto;
+        margin-bottom: -5px;
+        transform: translate(-50%, 100%);
+    }
+
+    [data-tooltip].tooltip-bottom.tooltip-arrow::after {
+        inset: auto auto -1px 50%;
+        margin: auto auto -5px -5px;
+        border-color: transparent transparent var(--tooltip-color);
+    }
+
+    [data-tooltip].tooltip-text-center::before {
+        text-align: center;
+    }
+
+    @media (width < 769px) {
+        [data-tooltip].tooltip-text-left-mobile::before {
+            text-align: left;
+        }
+    }
+
+    [data-tooltip]:hover::before,
+    [data-tooltip]:hover::after {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Inline hints get a dashed underline so they are discoverable. */
+    span[data-tooltip] {
+        border-bottom: 1px dashed var(--tooltip-underline, var(--color-border));
+    }
+
+    .control span[data-tooltip] {
+        border-bottom: none;
+    }
+
+    .tooltip-dark {
+        --tooltip-color: rgb(54 54 54 / 0.9);
+        --tooltip-underline: #4a4a4a;
+    }
+
+    .dark .tooltip-dark {
+        --tooltip-color: var(--tooltip-background);
+        --tooltip-underline: var(--color-border-hover);
+    }
+
+    .tooltip-info {
+        --tooltip-color: rgb(from var(--color-info) r g b / 0.9);
+        --tooltip-underline: var(--color-info);
+    }
+
+    .tooltip-success {
+        --tooltip-color: rgb(from var(--color-success) r g b / 0.9);
+        --tooltip-underline: var(--color-success);
+    }
+
+    .tooltip-warning {
+        --tooltip-color: rgb(from var(--color-warning) r g b / 0.9);
+        --tooltip-text: rgb(0 0 0 / 0.7);
+        --tooltip-underline: var(--color-warning);
+    }
+
+    .tooltip-danger {
+        --tooltip-color: rgb(from var(--color-danger) r g b / 0.9);
+        --tooltip-underline: var(--color-danger);
+    }
+
+    .tooltip-orange {
+        --tooltip-color: rgb(from var(--color-orange) r g b / 0.9);
+        --tooltip-underline: var(--color-orange);
+    }
+
+    .tooltip-purple {
+        --tooltip-color: rgb(from var(--color-purple) r g b / 0.9);
+        --tooltip-underline: var(--color-purple);
+    }
+
+    .tooltip-eagle {
+        --tooltip-color: rgb(from var(--color-eagle) r g b / 0.9);
+        --tooltip-underline: var(--color-eagle);
+    }
+
+    .tooltip-cobra {
+        --tooltip-color: rgb(from var(--color-cobra) r g b / 0.9);
+        --tooltip-underline: var(--color-cobra);
+    }
+
+    .tooltip-hades {
+        --tooltip-color: rgb(from var(--color-hades) r g b / 0.9);
+        --tooltip-text: rgb(0 0 0 / 0.7);
+        --tooltip-underline: var(--color-hades);
+    }
+
+    .tooltip-valkyrie {
+        --tooltip-color: rgb(from var(--color-valkyrie) r g b / 0.9);
+        --tooltip-text: rgb(0 0 0 / 0.7);
+        --tooltip-underline: var(--color-valkyrie);
+    }
+
+    .tooltip-rampart {
+        --tooltip-color: rgb(from var(--color-rampart) r g b / 0.9);
+        --tooltip-underline: var(--color-rampart);
+    }
+
+    .tooltip-cutlass {
+        --tooltip-color: rgb(from var(--color-cutlass) r g b / 0.9);
+        --tooltip-underline: var(--color-cutlass);
+    }
+
+    .tooltip-valor {
+        --tooltip-color: rgb(from var(--color-valor) r g b / 0.9);
+        --tooltip-underline: var(--color-valor);
+    }
+
+    .tooltip-hazard {
+        --tooltip-color: rgb(from var(--color-hazard) r g b / 0.9);
+        --tooltip-underline: var(--color-hazard);
+    }
+}

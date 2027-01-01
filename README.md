@@ -84,11 +84,8 @@ Used for optimizing images that come from backdrops and emblems.
 ### Dependencies
 
 #### Node
-1. Bulma - https://github.com/jgthms/bulma - MIT
+1. Tailwind CSS - https://github.com/tailwindlabs/tailwindcss - MIT
 1. FontAwesome - https://github.com/FortAwesome/Font-Awesome - Font Awesome Free License
-1. Bulma-Dividers - https://github.com/CreativeBulma/bulma-divider - MIT
-1. Bulma-Tooltip - https://github.com/CreativeBulma/bulma-tooltip - MIT
-1. Bulma-Ribbon - https://github.com/Wikiki/bulma-ribbon - MIT
 
 #### PHP
 1. Laravel Pint - https://github.com/laravel/pint - MIT

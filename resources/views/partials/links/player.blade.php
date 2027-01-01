@@ -9,5 +9,5 @@
         {{ $player->gamertag }}
     </a>
 @else
-    <span class="has-text-grey">Unknown</span>
+    <span class="text-grey">Unknown</span>
 @endif

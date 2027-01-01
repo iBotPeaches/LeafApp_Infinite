@@ -73,7 +73,7 @@
                     <td class="{{ $game->personal->getKdaColor() }}">
                         {{ $game->personal->kda }}
                     </td>
-                    <td class="has-background-{{ $game->personal->accuracy_color }}-light">
+                    <td class="bg-{{ $game->personal->accuracy_color }}-light">
                         {{ $game->personal->accuracy }}%
                     </td>
                     <td>{{ $game->personal->rank }}</td>

@@ -6,7 +6,7 @@
 <article class="message is-{{ $color }}">
     <div class="message-body">
         <strong>{{ $team->name }}</strong>
-        <span class="is-pulled-right">
+        <span class="float-right">
             <span class="tag is-{{ $color }}">
                  @if ($matchup->started_at && $matchup->ended_at)
                     {{ $team->points }}
@@ -23,11 +23,11 @@
     </div>
 @endif
 @foreach ($team->players as $player)
-    <div class="card has-background-{{ $color }}-light">
+    <div class="card bg-{{ $color }}-light">
         <div class="card-content">
             <div class="media">
                 <div class="media-left">
-                    <figure class="image is-48x48">
+                    <figure class="image size-12">
                         <img src="{{ $player->emblem_url ?? '' }}" alt="Emblem">
                     </figure>
                 </div>

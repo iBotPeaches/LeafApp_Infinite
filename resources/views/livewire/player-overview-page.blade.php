@@ -14,7 +14,7 @@
                     No record was found for this user for this specific season: <strong>{{ $season->name ?? 'n/a' }}</strong>.
                 </p>
                 <br /><br />
-                <p class="is-size-7">
+                <p class="text-xs">
                     If this is not intended - just click "Request Stat Update"
                 </p>
             </div>

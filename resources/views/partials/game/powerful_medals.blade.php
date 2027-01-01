@@ -2,15 +2,15 @@
     /** @var \App\Models\GamePlayer $gamePlayer */
 ?>
 @foreach ($powerfulMedals as $medal)
-    <article class="tile">
+    <article class="flex-1 md:flex">
         <figure class="media-left">
-            <p class="image is-48x48">
+            <p class="image size-12">
                 <img src="{{ $medal['medal']->image }}" alt="{{ $medal['medal']->name }}"/>
             </p>
         </figure>
         <div class="media-content">
             <div class="content">
-                <a href="{{ route('medalLeaderboard', $medal['medal']) }}" class="has-tooltip-arrow {{ $medal['medal']->tooltip_color }}"
+                <a href="{{ route('medalLeaderboard', $medal['medal']) }}" class="tooltip-arrow {{ $medal['medal']->tooltip_color }}"
                       data-tooltip="{{ $medal['medal']->difficulty->description }} - {{ $medal['medal']->description }}">
 
                     <strong style="white-space: nowrap" class="{{ $medal['medal']->text_color }}">

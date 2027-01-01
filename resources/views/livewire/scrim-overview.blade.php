@@ -7,26 +7,26 @@
             This scrim has no games attached to it.
         </div>
     @else
-        <div class="columns is-mobile is-multiline is-centered has-text-centered">
-            <div class="column is-one-third-mobile">
+        <div class="columns flex flex-wrap justify-center text-center">
+            <div class="column max-md:w-1/3 max-md:flex-none">
                 <p class="heading">Games</p>
-                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ $summary->games->count() }}</p>
+                <p class="title max-md:text-2xl" style="white-space: nowrap">{{ $summary->games->count() }}</p>
             </div>
-            <div class="column is-one-third-mobile">
+            <div class="column max-md:w-1/3 max-md:flex-none">
                 <p class="heading">Time</p>
-                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ $summary->getDuration() }}</p>
+                <p class="title max-md:text-2xl" style="white-space: nowrap">{{ $summary->getDuration() }}</p>
             </div>
-            <div class="column is-one-third-mobile">
+            <div class="column max-md:w-1/3 max-md:flex-none">
                 <p class="heading">Players</p>
-                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ $summary->getPlayerCount() }}</p>
+                <p class="title max-md:text-2xl" style="white-space: nowrap">{{ $summary->getPlayerCount() }}</p>
             </div>
-            <div class="column is-one-third-mobile">
+            <div class="column max-md:w-1/3 max-md:flex-none">
                 <p class="heading">Kills</p>
-                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ number_format($summary->totalKills) }}</p>
+                <p class="title max-md:text-2xl" style="white-space: nowrap">{{ number_format($summary->totalKills) }}</p>
             </div>
-            <div class="column is-one-third-mobile">
+            <div class="column max-md:w-1/3 max-md:flex-none">
                 <p class="heading">Medals</p>
-                <p class="title is-size-4-mobile" style="white-space: nowrap">{{ number_format($summary->totalMedals) }}</p>
+                <p class="title max-md:text-2xl" style="white-space: nowrap">{{ number_format($summary->totalMedals) }}</p>
             </div>
         </div>
 

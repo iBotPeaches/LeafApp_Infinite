@@ -21,15 +21,15 @@ trait HasScoring
     public function getVictoryColor(): string
     {
         if ($this->outcome->is(Outcome::WIN())) {
-            return 'has-background-success-light';
+            return 'bg-success-light';
         }
 
         if ($this->outcome->is(Outcome::LOSS())) {
-            return 'has-background-warning-light';
+            return 'bg-warning-light';
         }
 
         if ($this->outcome->is(Outcome::LEFT())) {
-            return 'has-background-danger-light';
+            return 'bg-danger-light';
         }
 
         return '';

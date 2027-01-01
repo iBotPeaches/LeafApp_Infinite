@@ -2,8 +2,8 @@
 $version = App\Support\System\VersionHelper::getVersionString();
 $color = config('services.dotapi.disabled') ? 'is-danger' : 'is-warning';
 ?>
-<footer class="footer mt-auto">
-    <div class="content has-text-centered">
+<footer class="mt-auto bg-subtle px-6 pt-12 pb-8">
+    <div class="content text-center">
         @if (config('services.dotapi.warning_message'))
             <div class="notification {{ $color }}">
                 {!! config('services.dotapi.warning_message') !!}
@@ -31,8 +31,8 @@ $color = config('services.dotapi.disabled') ? 'is-danger' : 'is-warning';
                 rel="author"
             >Connor</a>).
 
-            <span class="is-hidden-mobile">
-                <span class="has-tooltip-arrow" data-tooltip="100% Test Coverage!">Source code</span> is at
+            <span class="max-md:hidden">
+                <span class="tooltip-arrow" data-tooltip="100% Test Coverage!">Source code</span> is at
                 <a
                     target="_blank"
                     href="https://github.com/iBotPeaches/LeafApp_Infinite"

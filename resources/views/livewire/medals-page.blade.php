@@ -17,9 +17,9 @@
             @include('partials.global.account_private')
         @else
             @foreach ($medals as $medal)
-                <article class="tile is-flex">
+                <article class="flex-1 flex">
                     <figure class="media-left">
-                        <p class="image is-48x48">
+                        <p class="image size-12">
                             <img
                                 class="{{ $medal->count === 0 ? 'is-greyscale' : '' }}"
                                 src="{{ $medal->image }}"

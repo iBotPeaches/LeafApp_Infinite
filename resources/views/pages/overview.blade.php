@@ -7,7 +7,7 @@
             <livewire:overview-card :overview="$overview" />
             @include('partials.overview.disclaimer')
         </div>
-        <div class="column is-three-quarters">
+        <div class="column md:w-3/4 md:flex-none">
             @include('partials.overview.navigation')
             @include('partials.overview.tabs.' . $tab, ['overview' => $overview])
         </div>

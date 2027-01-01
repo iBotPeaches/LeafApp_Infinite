@@ -4,7 +4,7 @@
 <div>
     <div class="card">
         <div class="card-image">
-            <figure class="image is-4by3">
+            <figure class="image aspect-4/3">
                 <img src="{{ $overview->image }}" alt="Map image">
             </figure>
         </div>

@@ -7,9 +7,9 @@
     </div>
 @endif
 @foreach ($games as $game)
-    <div class="tile is-ancestor">
-        <div class="tile is-parent is-vertical">
-            <article class="tile is-child notification is-dark">
+    <div class="columns">
+        <div class="column md:flex md:flex-col">
+            <article class="notification is-dark">
                 <p class="title">
                     <a href="{{ route('game', [$game]) }}">
                         {{ $game->map->shorthand }}

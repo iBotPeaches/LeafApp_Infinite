@@ -12,7 +12,7 @@
             @if ($player->aliases->isNotEmpty())
                 <div class="notification mb-2">
                     <i class="fas fa-history"></i>
-                    <span class="has-tooltip-arrow" data-tooltip="This account changed its gamertag.">
+                    <span class="tooltip-arrow" data-tooltip="This account changed its gamertag.">
                         Formerly {{ $player->aliases->pluck('gamertag')->join(', ') }}
                     </span>
                 </div>
@@ -36,7 +36,7 @@
             @if ($player->is_donator)
                 <div class="notification is-success mb-2">
                     <i class="fas fa-leaf"></i>
-                    <span class="has-tooltip-arrow" data-tooltip="Donated via BuyMeACoffee">
+                    <span class="tooltip-arrow" data-tooltip="Donated via BuyMeACoffee">
                         Donator
                     </span>
                 </div>
@@ -49,7 +49,7 @@
             @if ($player->is_botfarmer)
                 <div class="notification is-info mb-2">
                     <i class="fas fa-robot"></i>
-                    <span class="has-tooltip-arrow" data-tooltip="Match history is at least 50% Bot Bootcamp (or manually flagged as farmer/booster) and thus excluded from leaderboards.">
+                    <span class="tooltip-arrow" data-tooltip="Match history is at least 50% Bot Bootcamp (or manually flagged as farmer/booster) and thus excluded from leaderboards.">
                         Flagged as Farmer
                     </span>
                 </div>
@@ -57,7 +57,7 @@
             @if ($player->is_throttled)
                 <div class="notification is-info mb-2">
                     <i class="fas fa-skull-crossbones"></i>
-                    <span class="has-tooltip-arrow" data-tooltip="Automation was detected refreshing this player - delayed to 24 hour refreshes.">
+                    <span class="tooltip-arrow" data-tooltip="Automation was detected refreshing this player - delayed to 24 hour refreshes.">
                         Updates Throttled
                     </span>
                 </div>
@@ -76,12 +76,12 @@
             @endif
         </div>
             @if ($player->is_hidden)
-                <div class="column is-three-quarters">
+                <div class="column md:w-3/4 md:flex-none">
                     @include('partials.global.account_hidden')
                     @include('partials.global.account_private')
                 </div>
             @else
-                <div class="column is-three-quarters">
+                <div class="column md:w-3/4 md:flex-none">
                     @include('partials.player.navigation')
                     @include('partials.player.ban-header')
                     @include('partials.player.tabs.' . $type, ['player' => $player])

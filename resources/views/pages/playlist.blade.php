@@ -10,7 +10,7 @@
             @include('partials.playlist.sidebar-list')
             @include('partials.playlist.rotation-dates')
         </div>
-        <div class="column is-three-quarters">
+        <div class="column md:w-3/4 md:flex-none">
             @include('partials.playlist.navigation')
             @include('partials.playlist.tabs.' . $type, ['playlist' => $playlist])
         </div>

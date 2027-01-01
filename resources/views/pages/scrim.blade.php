@@ -8,7 +8,7 @@
                 {{ $scrim->games->count() }} {{ Str::plural('game', $scrim->games->count()) }} played
             </h2>
         </div>
-        <div class="column is-four-fifths">
+        <div class="column md:w-4/5 md:flex-none">
             @include('partials.scrim.navigation')
         </div>
     </div>

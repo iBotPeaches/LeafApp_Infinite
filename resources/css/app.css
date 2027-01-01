@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@import './theme.css';
+@import './base.css';
+@import './components/typography.css';
+@import './components/elements.css';
+@import './components/forms.css';
+@import './components/layout.css';
+@import './components/navigation.css';
+@import './components/tooltip.css';
+
+@source '../views';
+@source '../../app';
+
+/* Dark mode is class based so the navbar toggle can override the system preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Class names assembled at runtime (`bg-{{ $color }}-light`, `'text-'.$this->color`). */
+@source inline('bg-{success,warning,danger,info,primary}-light');
+@source inline('text-{success,warning,danger,info,primary,orange,purple}');
+
+/*
+ * Grid primitives. Gutters live on the column (padding) with a matching negative margin on
+ * the row, so fractional widths (`column md:w-3/4 md:flex-none`) always add up to 100%.
+ * Rows stack below the tablet breakpoint unless given `flex`.
+ */
+@utility columns {
+    margin: -0.75rem;
+
+    &:where(:not(:last-child)) {
+        margin-bottom: 0.75rem;
+    }
+
+    @media (width >= 769px) {
+        display: flex;
+    }
+}
+
+@utility column {
+    display: block;
+    flex: 1 1 0;
+    padding: 0.75rem;
+}

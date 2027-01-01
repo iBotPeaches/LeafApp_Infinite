@@ -5,11 +5,11 @@
 ?>
 @foreach ($matchup->matchupTeams->sortBy('points') as $matchupTeam)
     <?php $player = $matchupTeam->getPlayer(); ?>
-    <div class="card has-background-{{ $matchupTeam->isWinner() ? 'success' : 'dark' }}-light">
+    <div class="card bg-{{ $matchupTeam->isWinner() ? 'success' : 'dark' }}-light">
         <div class="card-content">
             <div class="media">
                 <div class="media-left">
-                    <figure class="image is-32x32">
+                    <figure class="image size-8">
                         <img src="{{ $player?->emblem_url ?? asset('images/teams/8.png') }}" alt="Emblem">
                     </figure>
                 </div>
@@ -22,10 +22,10 @@
                         @endif
                     </p>
                     <div class="subtitle is-6">
-                        <div class="is-pulled-right">
+                        <div class="float-right">
                             <span class="tag is-light">@th($matchupTeam->points) place</span>
                         </div>
-                        <div class="is-pulled-left">
+                        <div class="float-left">
                             @if (Arr::has($aggregateStats, $player?->id))
                                 @include('partials.hcs.stat_breakdown.ffa', ['stats' => $aggregateStats[$player->id]])
                             @endif

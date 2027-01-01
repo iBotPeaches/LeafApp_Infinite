@@ -41,7 +41,7 @@ use App\Enums\AnalyticType;
                                     <td>
                                         <article class="media">
                                             <figure class="media-left">
-                                                <p class="image is-32x32">
+                                                <p class="image size-8">
                                                     <img src="{{ $result->player?->emblem_url }}" alt="emblem">
                                                 </p>
                                             </figure>
